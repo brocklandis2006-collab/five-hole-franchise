@@ -729,6 +729,91 @@ body{touch-action:manipulation;-webkit-tap-highlight-color:rgba(43,108,196,.15)}
  .id-list{grid-template-columns:1fr;max-height:none;padding:10px 14px 16px}
  .id-btns{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom));background:var(--card);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 }
+/* v46: new-league steps, compact line editor, calmer settings rows */
+#setup.sw{display:none;padding:0;width:min(760px,94vw)}
+#setup.sw[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(88vh,880px)}
+.sw-head{padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.sw-head h2{margin:0 0 10px}
+.sw-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sw-chips::-webkit-scrollbar{display:none}
+.sw-chips button{margin:0;flex:none;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.sw-chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sw-chips button.done{color:var(--blue);border-color:var(--blue)}
+.sw-body{flex:1;min-height:0;overflow:auto;padding:14px 20px 18px;overscroll-behavior:contain}
+.sw-pane[hidden]{display:none}
+.sw-foot{display:flex;align-items:center;gap:8px;padding:10px 20px;border-top:1px solid var(--line);background:var(--card)}
+.sw-foot button{margin:0}
+.sw-foot [hidden]{display:none}
+#setup.sw .tpick{max-height:none;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+#setup.sw .tpick button{padding:6px 8px;min-height:44px}
+#setup.sw .set-sec{border:0;background:none;padding:0;margin:0 0 12px}
+#setup.sw .set-sec>h3{font-size:16px}
+#setup.sw section:has(#structNew) .st-grid{display:none}
+#setup.sw section.sw-divs .st-grid{display:flex}
+.sw-divbtn{margin:4px 0 8px}
+#setup.sw section:has(#structNew){position:relative}
+#setup.sw section:has(#structNew) .sw-divbtn{order:2}
+#newcfg .set-sec{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0;margin:0 0 8px;overflow:hidden}
+#newcfg .set-sec>h3{cursor:pointer;padding:12px 40px 2px 14px;position:relative;margin:0}
+#newcfg .set-sec>h3::after{content:"▾";position:absolute;right:14px;top:12px;color:var(--muted)}
+#newcfg .set-sec.sw-open>h3::after{content:"▴"}
+#newcfg .set-sec>p{cursor:pointer;padding:0 14px 12px;margin:0}
+#newcfg .set-sec>:not(h3):not(p){display:none}
+#newcfg .set-sec.sw-open>.set-row:not([hidden]){display:flex}
+#newcfg .set-sec.sw-open>:not(h3):not(p):not(.set-row){display:block}
+#newcfg .set-sec.sw-open{padding-bottom:6px}
+#newcfg .set-sec .set-row{margin:0 14px}
+.sw-sum{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.sw-sum p{margin:0 0 4px}
+#pickRow{margin:0 0 12px}
+#pickRow label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+#pickRow select{margin:0;max-width:360px}
+/* line editor: compact rows */
+.ln-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.ln-card{padding:10px 12px}
+.ln-card-h{margin-bottom:6px}
+.ln-rows{display:flex!important;flex-direction:column;gap:0}
+.ln-row{display:grid;grid-template-columns:34px minmax(0,1fr) 30px auto;align-items:center;gap:8px;padding:6px 2px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.ln-row:first-child{border-top:0}
+.ln-row .ln-pos{font-size:11px}
+.ln-who{min-width:0;display:flex;flex-direction:column}
+.ln-row .ln-name{padding:0;border:0;background:none;font-size:14.5px;min-height:0}
+.ln-row .ln-meta{font-size:11.5px}
+.ln-row .ln-ovr{text-align:right;font-size:15px}
+.ln-row .ln-sel{margin:0;width:auto;max-width:96px;font-size:12.5px;padding:4px 6px}
+.ln-sum{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ln-k{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.ln-k.fit-great,.ln-k.fit-good{color:#1e7b45}
+.ln-k.fit-weak{color:var(--red)}
+.ln-det{margin-top:4px}
+.ln-det summary{cursor:pointer;font-size:12.5px;color:var(--blue);padding:4px 0;list-style:none}
+.ln-det summary::-webkit-details-marker{display:none}
+.ln-det summary::before{content:"▸ "}
+.ln-det[open] summary::before{content:"▾ "}
+.ln-det .ln-fit{margin:4px 0 0}
+/* settings rows: help text a bit lighter */
+.set-row{padding:9px 0}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ #setup.sw[open]{height:calc(100dvh - env(safe-area-inset-top) - 8px);max-height:none;padding-bottom:0}
+ .sw-head{padding:14px 14px 8px}
+ .sw-body{padding:12px 14px 16px}
+ .sw-foot{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+ .sw-foot #cancel{padding:6px 10px}
+ #setup.sw .tpick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #setup.sw .tp-bar{gap:6px}
+ #setup.sw .tp-bar b{width:100%}
+ #setup.sw .tp-bar .tp-sp{display:none}
+ .ln-grid{grid-template-columns:1fr}
+ .ln-card{padding:8px 10px}
+ .ln-row{grid-template-columns:30px minmax(0,1fr) 28px 86px;gap:6px;padding:7px 0}
+ .ln-row .ln-sel{max-width:86px;width:86px;min-height:34px}
+ .set-row small:not(.set-opt){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .set-row.m-more small:not(.set-opt){display:block}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #setup.sw[open]{inset:0;margin:auto;width:min(760px,94vw)!important;max-height:calc(100dvh - 12px);border-radius:14px}
+ .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -5867,10 +5952,59 @@ function idListDlg(){let dlg=$("idList");if(!dlg){dlg=document.createElement("di
 // Title screen: save slots show the club's own logo.
 {const sl=slotLogo;slotLogo=function(m){if(m&&m.idv&&m.mode!=="olympic"&&m.mode!=="tourney"){const s=el("span","tlogo"),b=ID.T[m.tid]||ID.T[0],d=Object.assign({},b,m.idv);d.m=Object.assign({},b.m,m.idv.m||{});s.innerHTML=ID.logo(d);return s}return sl(m)}}
 
+// ================= v46: roomier new-league screen (steps) and compact line editor =================
+// ---------- New league / new career: steps instead of one very long page ----------
+const SW_STEPS=[{k:"coach",label:"Your coach",nodes:()=>[$("careerSetup")]},
+ {k:"clubs",label:"Clubs",nodes:()=>[$("pickRow"),document.querySelector("#setup .tp-bar"),document.querySelector("#setup .tp-bar+p.aw-line"),$("tpick")]},
+ {k:"league",label:"League",nodes:()=>[$("startYear")&&$("startYear").closest("p"),$("structNew")&&$("structNew").closest("section")]},
+ {k:"rules",label:"Rules",nodes:()=>[$("newcfg")]},
+ {k:"start",label:"Start",nodes:()=>[$("swSum")]}];
+let swAt=0;
+function swInit(){const d=$("setup");if(!d||d.dataset.sw)return;d.dataset.sw="1";d.classList.add("sw");
+ const head=el("div","sw-head");const title=$("setupTitle");title.after(head);head.prepend(title);
+ const chips=el("div","sw-chips");chips.id="swChips";head.append(chips);
+ const body=el("div","sw-body");body.id="swBody";head.after(body);
+ const sum=el("div","sw-sum");sum.id="swSum";
+ SW_STEPS.forEach(st=>{const pane=el("div","sw-pane");pane.dataset.k=st.k;body.append(pane);if(st.k==="start")pane.append(sum);st.nodes().forEach(n=>{if(n&&n!==sum)pane.append(n)});if(st.k==="start")pane.append(sum)});
+ // The division-by-division team list stays folded until you ask for it.
+ const sec=$("structNew")&&$("structNew").closest("section");if(sec){const tg=el("button","sw-divbtn","Show divisions and where each club plays ▾");tg.type="button";tg.onclick=()=>{const on=sec.classList.toggle("sw-divs");tg.textContent=on?"Hide the division lists ▴":"Show divisions and where each club plays ▾"};sec.insertBefore(tg,$("structNew"))}
+ // Rules: each group folds open on tap.
+ $("newcfg").addEventListener("click",e=>{const h=e.target.closest(".set-sec>h3,.set-sec>p");if(!h)return;h.parentElement.classList.toggle("sw-open")});
+ const foot=el("div","sw-foot");const back=el("button","sw-back","‹ Back"),next=el("button","sw-next","Next ›");back.type=next.type="button";back.id="swBack";next.id="swNext";
+ back.onclick=()=>swGo(swAt-1);next.onclick=()=>swGo(swAt+1);
+ const cr=$("create"),ca=$("cancel");foot.append(ca,el("span","tp-sp"),back,next,cr);cr.classList.add("primary");d.append(foot)}
+const swVisible=()=>SW_STEPS.map((st,i)=>({st,i})).filter(({st})=>st.k!=="coach"||!$("careerSetup").hidden);
+function swGo(n){const vis=swVisible();n=Math.max(0,Math.min(vis.length-1,n));swAt=n;const cur=vis[n].st.k;
+ document.querySelectorAll("#swBody .sw-pane").forEach(p=>p.hidden=p.dataset.k!==cur);
+ $("swChips").replaceChildren(...vis.map(({st},j)=>{const b=el("button",j===n?"on":j<n?"done":"",`${j+1} ${st.label}`);b.type="button";b.onclick=()=>swGo(j);return b}));
+ $("swBack").hidden=n===0;$("swNext").hidden=n===vis.length-1;$("swBody").scrollTop=0;$("setup").scrollTop=0;if(cur==="start")swSummary()}
+function swSummary(){const s=$("swSum");if(!s)return;const n=(typeof picked!=="undefined"&&picked)?picked.size:0,y=+$("startYear").value;
+ const lg=(()=>{try{const i=document.querySelector("#structNew input");return i?i.value:""}catch(e){return""}})();
+ const me=$("pickteam"),mine=me&&!$("pickRow").hidden&&me.value!==""?me.options[me.selectedIndex].text:null;
+ s.replaceChildren(...(mine?[el("p","",el("b","","Your team: "),mine)]:[]),el("p","",el("b","",`${n} clubs`),` (each with its farm team), starting with the ${yrLabel(1,y)} season.`),el("p","aw-line","Everything here can be changed later in Settings, except the clubs in the league."))}
+{const os=openSetup;openSetup=function(mode){swInit();os(mode);swGo(0)}}
+// ---------- Line editor: one compact row per player, details folded away ----------
+lnTile=function(pos,p,sel){const name=el("button","pl ln-name",p?p.name:"Empty");name.onclick=()=>p&&showCard(findPlayer(q=>q===p));
+ const meta=el("div","ln-meta"+(p&&p.inj?" ln-injured":""),p?(p.inj?`INJURED: ${p.inj.name} (${p.inj.left} g)`:`${(r=>r?r+" · ":"")(capRoleAny(p))}#${p.num??"—"} · ${p.type} · ${p.pos==="G"?"catches":"shoots"} ${p.hand}`):"");
+ if(sel){sel.classList.add("ln-sw");const o=sel.options[0];if(o)o.textContent="Swap…"}
+ return el("div","ln-tile ln-row",el("span","ln-pos",pos),el("div","ln-who",name,meta),el("span","ln-ovr t-"+tier(p?p.ovr:0),p?String(p.ovr):"—"),...(sel?[sel]:[]))};
+lnCard=function(title,ps,tiles,fitList,fitWith){const v=ps.filter(Boolean),avg=v.length?Math.round(v.reduce((a,p)=>a+p.ovr,0)/v.length):0;
+ const c=el("div","ln-card",el("div","ln-card-h",el("b","",title),el("span","ln-chip","Avg "+avg)),el("div","ln-tiles ln-rows",...tiles));
+ if(fitList){const u=unitFit(fitList),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1),cl=x=>x>=.8?"great":x>=0?"good":x>-.8?"ok":"weak";
+  const chem=chemNote(ps),chemEl=el("p","ln-fit",chem),chemTxt=chemEl.textContent,chemWord=((/Chemistry:\s*([^·.]+)/.exec(chemTxt)||[])[1]||"").trim();
+  let sysWord="",sysCl="";if(coachingOn()&&v.length){const t=league.teams[teamOfP(v[0])];if(t){const f=v.reduce((a,p)=>a+sysFitP(p,t),0)/v.length;sysWord=fitWord(f);sysCl=f>=.1?"good":f>=-.15?"ok":"weak"}}
+  const chips=el("div","ln-sum",el("span","ln-k fit-"+cl(u.o),"Off "+sg(u.o)),el("span","ln-k fit-"+cl(u.d),"Def "+sg(u.d)),...(chemWord?[el("span","ln-k","Chem: "+chemWord)]:[]),...(sysWord?[el("span","ln-k fit-"+sysCl,"System: "+sysWord)]:[]));
+  const det=document.createElement("details");det.className="ln-det";det.append(el("summary","","Details"),
+   el("p","ln-fit",el("b","","Fit"+(fitWith?" ("+fitWith+")":"")+": "),"offense "+sg(u.o)+", defense "+sg(u.d),...(u.good.length?[el("br"),"✓ "+u.good.join(", ")]:[]),...(u.bad.length?[el("br"),"✗ "+u.bad.join(", ")]:[])),chemEl);
+  c.append(chips,det)}
+ return c};
+// Phones: long setting descriptions show two lines; tap to read the rest.
+document.addEventListener("click",e=>{const s=e.target.closest(".set-row small:not(.set-opt)");if(s&&matchMedia("(max-width:700px),(max-height:500px) and (orientation:landscape)").matches)s.closest(".set-row").classList.toggle("m-more")});
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v45 (64f54158df)";
+window.GAME_BUILD="v46 (cd192c8dd2)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
