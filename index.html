@@ -1005,6 +1005,7 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 .hl-txt{flex:1;min-width:0}.hl-txt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hl-txt small{color:#9fb3c8;font-size:11.5px}
 .hl-btn{display:flex;gap:6px}.hl-btn button{margin:0;padding:4px 10px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);min-height:0}
 @media (max-width:700px),(max-height:500px) and (orientation:landscape){.hl-bar{left:6px;right:6px;top:6px;padding:4px 8px;gap:6px}.hl-txt b{font-size:12.5px}}
+.bc-pp.bc-press{background:#ff8a2a;color:#1b0e00;animation:hlb 1.2s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -4407,7 +4408,7 @@ function lineRules(px,py){const pk=LV.pk,L=LV.L;
 function pressureOn(d,si){let P=0,top=null;sk5(1-si).forEach(o=>{const r=dist(o,d);if(r<7)P+=1-r/7;if(!top||r<dist(top,d))top=o});return{P,top}}
 // ---- Penalties come from what happens: hits, stick work, and beaten defenders who hook or trip. ----
 const PEN_ROUGH=["Roughing","Boarding","Charging","Cross-checking"],PEN_STICK=["Hooking","Holding","Slashing","Tripping","Interference","High-sticking"];
-const penOdds=(p,k)=>{const si=LV&&LV.sideOf?LV.sideOf.get(p):null,lead=si==null?0:(LV.L.lead||[0,0])[si],H=cfg().home;
+const penOdds=(p,k)=>{k*=pressPen(p);const si=LV&&LV.sideOf?LV.sideOf.get(p):null,lead=si==null?0:(LV.L.lead||[0,0])[si],H=cfg().home;
  return k*Math.pow(Math.max(5,100-p.r.dis)/30,1.5)*(.55+.9*tn(p,"temper"))*(1-.04*lead)*(si==null?1:si===0?1-.05*H:1+.05*H)*(1+.3*(LV.L.riv||0))*(LV.L.allstar?.12:1)*(si!=null&&LV.L.fx&&LV.L.fx[si]?LV.L.fx[si].pen:1)*(si!=null&&LV.L.plan?LV.L.plan[si].pen*(1+.3*(LV.L.riv||0)*(LV.L.plan[si].emo-1)):1)*(si!=null&&LV.L.sys?LV.L.sys[si].pen:1)};
 function callPenalty(d,names){const L=LV.L,si=teamOf(d);if(L.ot&&!L.po)return false;if(L.pens.some(q=>q.side===si&&LV.t<q.end))return false;
  const q={t:LV.t,side:si,p:d.p,end:LV.t+120,name:pick(names)};L.pens.push(q);LV.inBox=q;LV.stat.pens++;
@@ -6661,10 +6662,32 @@ function hlBanner(){const R=LV.replay;let b=$("hlBar");const w=document.querySel
 {const o=openLive;openLive=function(L){o(L);try{if(LV&&LV.L===L){LV.hl=null;LV.replay=null;const b=$("lvHl");if(b)b.hidden=true;const h=$("hlBar");if(h)h.remove()}}catch(e){}}}
 try{OLY_CFG["Live games"].push("highlights");OLY_KEYS.push("highlights")}catch(e){}
 
+// ================= v54: momentum you can feel: zone time builds pressure, pressure changes the game =================
+// LV.mom.v: + = home (side 0), - = away. LV.oz[si]: seconds side si has held the puck in the offensive zone (resets when it leaves).
+const momOf=si=>{const v=LV&&LV.mom?LV.mom.v:0;return Math.max(0,si===0?v:-v)};
+const pressOf=si=>{const z=LV&&LV.oz?LV.oz[si]:0;return Math.max(0,Math.min(1,(z-30*(LV.L.P/1200))/(25*(LV.L.P/1200))))}; // 0 until 30 s in the zone, full at 55 s
+function momTick(dt){const L=LV.L;if(!L||L.allstar||dt<=0)return;if(!LV.mom)LV.mom={v:0,t:LV.t,ev:0,hit:0,pen:0,calls:0};LV.oz=LV.oz||[0,0];
+ try{bcMomUpdate()}catch(e){}const pk=LV.pk,own=pk.owner,si=own?teamOf(own):LV.poss;
+ if(own&&own.p&&own.p.pos!=="G")LV.ozOwn={si:teamOf(own),t:LV.t};
+ [0,1].forEach(s=>{const[fx]=Fr(s,pk.x,pk.y),inZ=fx>=BLUE,mine=own&&own.p&&own.p.pos!=="G"&&teamOf(own)===s,loose=!own&&LV.ozOwn&&LV.ozOwn.si===s&&LV.t-LV.ozOwn.t<3,theirs=own&&teamOf(own)===1-s;
+  if(!inZ||theirs)LV.oz[s]=0;else if(mine||loose)LV.oz[s]=Math.min(90,LV.oz[s]+dt)});
+ [0,1].forEach(s=>{if(LV.oz[s]>0){const sg=s===0?1:-1,ramp=1+pressOf(s);LV.mom.v+=sg*.006*dt*ramp*(1200/L.P)}});
+ // the hemmed-in team's skaters burn more energy
+ [0,1].forEach(s=>{const p=pressOf(s);if(p>0)LV.dots[1-s].forEach((d,j)=>{if(j!==5&&d.p)LV.en.set(d.p,Math.max(0,enOf(d.p)-dt*.35*p*(1200/L.P)))})});
+ if(!isFinite(LV.mom.v))LV.mom.v=0;LV.mom.v=Math.max(-1,Math.min(1,LV.mom.v));
+ // a swing is worth a line in the play-by-play
+ const lead=Math.abs(LV.mom.v)<.5?null:LV.mom.v>0?0:1;if(lead!=null&&lead!==LV.momLead&&LV.t-(LV.momT||-999)>90){LV.momT=LV.t;try{feed(`${elapsed(LV.t,L.P)} · Momentum swings to ${L.sides[lead].name}`)}catch(e){}}if(lead!=null)LV.momLead=lead}
+{const tk=tick;tick=function(dt){const r=tk(dt);try{if(LV&&LV.L)momTick(dt)}catch(e){}return r}}
+// Effects: the team with momentum plays up to 4% better; under heavy pressure the defending team commits more stick fouls.
+{const mt=moodTick;moodTick=function(){mt();try{[0,1].forEach(si=>{LV.tf[si]+=.04*momOf(si)})}catch(e){}}}
+function pressPen(p){try{const si=LV.sideOf&&LV.sideOf.get(p);if(si==null)return 1;return 1+.4*pressOf(1-si)}catch(e){return 1}}
+// Scorebug: a PRESSURE tag for the team camped in the other end.
+{const br=bcRender;bcRender=function(){br();try{if(!bcOn()||LV.final)return;[0,1].forEach(si=>{if(pressOf(si)>.15){const cell=$(si===0?"lvH":"lvA").querySelector(".bc-team");if(cell&&!cell.querySelector(".bc-press"))cell.querySelector(".bc-sc").before(el("span","bc-pp bc-press","PRESSURE"))}})}catch(e){}}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v53 (a367b02cdc)";
+window.GAME_BUILD="v54 (cfbf81e440)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
