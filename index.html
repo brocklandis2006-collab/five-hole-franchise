@@ -998,6 +998,13 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 @media(prefers-color-scheme:dark){.cx-perk.on{background:#123a24}}
 @media (max-width:700px){.cx-grade{font-size:30px;width:56px;height:56px}}
 #lvAsk{z-index:6}
+/* v53 highlights */
+.hl-bar{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;background:rgba(11,21,32,.9);color:#fff;border-radius:10px;padding:6px 10px;z-index:4}
+.hl-tag{background:#d23b4a;color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:3px 8px;border-radius:4px;animation:hlb 1.2s ease-in-out infinite}
+@keyframes hlb{50%{opacity:.55}}
+.hl-txt{flex:1;min-width:0}.hl-txt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hl-txt small{color:#9fb3c8;font-size:11.5px}
+.hl-btn{display:flex;gap:6px}.hl-btn button{margin:0;padding:4px 10px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);min-height:0}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){.hl-bar{left:6px;right:6px;top:6px;padding:4px 8px;gap:6px}.hl-txt b{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -3745,7 +3752,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3784,6 +3791,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["banners","Rafter banners",SW,"Banners above the rink in live games.",{1:"Championship and retired-number banners hang from the rafters.",0:"No banners."}],
  ["callCard","Call scorecard",SW,"A minute or two after each of your calls, a short verdict pops up: did it work?",{1:"Timeouts, line changes, substitutions, tactics, goalie moves, pulls and challenges each get a quick result (goals and shots after the call). Your report card after the game uses them either way.",0:"No pop-ups during the game; the report card still judges your calls."}],
  ["keyPrompts","Key-moment prompts",SW,"In your live games, the game stops at turning points and asks what you want to do.",{1:"Going into the 3rd, protecting a late lead, when the other team takes over, your first power play, and overtime: pick a plan (each choice changes your tactics, bench or goalie).",0:"No key-moment stops. You can still make every call from the Coaching tab."}],
+ ["highlights","Highlights reel",SW,"Replays of the goals and biggest hits after a live game.",{1:"After the final, a Highlights button replays every goal (and the biggest hits) on the rink.",0:"No replays."}],
  ["smartSpeed","Smart speed",SW,"Slows a live game down for the big moments.",{1:"The last two minutes of a close game, overtime, power plays and a pulled goalie play at a slower speed (up to 3x). A Next key moment button skips ahead.",0:"Games always run at the speed you pick."}],
  ["bcLook","Broadcast look",SW,"A TV-style scorebug, momentum bar, ticker and storylines in live games.",{1:"Scorebug with team colors, power-play and empty-net clocks, a momentum bar, a scrolling ticker, and tonight's storylines at puck drop.",0:"The plain scoreboard."}],
  ["sfx","Sound effects",SW,"Sound in live games.",{1:"Shots, hits, whistles, the goal horn and the crowd.",0:"Live games are silent."}],
@@ -3817,7 +3825,7 @@ const SECTIONS=[["Season & playoffs","How long the season runs and how the playo
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
  ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
- ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
+ ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
 const DEPS={olyManage:v=>+v.oly,olyEvery:v=>+v.oly,olyAt:v=>+v.oly,olySize:v=>+v.oly,olyStop:v=>+v.oly,ptsW:v=>v.ptsPreset==="custom",ptsOTW:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOW:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsOTL:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOL:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsL:v=>v.ptsPreset==="custom",ptsT:v=>v.ptsPreset==="custom"&&v.otAfter==="tie",otSk:v=>+v.otLen>0,staffMode:v=>+v.coaching,sysMode:v=>+v.coaching,fireable:v=>+v.coaching,capOn:v=>v.contracts!=="off",capAmt:v=>v.contracts!=="off",capGrow:v=>v.contracts!=="off",
  capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl};
@@ -6617,10 +6625,46 @@ function cxSection(){const c=CX(),S=c.seasons[seasonYear()]||null,all=Object.val
 // Coaching off? The section still shows (your calls work with in-game coaching on).
 
 try{OLY_CFG["In-game coaching"].push("callCard");OLY_KEYS.push("callCard");DEPS.callCard=v=>+v.igc}catch(e){}
+// ================= v53: highlights reel =================
+// While a live game plays, the last few seconds of positions are kept; goals (and the biggest hits) save a clip.
+// After the final whistle, "Highlights" replays them on the rink.
+const hlOn=()=>+(cfg().highlights??1)===1;
+function hlFrame(){const f={t:LV.t,pk:[LV.pk.x,LV.pk.y],s:LV.dots.map(T=>T.map(d=>d.p?[d.x,d.y,d.p]:null))};return f}
+function hlRec(){if(!LV||!LV.L||LV.L.allstar||!hlOn())return;const H=LV.hl||(LV.hl={buf:[],clips:[],pend:[],ev:0,hit:0,last:-1});
+ if(LV.t-H.last>=.1||H.last<0){H.last=LV.t;const f=hlFrame();H.buf.push(f);while(H.buf.length&&H.buf[0].t<LV.t-10)H.buf.shift();H.pend.forEach(c=>{if(LV.t<=c.until)c.frames.push(f)})}
+ const L=LV.L;for(;H.ev<L.ev.length;H.ev++){const e=L.ev[H.ev];if(e.type!=="goal")continue;const sd=L.sides[e.side];
+  const c={kind:"goal",t:e.t,until:e.t+2.5,side:e.side,label:`GOAL · ${e.shooter?e.shooter.name:""} (${sd.name})`,sub:`${elapsed(e.t,L.P)}${e.pp?" · power play":""}${e.ea?" · extra attacker":""}${e.en?" · empty net":""}${L.ot&&e.t>=L.reg?" · OVERTIME WINNER":""}`,frames:H.buf.filter(f=>f.t>=e.t-7).slice()};H.pend.push(c);H.clips.push(c)}
+ const HL=L.hitL||[];for(;H.hit<HL.length;H.hit++){const [p,si]=HL[H.hit],v=LV.dots.flat().find(d=>d.stun&&d.stun-LV.t>1.9&&d.dazed&&performance.now()-d.dazed<1000);if(!v||H.clips.filter(c=>c.kind==="hit").length>=2)continue;
+  const c={kind:"hit",t:LV.t,until:LV.t+1.5,side:si,label:`BIG HIT · ${p.name} on ${v.p.name}`,sub:elapsed(LV.t,L.P),frames:H.buf.filter(f=>f.t>=LV.t-3).slice()};H.pend.push(c);H.clips.push(c)}
+ H.pend=H.pend.filter(c=>LV.t<=c.until)}
+{const tk=tick;tick=function(dt){const r=tk(dt);try{hlRec()}catch(e){}return r}}
+// ---------- Playback ----------
+function hlClips(){const H=LV&&LV.hl;if(!H)return[];return H.clips.filter(c=>c.frames.length>=3).sort((a,b)=>a.t-b.t).slice(-10)}
+function hlPlay(){const clips=hlClips();if(!clips.length){try{igToast("No highlights saved from this game.")}catch(e){}return}$("lvAsk").hidden=true;$("lvGoal").hidden=true;
+ LV.replay={clips,ci:0,start:performance.now()};hlBanner()}
+function hlStop(){LV.replay=null;const b=$("hlBar");if(b)b.remove()}
+function hlBanner(){const R=LV.replay;let b=$("hlBar");const w=document.querySelector("#live .lv-rinkwrap");if(!w)return;if(!b){b=el("div","hl-bar");b.id="hlBar";w.append(b)}
+ if(!R){b.remove();return}const c=R.clips[R.ci],nx=el("button","",R.ci<R.clips.length-1?"Next ›":"Done"),st=el("button","","✕ Stop");
+ nx.onclick=e=>{e.stopPropagation();if(R.ci<R.clips.length-1){R.ci++;R.start=performance.now();hlBanner()}else hlStop()};st.onclick=e=>{e.stopPropagation();hlStop()};
+ b.replaceChildren(el("span","hl-tag","REPLAY"),el("div","hl-txt",el("b","",c.label),el("small","",`${c.sub} · ${R.ci+1} of ${R.clips.length}`)),el("div","hl-btn",nx,st))}
+// Swap in the recorded positions for the frame being drawn, then put everything back.
+{const dr=drawRink;drawRink=function(){const R=LV&&LV.replay;if(!R)return dr();const c=R.clips[R.ci],F=c.frames,span=F[F.length-1].t-F[0].t||1,el2=(performance.now()-R.start)/1000*2.2,tt=F[0].t+Math.min(span,el2);
+  if(el2>span+1.2){if(R.ci<R.clips.length-1){R.ci++;R.start=performance.now();hlBanner()}else{hlStop()}return dr()}
+  let i=F.findIndex(f=>f.t>=tt);if(i<1)i=1;const a=F[i-1],b=F[i]||a,k=b.t>a.t?(tt-a.t)/(b.t-a.t):0,lerp=(x,y)=>x+(y-x)*Math.max(0,Math.min(1,k));
+  const save={dots:LV.dots,pk:LV.pk,fly:LV.fly,ghosts:LV.ghosts,carrier:LV.carrier,trail:LV.trail,so:LV.so,inBox:LV.inBox,t:LV.t};
+  try{LV.dots=a.s.map((T,si)=>T.map((q,j)=>{const qb=b.s[si]&&b.s[si][j];if(!q)return{p:null,x:0,y:0};const same=qb&&qb[2]===q[2];return{p:q[2],x:same?lerp(q[0],qb[0]):q[0],y:same?lerp(q[1],qb[1]):q[1]}}));
+   LV.pk={x:lerp(a.pk[0],b.pk[0]),y:lerp(a.pk[1],b.pk[1]),owner:null,pass:null};LV.fly=null;LV.ghosts=[];LV.carrier=null;LV.trail=[];LV.so=null;LV.inBox=null;LV.t=tt;dr()}
+  finally{Object.assign(LV,save)}}}
+// Buttons: on the report card, and in the controls once the game is over.
+{const f=finish;finish=function(){const was=LV&&LV.final;f();try{if(!was&&LV&&LV.final&&hlOn()){const c=document.querySelector("#live .lv-ctrl");let b=$("lvHl");if(!b&&c){b=el("button","","▶ Highlights");b.id="lvHl";b.onclick=hlPlay;c.insertBefore(b,$("lvClose"))}if(b)b.hidden=!hlClips().length;
+   const card=document.querySelector("#lvAsk .cx-card .pe-buttons");if(card&&hlClips().length){const h=el("button","",`▶ Watch highlights (${hlClips().length})`);h.onclick=hlPlay;card.prepend(h)}}}catch(e){console.warn(e)}}}
+{const o=openLive;openLive=function(L){o(L);try{if(LV&&LV.L===L){LV.hl=null;LV.replay=null;const b=$("lvHl");if(b)b.hidden=true;const h=$("hlBar");if(h)h.remove()}}catch(e){}}}
+try{OLY_CFG["Live games"].push("highlights");OLY_KEYS.push("highlights")}catch(e){}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v52 (6836aab50a)";
+window.GAME_BUILD="v53 (a367b02cdc)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
