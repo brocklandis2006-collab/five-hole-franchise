@@ -1026,6 +1026,44 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 }
 .ln-section>button{white-space:nowrap;flex:none}
 @media (max-width:700px){.ln-section{flex-wrap:wrap}}
+/* v56 set plays */
+.sp-card{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:rgba(11,21,32,.92);color:#fff;border-radius:12px;padding:8px 10px 10px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.sp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.sp-tag{background:#2b6cc4;border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:800;letter-spacing:.06em}
+.sp-sub{opacity:.75;font-size:12px}
+.sp-auto{margin:0 0 0 auto;padding:4px 10px;font-size:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.sp-timer{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin:6px 0;overflow:hidden}.sp-timer[hidden]{display:none}
+.sp-timer i{display:block;height:100%;background:#f2b733;width:100%;transition:width .1s linear}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:6px}
+.sp-play{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0;padding:6px 8px 8px;text-align:left;background:#fff;color:#1d2b3a;border:2px solid transparent;border-radius:10px;min-width:0}
+.sp-play:hover{border-color:#2b6cc4}
+.sp-play.staff{border-color:#f2b733}.sp-play.cur{border-color:#2b6cc4}
+.sp-play b{font-size:13px;line-height:1.2}
+.sp-dia{width:100%}.sp-dia svg{display:block;width:100%;height:auto;max-height:64px}
+.sp-fit{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px}
+.sp-fit.g4{background:#d9f2e3;color:#176b3a}.sp-fit.g3{background:#e3eefb;color:#1f5aa6}.sp-fit.g2{background:#f6efd9;color:#8a6510}.sp-fit.g1{background:#fbe3e3;color:#a12a2a}
+.sp-why{font-size:11px;color:#5b6b7b;line-height:1.3}
+.sp-badge{font-size:10.5px;font-weight:700;color:#8a6510}.sp-badge.fav{color:#1f5aa6}.sp-badge.warn{color:#a12a2a}
+.sp-ig .ig-seg{flex-wrap:wrap}
+.sp-pbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 14px;margin:8px 0}
+.sp-pbrow{display:flex;flex-direction:column;gap:2px}.sp-pbrow select{margin:0}
+.sp-tbl{border-collapse:collapse;font-size:13px;width:100%;max-width:640px}.sp-tbl th{text-align:left;font-size:11px;color:var(--muted);text-transform:uppercase;padding:4px 6px;border-bottom:1px solid var(--line)}.sp-tbl td{padding:4px 6px;border-bottom:1px solid var(--line)}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ .sp-card{left:6px;right:6px;bottom:6px;padding:6px 8px 8px}
+ .sp-row{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.sp-row::-webkit-scrollbar{display:none}
+ .sp-play{flex:0 0 138px}.sp-why{display:none}.sp-dia svg{max-height:44px}
+}
+@media (max-height:500px) and (orientation:landscape){.sp-dia{display:none}}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ .sp-sub{display:none}.sp-head{flex-wrap:nowrap;font-size:12px}.sp-head b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ .sp-auto{padding:3px 8px;font-size:11px;min-height:0}
+ .sp-play{padding:5px 7px 6px;gap:2px}.sp-play b{font-size:12px}.sp-fit{font-size:10.5px}.sp-badge{font-size:10px}
+ .sp-timer{margin:4px 0}
+}
+@media (max-height:500px) and (orientation:landscape){.sp-card{left:auto;width:min(560px,70%);bottom:6px}}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){.sp-play{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:5px}.sp-play b,.sp-dia{flex:1 1 100%}}
+#live .sp-play{min-height:0}
+@media (max-height:500px) and (orientation:landscape){.sp-card{top:6px;bottom:auto}.sp-play{flex:0 0 150px}}
 </style>
 </head>
 <body>
@@ -3773,7 +3811,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3811,6 +3849,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["speed","Live game speed",SPEEDS.map(v=>[v,v+"× real time"]),"How fast live games play to start with; you can change it during a game. At 1×, a 20-minute period takes 20 minutes."],
  ["banners","Rafter banners",SW,"Banners above the rink in live games.",{1:"Championship and retired-number banners hang from the rafters.",0:"No banners."}],
  ["callCard","Call scorecard",SW,"A minute or two after each of your calls, a short verdict pops up: did it work?",{1:"Timeouts, line changes, substitutions, tactics, goalie moves, pulls and challenges each get a quick result (goals and shots after the call). Your report card after the game uses them either way.",0:"No pop-ups during the game; the report card still judges your calls."}],
+ ["setPlays","Set plays",[[1,"Play card (timer)"],[2,"Play card (pauses)"],[0,"Staff calls them"]],"In your live games: plays off end-zone faceoffs, power-play and penalty-kill setups, and 6-on-5.",{1:"A play card slides up at end-zone faceoffs, penalties and when you pull the goalie. The faceoff waits about 4 seconds for your pick, then your staff decides. At key moments the game pauses instead.",2:"The game pauses every time for your pick.",0:"No card. Your staff calls plays from your playbook; you can still set formations in the Coaching tab."}],
  ["keyPrompts","Key-moment prompts",SW,"In your live games, the game stops at turning points and asks what you want to do.",{1:"Going into the 3rd, protecting a late lead, when the other team takes over, your first power play, and overtime: pick a plan (each choice changes your tactics, bench or goalie).",0:"No key-moment stops. You can still make every call from the Coaching tab."}],
  ["highlights","Highlights reel",SW,"Replays of the goals and biggest hits after a live game.",{1:"After the final, a Highlights button replays every goal (and the biggest hits) on the rink.",0:"No replays."}],
  ["smartSpeed","Smart speed",SW,"Slows a live game down for the big moments.",{1:"The last two minutes of a close game, overtime, power plays and a pulled goalie play at a slower speed (up to 3x). A Next key moment button skips ahead.",0:"Games always run at the speed you pick."}],
@@ -3844,7 +3883,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["str","Starting team strength",LEVELS,"How good every team's players are when the league is created. Stronger leagues score a bit more.",{"-8":"Much weaker players than normal.","-4":"Somewhat weaker players.",0:"Normal strength.",4:"Somewhat stronger players.",8:"Much stronger players."}]];
 const SECTIONS=[["Season & playoffs","How long the season runs and how the playoffs work.",["games","po","series"]],["Game play","How games are played, in both the fast sim and live games.",["plen","shotK","home","fights","injuries","simple"]],["Standings points","What each result is worth in the standings. The points percentage and every race use it.",["ptsPreset","ptsW","ptsOTW","ptsSOW","ptsOTL","ptsSOL","ptsL","ptsT"]],["Overtime","How tied games are settled, in both sims.",["otLen","otSk","otAfter","poOT"]],
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
- ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
+ ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","setPlays","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
  ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
@@ -4459,7 +4498,7 @@ function shootLive(d,si,q){const L=LV.L,pk=LV.pk,s=sgn(si,LV.per),g=L.sides[1-si
  pk.owner=null;pk.pass=null;LV.carrier=null;LV.stat.att++;
  const act=L.pens.filter(p=>LV.t>=p.t&&LV.t<p.end),pp=act.some(p=>p.side!==si)&&!act.some(p=>p.side===si),sh=act.some(p=>p.side===si)&&!act.some(p=>p.side!==si);
  // Blocked: a defender in the lane, more often with good shot blocking.
- for(const o of sk5(1-si))if(segDist(o,d,net)<2.2&&dist(o,d)>2.5&&dist(o,net)<q.r&&Math.random()<.5*o.p.r.blk/75*(.5+tn(o.p,"block"))){LV.stat.blocks++;
+ for(const o of sk5(1-si))if(segDist(o,d,net)<2.2&&dist(o,d)>2.5&&dist(o,net)<q.r&&!(LV.spBlk&&Math.random()<LV.spBlk)&&Math.random()<.5*o.p.r.blk/75*(.5+tn(o.p,"block"))){LV.stat.blocks++;
   LV.fly={kind:"block",side:si,o,shooter:d.p,fx:pk.x,fy:pk.y,tx:o.x,ty:o.y,left:.18,dur:.18};return}
  // The kind of shot: a one-timer right off a pass, otherwise whatever suits the spot and the shooter.
  const oneT=LV.t-(d.recvT??-9)<.8&&q.r<55,type=oneT?"One-timer":pickShot(d.p,q.r),slap=type==="One-timer"||type==="Slapshot",mph=shotMph(d.p,type);
@@ -6734,10 +6773,284 @@ swapSelect=function(cands,disabled,onPick){const b=el("button","ln-swapbtn ln-sw
 {const ex=extra;extra=function(){const r=ex.apply(this,arguments);try{const box=$("lines");if(box&&league&&!isOly()){const ti=+$("team").value,t=league.teams[ti],mine=ti===league.me&&canLinesNow();
   box.replaceChildren(...lnEditor(t,mine,()=>{save();extra()}))}}catch(e){console.error(e)}return r}}
 
+// ================= v55: SET PLAYS =================
+// Faceoff plays (offensive and defensive zone), power-play and penalty-kill formations, 6-on-5 setups.
+// Plays only script the first few seconds after a draw (who gets the puck, where people go); then normal hockey takes over.
+const SP={
+ oz:{point:{n:"Draw to the point",d:"Center pulls it back, the D one-times it, a forward screens."},
+     crash:{n:"Win and crash",d:"Push it to a winger and drive the net for a rebound."},
+     cycle:{n:"Set the cycle",d:"Win it to the wall and work it low for a better look."},
+     quick:{n:"Quick shot off the draw",d:"Center shoots right off the faceoff."}},
+ dz:{clear:{n:"Win it and clear",d:"Back to the D, who gets it out off the glass."},
+     breakout:{n:"Set breakout",d:"Back to the D, quick up to a winger on the wall."},
+     tie:{n:"Tie up the draw",d:"Center ties up their man so their play can't start."},
+     change:{n:"Win it and change",d:"Get it deep, then get the tired guys off."}},
+ pp:{umb:{n:"Umbrella",d:"Shooter up top, two flanks, a big body screening the goalie."},
+     o131:{n:"1-3-1",d:"Off-wing one-timers from the flanks, a bumper in the slot."},
+     over:{n:"Overload",d:"Load one side, cycle it low and pass across."}},
+ pk:{box:{n:"Box",d:"Four in a box around the slot. Strong against low plays."},
+     diamond:{n:"Diamond",d:"One up high to take away the point shot."},
+     aggr:{n:"Aggressive",d:"Two go after the puck. More takeaways and chances, more risk."}},
+ ea:{crash6:{n:"Crash the net",d:"Two bodies at the crease, shoot everything for rebounds."},
+     point6:{n:"Point shots",d:"Load the blue line and fire through traffic."},
+     over6:{n:"Overload",d:"Work it low on one side and find the open man."}}};
+const SP_KIND={oz:"Offensive-zone faceoff",dz:"Defensive-zone faceoff",pp:"Power play",pk:"Penalty kill",ea:"6-on-5"};
+const spMode=()=>{const v=cfg().setPlays;return v==null?1:+v}; // 0 staff calls, 1 card with a timer (pauses at key moments), 2 card always pauses
+const spName=(k,id)=>(SP[k]&&SP[k][id]||{}).n||id;
+// Counter chart: power-play formation vs penalty-kill formation (multiplies the power play's chances).
+const SP_CTR={umb:{box:1.1,diamond:.88,aggr:1},o131:{box:1.04,diamond:1.1,aggr:.92},over:{box:.88,diamond:1,aggr:1.08}};
+
+function spS(){return LV&&LV.sp}
+function spInit(){const L=LV.L;LV.sp={cur:[null,null],run:null,form:[{},{}],used:[{},{}],arrows:[],card:null,read:{},ppRun:null,eaRun:[null,null],asg:[{},{}],age:0,lastPen:null};
+ [0,1].forEach(si=>{const b=spBook(si);LV.sp.form[si]={pp:b.pp,pk:b.pk,ea:b.ea}})}
+// --- who's out there (at a faceoff the incoming players are still skating on) ---
+function spUnit(si){const ds=LV.dots[si].filter((d,k)=>k!==5).map(d=>({d,p:d.pending||d.p})).filter(x=>x.p&&x.p.pos!=="G");
+ const D=ds.filter(x=>x.d.role==="D"||x.p.pos==="D").map(x=>x.p),F=ds.filter(x=>!(x.d.role==="D"||x.p.pos==="D")).map(x=>x.p);
+ const c=(LV.dots[si][1].pending||LV.dots[si][1].p)||[...F].sort((a,b)=>b.r.fo-a.r.fo)[0]||ds[0]&&ds[0].p;
+ return{c,D,F:F.filter(p=>p!==c),all:ds.map(x=>x.p)}}
+const spBest=(arr,f)=>arr.reduce((b,p)=>!b||f(p)>f(b)?p:b,null);
+const spAvg=(arr,f)=>arr.length?arr.reduce((a,p)=>a+f(p),0)/arr.length:55;
+const spSn=p=>p?lastName(p):"?";
+// How well the people on the ice fit a play: a 0-100 number and the reasons.
+function spFit(si,k,id){const U=spUnit(si),c=U.c,why=[];let v=55;if(!c)return{v,why};
+ const fo=c.r.fo,foT=`${spSn(c)} ${Math.round(fo)} on draws`;
+ if(k==="oz"){
+  if(id==="point"){const d=spBest(U.D,slapScore),s=spBest([...U.F,...U.D.filter(x=>x!==d)],p=>tn(p,"screen")*60+p.r.str*.4);
+   v=.4*fo+.35*(d?slapScore(d):50)+.25*(s?35+40*tn(s,"screen")+p0(s.r.str)*.25:45);why.push(foT);if(d)why.push(`${spSn(d)} shot ${Math.round(slapScore(d))}`);if(s)why.push(`${spSn(s)} screens`)}
+  if(id==="crash"){const w=U.F;v=.35*fo+.35*spAvg(w,p=>40+50*tn(p,"drive"))+.3*spAvg(w,p=>p.r.oiq);why.push(foT,`wingers drive ${Math.round(spAvg(w,p=>100*tn(p,"drive")))}`)}
+  if(id==="cycle"){const w=U.F;v=.25*fo+.4*spAvg(w,p=>p.r.ph)+.35*spAvg(w,p=>p.r.pas);why.push(foT,`puck skills ${Math.round(spAvg(w,p=>p.r.ph))}`,`passing ${Math.round(spAvg(w,p=>p.r.pas))}`)}
+  if(id==="quick"){const sh=.5*c.r.wsp+.5*c.r.wsa;v=.5*fo+.5*sh-4;why.push(foT,`${spSn(c)} release ${Math.round(sh)}`)}}
+ if(k==="dz"){
+  if(id==="clear"){v=60+.35*(fo-62);why.push(foT,"safe, low risk")}
+  if(id==="breakout"){v=.3*fo+.4*spAvg(U.D,p=>p.r.pas)+.3*spAvg(U.F,p=>p.r.spd);why.push(foT,`D passing ${Math.round(spAvg(U.D,p=>p.r.pas))}`,`wing speed ${Math.round(spAvg(U.F,p=>p.r.spd))}`)}
+  if(id==="tie"){const st=.5*c.r.str+.5*c.r.bal;v=.3*(100-fo)+.7*st-2;why.push(`${spSn(c)} strength ${Math.round(st)}`,fo<55?"weak on draws: tie it up":"")}
+  if(id==="change"){const e=spAvg(U.all,p=>enOf(p));v=40+.55*(100-e)+.15*(fo-55);why.push(`legs ${Math.round(e)}%`,e<60?"they need a change":"still fresh")}}
+ if(k==="pp"){const sk=U.all;
+  if(id==="umb"){const d=spBest(sk,slapScore),s=spBest(sk.filter(x=>x!==d),p=>tn(p,"screen")*60+p.r.str*.4);v=.45*(d?slapScore(d):50)+.3*(s?40+45*tn(s,"screen"):45)+.25*spAvg(sk,p=>p.r.pas);if(d)why.push(`${spSn(d)} up top (${Math.round(slapScore(d))})`);if(s)why.push(`${spSn(s)} in front`)}
+  if(id==="o131"){const L=sk.filter(p=>p.hand==="L"),R=sk.filter(p=>p.hand==="R"),off=L.length&&R.length;v=.4*spAvg([...sk].sort((a,b)=>b.r.ssa-a.r.ssa).slice(0,2),p=>p.r.ssa)+.3*spAvg(sk,p=>p.r.oiq)+.3*spAvg(sk,p=>p.r.pas)+(off?6:-6);
+   why.push(off?"lefties and righties for both flanks":"no off-wing shooter",`one-timers ${Math.round(spAvg([...sk].sort((a,b)=>b.r.ssa-a.r.ssa).slice(0,2),p=>p.r.ssa))}`)}
+  if(id==="over"){v=.5*spAvg(sk,p=>.5*p.r.ph+.5*p.r.pas)+.3*spAvg(sk,p=>p.r.oiq)+.2*spAvg(sk,p=>40+50*tn(p,"drive"));why.push(`passing ${Math.round(spAvg(sk,p=>p.r.pas))}`,`hands ${Math.round(spAvg(sk,p=>p.r.ph))}`)}}
+ if(k==="pk"){const sk=U.all;
+  if(id==="box"){v=.4*spAvg(sk,p=>p.r.diq)+.3*spAvg(sk,p=>p.r.blk)+.3*spAvg(sk,p=>p.r.dis||60);why.push(`positioning ${Math.round(spAvg(sk,p=>p.r.diq))}`)}
+  if(id==="diamond"){v=.35*spAvg(sk,p=>p.r.diq)+.4*spAvg(sk,p=>p.r.blk)+.25*spAvg(sk,p=>p.r.spd);why.push(`shot blocking ${Math.round(spAvg(sk,p=>p.r.blk))}`)}
+  if(id==="aggr"){v=.35*spAvg(sk,p=>p.r.spd)+.35*spAvg(sk,p=>p.r.stk)+.3*spAvg(sk,p=>p.r.chk)-3;why.push(`speed ${Math.round(spAvg(sk,p=>p.r.spd))}`,`stick ${Math.round(spAvg(sk,p=>p.r.stk))}`)}}
+ if(k==="ea"){const sk=U.all;
+  if(id==="crash6"){const s=spBest(sk,p=>tn(p,"screen")*60+p.r.str*.4);v=.5*spAvg(sk,p=>40+50*tn(p,"drive"))+.5*spAvg(sk,p=>p.r.str);if(s)why.push(`${spSn(s)} at the crease`)}
+  if(id==="point6"){const d=spBest(sk,slapScore);v=.6*spAvg([...sk].sort((a,b)=>slapScore(b)-slapScore(a)).slice(0,2),slapScore)+.4*spAvg(sk,p=>p.r.pas);if(d)why.push(`${spSn(d)} shot ${Math.round(slapScore(d))}`)}
+  if(id==="over6"){v=.5*spAvg(sk,p=>.5*p.r.ph+.5*p.r.pas)+.5*spAvg(sk,p=>p.r.oiq);why.push(`playmaking ${Math.round(spAvg(sk,p=>p.r.pas))}`)}}
+ return{v:Math.max(20,Math.min(95,v)),why:why.filter(Boolean)}}
+function p0(x){return x||0}
+const spGrade=v=>v>=72?["Great fit","g4"]:v>=63?["Good fit","g3"]:v>=54?["OK fit","g2"]:["Poor fit","g1"];
+const spMul=v=>Math.max(.86,Math.min(1.2,1+(v-60)/140));
+// CPU playbooks: every club has its favorites (and the scouting report knows them).
+function spHash(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
+function spCpuBook(ti){const t=league.teams[ti]||{},h=spHash((t.name||"")+ti);return{oz:Object.keys(SP.oz)[h%4],dz:Object.keys(SP.dz)[(h>>>3)%4],pp:Object.keys(SP.pp)[(h>>>5)%3],pk:Object.keys(SP.pk)[(h>>>7)%3],ea:Object.keys(SP.ea)[(h>>>9)%3]}}
+function spBook(si){const L=LV.L,ti=L.sides[si].ti,t=league.teams[ti];const me=LV.ig&&LV.ig.me===si;return Object.assign(spCpuBook(ti),me&&t&&t.pb||{})}
+// The staff (or a CPU coach) picks: the best fit, leaning toward the playbook's favorite.
+function spPick(si,k){const book=spBook(si),fav=book[k],ids=Object.keys(SP[k]),me=LV.ig&&LV.ig.me===si;
+ const pbk=(league.teams[LV.L.sides[si].ti].pb||{})[k];const sc=ids.map(id=>{const f=spFit(si,k,id).v;return{id,s:f+(me?(id===pbk?10:0):(id===fav?7:0))+(me?0:(Math.random()-.5)*10)-(spReadP(si,id)>0?10*spReadP(si,id)*3:0)}}).sort((a,b)=>b.s-a.s);return sc[0].id}
+function spReadP(si,id){const S=spS(),u=S&&S.used[si][id]||0;return u>=3?Math.min(.45,.12*(u-2)):0}
+// --- the play card ---
+function spMine(){const I=LV.ig;return I&&I.me>=0&&igManual(I.me)&&!LV.headless&&spMode()>0?I.me:-1}
+function spOpen(si,k,extra){const S=spS();if(!S)return;spCloseCard(true);
+ const pause=spMode()===2||(typeof bcKey==="function"&&!!bcKey());const hold=!!LV.face;
+ S.card={si,k,left:4,t0:performance.now(),last:performance.now(),pause,hold,extra:extra||null,wasRun:LV.run};
+ if(pause){LV.run=false;$("lvPlay").textContent="Play"}
+ spRenderCard()}
+function spRenderCard(){const S=spS(),C=S&&S.card;let box=$("spCard");if(!C){if(box)box.remove();return}
+ if(!box){box=el("div","sp-card");box.id="spCard";$("rink").parentElement.append(box)}
+ const k=C.k,si=C.si,ids=Object.keys(SP[k]),staff=spPick(si,k),book=spBook(si),fav=book[k],cur=k==="pp"||k==="pk"||k==="ea"?S.form[si][k]:null;
+ const me0=LV.ig&&LV.ig.me===si,pb0=(league.teams[LV.L.sides[si].ti].pb||{})[k];const cards=ids.map(id=>{const f=spFit(si,k,id),[gl,gc]=spGrade(f.v),rp=spReadP(si,id);
+  const b=el("button","sp-play"+(id===staff?" staff":"")+(cur===id?" cur":""),(x=>{x.innerHTML=spSvg(k,id);return x})(el("div","sp-dia")),el("b","",spName(k,id)),
+   el("span","sp-fit "+gc,`${gl} · ${Math.round(f.v)}`),el("small","sp-why",f.why.slice(0,3).join(" · ")),
+   ...(id===staff?[el("span","sp-badge","★ Staff pick")]:[]),...(me0&&id===pb0&&id!==staff?[el("span","sp-badge fav","Your default")]:[]),...(rp>0?[el("span","sp-badge warn","They're reading it")]:[]));
+  b.title=SP[k][id].d;b.onclick=()=>spChoose(id,false);return b});
+ const auto=el("button","sp-auto","Let staff pick");auto.onclick=()=>spChoose(staff,true);
+ const head=el("div","sp-head",el("span","sp-tag","SET PLAY"),el("b","",SP_KIND[k]+(C.extra?" · "+C.extra:"")),el("span","sp-sub",C.pause?"Game paused: pick a play":"Pick a play"),auto);
+ const bar=el("div","sp-timer",el("i",""));bar.hidden=C.pause;
+ box.replaceChildren(head,bar,el("div","sp-row",...cards));spBar()}
+function spBar(){const S=spS(),C=S&&S.card,i=document.querySelector("#spCard .sp-timer i");if(C&&i)i.style.width=Math.max(0,C.left/4*100)+"%"}
+function spChoose(id,staff){const S=spS(),C=S&&S.card;if(!C)return;const{si,k}=C;S.card=null;spRenderCard();
+ if(k==="oz"||k==="dz")S.cur[si]={id,k,staff,mine:true};
+ else{S.form[si][k]=id;spFeedForm(si,k,id,staff);if(!staff)spCx(`${SP_KIND[k]}: ${spName(k,id)}`,null,"form");
+  if(k!=="ea"&&C.hold&&LV.face){const z=spZoneFor(si);if(z)S.cur[si]={id:spPick(si,z),k:z,staff:true,mine:true}}}
+ if(C.pause){LV.run=true;$("lvPlay").textContent="Pause"}
+ if(LV.ig)LV.ig.panelDirty=true}
+function spCloseCard(silent){const S=spS();if(!S||!S.card)return;const C=S.card;spChoose(spPick(C.si,C.k),true)}
+function spZoneFor(si){const pk=LV.pk,[fx]=Fr(si,pk.x,pk.y);return Math.abs(pk.x)<50?null:fx>0?"oz":"dz"}
+function spFeedForm(si,k,id,staff){const L=LV.L;if(k==="ea")return;feed(`${elapsed(LV.t,L.P)} · ${L.sides[si].name} ${k==="pp"?"set up":"kill it in"} ${k==="pp"?"a"+(id==="o131"?"":"n")+" "+spName(k,id)+" power play":"a "+spName(k,id)}`)}
+// mini diagrams (offensive end: net on the right; defensive end: net on the left)
+function spSvg(k,id){const net=k==="dz"||k==="pk"?8:92,W=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${c||"#2b6cc4"}"/>`,A=(x1,y1,x2,y2,sh)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${sh?"#d23b4a":"#334"}" stroke-width="1.6" ${sh?'stroke-dasharray="3 2"':""} marker-end="url(#spA${sh?"r":""})"/>`,O=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#9aa6b2" stroke-width="1.2"/>`;
+ const F=fx=>k==="dz"||k==="pk"?((fx+100)/75*100):((fx-25)/75*100),Y=fy=>30-fy*.62;let s="";
+ const P={point:W(70,15)+A(70,15,46,11)+W(44,10)+A(44,10,88,30,1)+W(64,24)+A(64,24,84,29),
+  crash:W(70,15)+A(70,15,76,20)+W(64,8)+A(64,8,85,24)+W(64,23)+A(64,23,85,35)+A(78,21,89,29,1),
+  cycle:W(70,15)+A(70,15,76,6)+W(76,5)+A(76,5,90,10)+A(90,10,84,22)+W(60,22)+A(60,22,78,36),
+  quick:W(70,15)+A(70,16,89,29,1)+W(64,8)+W(64,23),
+  clear:W(30,15)+A(30,15,14,12)+W(13,11)+A(13,11,58,1,1),
+  breakout:W(30,15)+A(30,15,14,12)+W(13,11)+A(13,11,38,4)+W(38,3)+A(38,3,72,3),
+  tie:W(30,15)+`<path d="M27 12l6 6M33 12l-6 6" stroke="#d23b4a" stroke-width="1.8"/>`+W(36,22)+A(36,22,31,16),
+  change:W(30,15)+A(30,15,14,12)+W(13,11)+A(13,11,92,8,1)+A(30,15,44,1)};
+ if(P[id])s=P[id];
+ const SL=spSlots(k,id,1);if(SL)s=SL.map(([fx,fy])=>W(F(fx),Y(fy))).join("")+(k==="pp"||k==="ea"?A(F(SL[0][0]),Y(SL[0][1]),F(88),Y(0),1):"")+(k==="pk"?O(F(-60),Y(0))+O(F(-74),Y(20))+O(F(-74),Y(-20)):"");
+ return `<svg viewBox="0 0 100 60" aria-hidden="true"><defs><marker id="spA" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5z" fill="#334"/></marker><marker id="spAr" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5z" fill="#d23b4a"/></marker></defs><rect x="1" y="1" width="98" height="58" rx="10" fill="#f6f9fc" stroke="#c9d3dc"/><line x1="${net===92?6:94}" y1="1" x2="${net===92?6:94}" y2="59" stroke="#2b6cc4" stroke-width="1.5"/><line x1="${net}" y1="1" x2="${net}" y2="59" stroke="#d23b4a" stroke-width=".6"/><rect x="${net===92?92:5}" y="27" width="3" height="6" fill="#d23b4a"/>${s}</svg>`}
+// Formation spots, in the team's own frame (attacking toward +89). sy: the side the puck is on.
+function spSlots(k,id,sy){const S={
+ umb:[[60,0],[69,sy*22],[69,-sy*22],[84,0],[78,-sy*9]],o131:[[60,0],[73,24],[73,-24],[76,0],[86,-sy*4]],over:[[62,sy*12],[75,sy*30],[88,sy*14],[83,0],[63,-sy*15]],
+ crash6:[[60,0],[68,22],[68,-22],[85,4],[85,-4],[77,0]],point6:[[58,9],[58,-9],[70,25],[70,-25],[84,0],[75,0]],over6:[[62,sy*14],[75,sy*30],[88,sy*14],[84,2],[78,-sy*8],[62,-sy*14]],
+ box:[[-68,12],[-68,-12],[-83,9],[-83,-9]],diamond:[[-63,0],[-75,16],[-75,-16],[-86,0]],aggr:[[-60,sy*10],[-70,-sy*8],[-83,8],[-83,-8]]};return S[id]||null}
+// Greedy matching of players to spots (kept for a second so they don't jitter).
+function spAssign(si,dots,slots,key){const S=spS(),A=S.asg[si];if(A.key===key&&LV.t<A.until&&dots.every(d=>A.map.has(d)))return dots.map(d=>[d,A.map.get(d)]);
+ const pairs=[];dots.forEach(d=>slots.forEach((s,i)=>{const w=Wd(si,s[0],s[1]);pairs.push({d,i,r:Math.hypot(w[0]-d.x,w[1]-d.y)})}));pairs.sort((a,b)=>a.r-b.r);
+ const map=new Map(),used=new Set();pairs.forEach(p=>{if(map.has(p.d)||used.has(p.i))return;map.set(p.d,p.i);used.add(p.i)});S.asg[si]={key,until:LV.t+1,map};return dots.map(d=>[d,map.get(d)])}
+// Which side is on the power play (-1: even strength or 4-on-4).
+function spPP(){const L=LV.L,act=L.pens.filter(p=>LV.t>=p.t&&LV.t<p.end),a=act.some(p=>p.side===0),b=act.some(p=>p.side===1);return a&&!b?1:b&&!a?0:-1}
+const spEA=si=>!!(LV.pulled&&LV.pulled[si]);
+// ---- the faceoff: pick plays ----
+{const f0=faceoff;faceoff=function(x,y,instant){f0(x,y,instant);try{const S=spS();if(!S||instant||LV.L.allstar)return;S.cur=[null,null];if(Math.abs(x)<50)return;
+  const pq=LV.L.pens[LV.L.pens.length-1],newPen=pq&&pq.t===LV.t&&LV.t<pq.end,me=spMine();
+  [0,1].forEach(si=>{const z=spZoneFor(si);if(!z)return;
+   if(newPen){const pps=spPP();if(pps>=0){const k=si===pps?"pp":"pk";if(si===me)return spOpen(si,k,`${pq.p.name} off for ${pq.name.toLowerCase()}`);S.form[si][k]=spPick(si,k);spFeedForm(si,k,S.form[si][k],true)}}
+   if(si===me&&!newPen)return spOpen(si,z);
+   S.cur[si]={id:spPick(si,z),k:z,staff:true,mine:si===(LV.ig?LV.ig.me:-1)}});
+  if(newPen){const pps=spPP();if(pps>=0)S.ppRun={si:pps,form:S.form[pps].pp,pk:S.form[1-pps].pk,t0:LV.t,end:pq.end,ev0:LV.L.ev.length,q:pq}}}catch(e){console.warn(e)}}}
+// The linesman waits for your call (up to the timer).
+{const fr=faceReady;faceReady=function(){const S=spS();if(S&&S.card&&S.card.hold){if(LV.headless)spCloseCard();else return false}return fr()}}
+{const ru=runUntil;runUntil=function(stop){try{spCloseCard()}catch(e){}return ru(stop)}}
+// Pulling your goalie brings up the 6-on-5 card.
+{const pg=pullGoalie;pullGoalie=function(si,stop){const was=LV.pulled&&LV.pulled[si];pg(si,stop);try{const S=spS();if(!S||was||!LV.pulled[si])return;
+  if(si===spMine())spOpen(si,"ea");else S.form[si].ea=spPick(si,"ea");S.eaRun[si]={t0:LV.t,ev0:LV.L.ev.length,form:S.form[si].ea}}catch(e){console.warn(e)}}}
+// ---- the draw ----
+{const wf0=winFace;winFace=function(){const S=spS();if(!S||LV.L.allstar||(!S.cur[0]&&!S.cur[1]))return wf0();
+ const ctrs=[0,1].map(si=>LV.dots[si][1].p?LV.dots[si][1]:sk5(si)[0]);if(!ctrs[0]||!ctrs[1]){S.cur=[null,null];return wf0()}
+ const c=ctrs.map(d=>d.p.r.fo);c[0]*=1+.05*cfg().home;const si=Math.random()<c[0]/(c[0]+c[1])?0:1,ctr=ctrs[si],lo=1-si,pl=S.cur;S.cur=[null,null];
+ [0,1].forEach(j=>{const P=pl[j];if(!P)return;S.used[j][P.id]=(S.used[j][P.id]||0)+1;spStat(j,P.id,"n");if(j===si)spStat(j,P.id,"w")});
+ // a tie-up: their center loses it but nobody gets it clean
+ if(pl[lo]&&pl[lo].id==="tie"&&Math.random()<.5){LV.face=null;LV.poss=lo;Object.assign(LV.pk,{x:ctr.x,y:ctr.y,vx:(Math.random()-.5)*10,vy:(Math.random()-.5)*10,owner:null,pass:null});
+  spResult(lo,pl[lo],{good:1,txt:"Tied it up, their play never started"});if(pl[si])spResult(si,pl[si],{good:-1,txt:"Draw tied up"});return}
+ if(pl[lo])spResult(lo,pl[lo],{good:pl[lo].id==="tie"?0:-1,txt:"Lost the draw"});
+ const P=pl[si];if(!P)return spDefaultWin(si,ctr);
+ const read=Math.random()<spReadP(si,P.id);LV.face=null;LV.poss=si;touch(ctr);Object.assign(LV.pk,{x:ctr.x,y:ctr.y});
+ const R={si,id:P.id,k:P.k,P,t0:LV.t,age:0,ev0:LV.L.ev.length,read,mul:spMul(spFit(si,P.k,P.id).v),routes:new Map(),done:false};S.run=R;
+ if(read&&P.mine&&!LV.headless)try{igToast(`They're reading your ${spName(P.k,P.id)}. Mix it up.`)}catch(e){}
+ if(read){feed(`${elapsed(LV.t,LV.L.P)} · ${LV.L.sides[1-si].name} read the ${spName(P.k,P.id).toLowerCase()}`);return spDefaultWin(si,ctr)}
+ const D=LV.dots[si],dz=[D[3],D[4]].filter(d=>d&&d.p),W=[D[0],D[2]].filter(d=>d&&d.p),net=Wd(si,89,0),arrow=(a,b,sh)=>S.arrows.push({x1:a[0],y1:a[1],x2:b[0],y2:b[1],sh,si,t:performance.now()});
+ if(P.k==="oz"&&P.id!=="point"&&P.id!=="quick"&&!W.length)return spDefaultWin(si,ctr);
+ if(P.id==="point"&&dz.length){const d=spBest(dz.map(x=>x),x=>slapScore(x.p))===null?dz[0]:dz.reduce((b,x)=>slapScore(x.p)>slapScore(b.p)?x:b);R.target=d;passTo(ctr,d);
+  const scr=[...W,ctr].filter(x=>x!==d).sort((a,b)=>tn(b.p,"screen")-tn(a.p,"screen"))[0];if(scr){R.routes.set(scr,[84,Fr(si,d.x,d.y)[1]>0?-2:2]);arrow([scr.x,scr.y],Wd(si,84,0))}
+  arrow([ctr.x,ctr.y],[d.x,d.y]);arrow([d.x,d.y],net,1)}
+ else if(P.id==="crash"){const w=W.sort((a,b)=>Fr(si,b.x,b.y)[0]-Fr(si,a.x,a.y)[0])[0];R.target=w;passTo(ctr,w);
+  W.forEach((x,i)=>{const sp=[86,i?-4:4];if(x!==w)R.routes.set(x,sp);arrow([x.x,x.y],Wd(si,sp[0],sp[1]))});R.routes.set(ctr,[80,0]);arrow([ctr.x,ctr.y],Wd(si,80,0));arrow([w.x,w.y],net,1)}
+ else if(P.id==="cycle"){const fy=Fr(si,ctr.x,ctr.y)[1],sy=fy>=0?1:-1,w=W.sort((a,b)=>Math.abs(Fr(si,b.x,b.y)[1])-Math.abs(Fr(si,a.x,a.y)[1]))[0];R.target=w;passTo(ctr,w);
+  R.slots=spSlots("pp","over",sy);R.routes.set(w,[86,sy*26]);arrow([ctr.x,ctr.y],[w.x,w.y]);arrow([w.x,w.y],Wd(si,86,sy*26));arrow(Wd(si,86,sy*26),Wd(si,80,sy*6))}
+ else if(P.id==="quick"){const q=shotLook(ctr,si)||{r:dist(ctr,{x:net[0],y:0}),ang:.6,xg:.05,open:false,rate:1,pp:spPP()===si};q.xg*=1.15*R.mul;arrow([ctr.x,ctr.y],net,1);R.shot=true;LV.spBlk=.6;try{shootLive(ctr,si,q)}finally{LV.spBlk=0}}
+ else if(P.k==="dz"){const d=dz.sort((a,b)=>dist(a,ctr)-dist(b,ctr))[0];if(!d){return spDefaultWin(si,ctr)}R.target=d;passTo(ctr,d);arrow([ctr.x,ctr.y],[d.x,d.y]);
+  if(P.id==="breakout"){W.forEach(x=>{const fy=Fr(si,x.x,x.y)[1],sp=[-38,(fy>=0?1:-1)*34];R.routes.set(x,sp);arrow([x.x,x.y],Wd(si,sp[0],sp[1]))})}
+  else{const g=Wd(si,P.id==="change"?80:15,(Fr(si,d.x,d.y)[1]>=0?1:-1)*36);arrow([d.x,d.y],g,1)}
+  if(P.id==="change")try{callChange(si)}catch(e){}}
+ else return spDefaultWin(si,ctr);
+ if(!LV.headless&&P.mine)try{igToast(`${spName(P.k,P.id)}: won the draw`)}catch(e){}}}
+function spDefaultWin(si,ctr){LV.face=null;LV.poss=si;touch(ctr);Object.assign(LV.pk,{x:ctr.x,y:ctr.y});const back=[LV.dots[si][3],LV.dots[si][4],LV.dots[si][3],LV.dots[si][0],LV.dots[si][2]].filter(d=>d.p&&d!==ctr);back.length?passTo(ctr,pick(back)):take(ctr)}
+// ---- running the play: the first few seconds ----
+{const b0=brain;brain=function(dt){const S=spS(),R=S&&S.run;if(R&&!R.done){R.age+=dt;const pk=LV.pk,own=pk.owner;
+  if(R.target&&own===R.target&&!R.acted&&R.age<4.5){const si=R.si,d=own;
+   if(R.id==="point"||R.id==="crash"){const q=shotLook(d,si);if(q){R.acted=1;q.xg*=R.mul;if(R.id==="crash")q.xg*=.9;R.shot=true;LV.spBlk=R.id==="point"?.35:.2;try{return shootLive(d,si,q)}finally{LV.spBlk=0}}}
+   if(R.id==="clear"||R.id==="change"){if(LV.t-(d.recvT??-9)>.15){R.acted=1;return dump(d,si)}}
+   if(R.id==="breakout"&&LV.t-(d.recvT??-9)>.45){const w=[LV.dots[si][0],LV.dots[si][2]].filter(x=>x&&x.p).sort((a,b)=>sk5(1-si).reduce((m,o)=>Math.min(m,dist(o,b)),99)-sk5(1-si).reduce((m,o)=>Math.min(m,dist(o,a)),99))[0];if(w){R.acted=1;return passTo(d,w)}}}}
+ return b0(dt)}}
+// routes and formations override where players skate
+{const su=support;support=function(si){su(si);try{const S=spS();if(!S)return;const pk=LV.pk,own=pk.owner,free=sk5(si).filter(d=>d!==own&&!(pk.pass&&pk.pass.to===d)),[pfx,pfy]=Fr(si,pk.x,pk.y),sy=pfy>=0?1:-1;
+  const R=S.run;if(R&&!R.done&&R.si===si&&R.age<(R.id==="cycle"?6:3.5)){R.routes.forEach((sp,d)=>{if(free.includes(d))d.goal=Wd(si,sp[0],sp[1])});
+   if(R.id==="cycle"&&R.slots&&pfx>BLUE){const fr=free.filter(d=>!R.routes.has(d)),sl=[...R.slots];spAssign(si,fr,sl,"cyc").forEach(([d,i])=>{if(i!=null)d.goal=Wd(si,sl[i][0],sl[i][1])})}return}
+  if(pfx<=BLUE)return;let id=null;if(spEA(si))id=S.form[si].ea;else if(spPP()===si)id=S.form[si].pp;if(!id)return;
+  let sl=spSlots(id.length>4&&id.endsWith("6")?"ea":"pp",id,sy);if(!sl)return;if(own&&teamOf(own)===si){const[ox,oy]=Fr(si,own.x,own.y);let bi=0,bv=1e9;sl.forEach((s,i)=>{const v=Math.hypot(s[0]-ox,s[1]-oy);if(v<bv){bv=v;bi=i}});sl=sl.filter((s,i)=>i!==bi)}
+  spAssign(si,free,sl,id+sy).forEach(([d,i])=>{if(i!=null&&sl[i])d.goal=Wd(si,sl[i][0],sl[i][1])})}catch(e){console.warn(e)}}}
+{const de=defend;defend=function(si){de(si);try{const S=spS();if(!S||spPP()!==1-si)return;const pk=LV.pk,[pfx,pfy]=Fr(si,pk.x,pk.y);if(pfx>-BLUE)return;
+  const id=S.form[si].pk,defs=sk5(si);if(!id||defs.length<3)return;const own=pk.owner&&teamOf(pk.owner)!==si?pk.owner:null,sy=pfy>=0?1:-1;
+  const presser=nearestTo(defs,own||pk);let rest=defs.filter(d=>d!==presser),sl=spSlots("pk",id,sy).map(([x,y])=>[x+(pfx-x)*.22,y+(pfy-y)*.25]);
+  if(id==="aggr"&&own){const two=rest.sort((a,b)=>dist(a,own)-dist(b,own))[0];if(two){const mates=sk5(1-si).filter(o=>o!==own),m=mates.length?nearestTo(mates,own):null;two.goal=m?[own.x+(m.x-own.x)*.35,own.y+(m.y-own.y)*.35]:[own.x,own.y];rest=rest.filter(d=>d!==two)}
+   sl=sl.slice(2)}
+  else{let bi=0,bv=1e9;sl.forEach((s,i)=>{const w=Wd(si,s[0],s[1]),v=Math.hypot(w[0]-presser.x,w[1]-presser.y);if(v<bv){bv=v;bi=i}});sl=sl.filter((s,i)=>i!==bi)}
+  spAssign(si,rest,sl,id+sy).forEach(([d,i])=>{if(i!=null&&sl[i])d.goal=Wd(si,sl[i][0],sl[i][1])})}catch(e){console.warn(e)}}}
+// shot chances: formations, counters and fit
+{const sl0=shotLook;shotLook=function(d,si){const q=sl0(d,si);try{const S=spS();if(!q||q.en||!S)return q;
+  const R=S.run;if(R&&!R.done&&R.si===si&&R.id==="cycle"&&R.age<6&&q.r<30){q.rate*=1.35*R.mul;q.xg*=1.04}
+  const pps=spPP(),[fx]=Fr(si,d.x,d.y);
+  if(pps===si&&fx>BLUE){const f=S.form[si].pp,k=S.form[1-si].pk,m=spMul(spFit(si,"pp",f).v)*(SP_CTR[f]&&SP_CTR[f][k]||1)/spMul(spFit(1-si,"pk",k).v);
+   const shape=f==="umb"?(q.r>40?1.25:1):f==="o131"?(LV.t-(d.recvT??-9)<.8?1.2:q.r<25?1.1:1):(q.r<20?1.2:1);q.rate*=m*shape;q.xg*=Math.sqrt(m)}
+  if(spEA(si)&&fx>BLUE){const f=S.form[si].ea,m=spMul(spFit(si,"ea",f).v),shape=f==="crash6"?(q.r<22?1.3:.85):f==="point6"?(q.r>40?1.3:.95):(q.r<25?1.15:1);q.rate*=m*shape}}catch(e){}return q}}
+// ---- results ----
+function spResult(si,P,res){const S=spS();if(!S)return;if(P&&P.mine&&!P.staff)spCx(`Play: ${spName(P.k,P.id)}`,res,"play");if(P&&P.mine&&!LV.headless&&P.staff&&res&&res.good)try{igToast(`${res.good>0?"✅":"❌"} ${spName(P.k,P.id)}: ${res.txt}`)}catch(e){}
+ (S.log=S.log||[]).push({si,id:P&&P.id,k:P&&P.k,res,t:LV.t})}
+function spCx(label,res,kind){try{if(!cxOn())return;const c={kind:kind||"play",label,t:LV.t,win:1e9,ev0:LV.L.ev.length,res:res||null};if(!res)c.res={good:0,txt:"Set"};(LV.cx=LV.cx||[]).push(c);if(res)cxVerdictToast(c)}catch(e){}}
+function spEval(){const S=spS();if(!S)return;const L=LV.L,R=S.run;
+ if(R&&!R.done){const evs=L.ev.slice(R.ev0),mine=evs.filter(e=>e.side===R.si),theirs=evs.filter(e=>e.side!==R.si),pk=LV.pk,[pfx]=Fr(R.si,pk.x,pk.y);let res=null;
+  if(R.k==="oz"){if(mine.some(e=>e.type==="goal"))res={good:1,txt:"Goal!"};else if(mine.length)res={good:1,txt:"Shot on goal"};else if(theirs.length)res={good:-1,txt:"Turned it over, shot against"};
+   else if(R.age>6||LV.face||LV.goal)res=R.shot?{good:0,txt:"Shot didn't get through"}:{good:0,txt:"No shot"};else if(LV.poss!=null&&LV.poss!==R.si&&R.age<2.5)res={good:-1,txt:"Turned it over"};else if(LV.poss!==R.si&&R.age>=2.5)res={good:0,txt:"No shot"}}
+  else{if(theirs.some(e=>e.type==="goal"))res={good:-1,txt:"Goal against"};else if(theirs.length)res={good:-1,txt:"Shot against"};else if(pfx>-BLUE+2)res={good:1,txt:R.id==="change"?"Cleared, change on":"Out of the zone"};else if(LV.face)res={good:0,txt:"Whistle"};else if(R.age>7)res={good:0,txt:"Still pinned in"}}
+  if(R.read&&res&&res.good>=0)res={good:0,txt:"They read it"};
+  if(res){R.done=true;if(mine.length)spStat(R.si,R.id,"sog",mine.length);if(mine.some(e=>e.type==="goal"))spStat(R.si,R.id,"g");spResult(R.si,R.P,res)}}
+ // power play over: judge the setup
+ const pp=S.ppRun;if(pp){const q=pp.q,scored=L.ev.slice(pp.ev0).some(e=>e.side===pp.si&&e.type==="goal"&&e.pp);if(LV.t>=q.end||scored||LV.L.done){S.ppRun=null;
+  const sh=L.ev.slice(pp.ev0).filter(e=>e.side===pp.si).length,me=LV.ig?LV.ig.me:-1;spStat(pp.si,pp.form,"n");spStat(1-pp.si,pp.pk,"n");if(sh){spStat(pp.si,pp.form,"sog",sh);spStat(1-pp.si,pp.pk,"sa",sh)}if(scored){spStat(pp.si,pp.form,"g");spStat(1-pp.si,pp.pk,"ga")}
+  if(me===pp.si)spCx(`Power play: ${spName("pp",S.form[me].pp)}`,{good:scored?1:sh>=3?0:-1,txt:scored?`Scored (${sh} shots)`:`${sh} shot${sh===1?"":"s"}, no goal`},"ppf");
+  if(me===1-pp.si)spCx(`Penalty kill: ${spName("pk",S.form[me].pk)}`,{good:scored?-1:sh<=2?1:0,txt:scored?"Gave one up":`Killed it (${sh} shot${sh===1?"":"s"} against)`},"pkf")}}
+ [0,1].forEach(si=>{const e=S.eaRun[si];if(e&&!spEA(si)){S.eaRun[si]=null;const g=L.ev.slice(e.ev0).filter(x=>x.side===si&&x.type==="goal").length,sh=L.ev.slice(e.ev0).filter(x=>x.side===si).length;spStat(si,e.form,"n");if(sh)spStat(si,e.form,"sog",sh);if(g)spStat(si,e.form,"g");
+  if(LV.ig&&LV.ig.me===si)spCx(`6-on-5: ${spName("ea",e.form)}`,{good:g?1:sh>=2?0:-1,txt:g?"Scored with the extra man":`${sh} shot${sh===1?"":"s"}, no goal`},"eaf")}})}
+// aggressive penalty kill burns the legs
+{const t0=tick;tick=function(d){t0(d);try{const S=spS();if(!S||!LV||LV.final)return;spEval();const pps=spPP();if(pps>=0&&S.form[1-pps].pk==="aggr")sk5(1-pps).forEach(x=>{if(x.p)LV.en.set(x.p,Math.max(0,enOf(x.p)-.25*Math.min(d,1)))})}catch(e){console.warn(e)}}}
+// season stats per club
+function spStat(si,id,key,n){try{if(!id||!LV||LV.L.allstar)return;const ti=LV.L.sides[si].ti,y=seasonYear();league.spS=league.spS&&league.spS.y===y?league.spS:{y,t:{}};const T=league.spS.t[ti]=league.spS.t[ti]||{},r=T[id]=T[id]||{n:0,w:0,sog:0,g:0,sa:0,ga:0};r[key]=(r[key]||0)+(n||1)}catch(e){}}
+// ---- drawing: route arrows, formation tag, card timer ----
+{const dr=drawRink;drawRink=function(){dr();try{const S=spS();if(!S||!LV.dots)return;const g=$("rink").getContext("2d"),now=performance.now();
+ if(S.card){const C=S.card,dt=(now-C.last)/1000;C.last=now;if(!C.pause&&!LV.goal&&!LV.replay&&LV.run&&$("lvAsk").hidden){C.left-=dt;spBar();if(C.left<=0)spCloseCard()}}
+ S.arrows=S.arrows.filter(a=>now-a.t<2600);g.save();S.arrows.forEach(a=>{const al=Math.max(0,1-(now-a.t)/2600);g.globalAlpha=.85*al;g.strokeStyle=a.sh?"#d23b4a":(LV.col&&LV.col[a.si])||"#1d2b3a";g.fillStyle=g.strokeStyle;g.lineWidth=.55*RS;g.setLineDash(a.sh?[1.4*RS,1*RS]:[]);
+  const x1=RX(a.x1),y1=RY(a.y1),x2=RX(a.x2),y2=RY(a.y2),an=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-Math.cos(an)*1.8*RS,y2-Math.sin(an)*1.8*RS);g.stroke();g.setLineDash([]);
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-Math.cos(an-.45)*2.6*RS,y2-Math.sin(an-.45)*2.6*RS);g.lineTo(x2-Math.cos(an+.45)*2.6*RS,y2-Math.sin(an+.45)*2.6*RS);g.closePath();g.fill()});
+ g.globalAlpha=1;const pps=spPP(),tag=pps>=0?`PP: ${spName("pp",S.form[pps].pp)} vs ${spName("pk",S.form[1-pps].pk)}`:[0,1].some(spEA)?`6-ON-5: ${spName("ea",S.form[spEA(0)?0:1].ea)}`:"";
+ if(tag){g.font=`700 ${2.6*RS}px system-ui`;g.textAlign="center";g.textBaseline="middle";const w=g.measureText(tag).width+3*RS,x=RX(0),y=RY(-39.5);g.fillStyle="rgba(11,21,32,.72)";g.beginPath();g.roundRect(x-w/2,y-2*RS,w,4*RS,2*RS);g.fill();g.fillStyle="#fff";g.fillText(tag,x,y)}
+ g.restore()}catch(e){}}}
+{const o=openLive;openLive=function(L){o(L);try{if(LV&&LV.L===L){spInit();const b=$("spCard");if(b)b.remove()}}catch(e){console.warn(e)}}}
+{const f=finish;finish=function(){try{const S=spS();if(S){S.card=null;spRenderCard()}}catch(e){}return f()}}
+// ---- in-game Coaching tab: change formations any time ----
+{const st=igSTsec;igSTsec=function(me,sp){const box=st(me,sp);try{const S=spS();if(!S)return box;const row=(k,lab)=>el("div","ig-row sp-ig",el("small","",lab),igSeg(Object.keys(SP[k]).map(id=>[id,spName(k,id)]),S.form[me][k],v=>{S.form[me][k]=v;if(spPP()>=0||spEA(me))spCx(`${SP_KIND[k]}: ${spName(k,v)}`,null,"form");LV.ig.panelDirty=true;renderSide()}));
+  box.append(el("h4","","Set plays"),row("pp","Power play"),row("pk","Penalty kill"),row("ea","6-on-5"),el("small","",`Faceoff plays come up on the play card${spMode()?"":" (turned off: your staff calls them)"}. Your staff's picks lean on your playbook in the Coaching tab.`))}catch(e){console.warn(e)}return box}}
+// ---- Playbook in the Coaching view ----
+function spPlaybook(){const t=league.teams[league.me];t.pb=t.pb||{};const S=league.spS&&league.spS.y===seasonYear()?league.spS.t[league.me]||{}:{};
+ const rows=Object.keys(SP).map(k=>{const s=el("select","");s.append(new Option("Staff picks by fit",""),...Object.keys(SP[k]).map(id=>new Option(spName(k,id),id)));s.value=t.pb[k]||"";s.onchange=()=>{if(s.value)t.pb[k]=s.value;else delete t.pb[k];save()};
+  return el("label","sp-pbrow",el("small","",SP_KIND[k]),s)});
+ const st=Object.keys(SP).flatMap(k=>Object.keys(SP[k]).map(id=>({k,id,r:S[id]}))).filter(x=>x.r&&x.r.n);
+ const tbl=st.length?el("table","sp-tbl",el("tr","",...["Play","Run","Won draw","SOG","G"].map(h=>el("th","",h))),...st.map(({k,id,r})=>el("tr","",el("td","",`${spName(k,id)} `,el("small","",SP_KIND[k])),el("td","",String(r.n)),el("td","",k==="oz"||k==="dz"?Math.round(100*r.w/r.n)+"%":"–"),el("td","",k==="pk"?`${r.sa||0} against`:String(r.sog||0)),el("td","",k==="pk"?`${r.ga||0} against`:String(r.g||0))))):el("small","","No plays run in live games yet this season.");
+ return el("div","co-sec sp-pb",el("h3","","📋 Playbook"),el("p","aw-line","Your default for each situation. In live games the play card shows every option with how well your players fit it; when you don't pick, your staff uses your default unless it's a poor fit."),el("div","sp-pbgrid",...rows),el("h4","","This season (live games)"),tbl)}
+{const sc=showCoaching;showCoaching=function(){const r=sc.apply(this,arguments);try{if(!isOly()&&league&&+$("team").value===league.me){const box=$("coachBox");if(box&&box.firstChild){const old=box.querySelector(".sp-pb");if(old)old.remove();const cx=box.querySelector(".cx-sec");(cx||box.firstChild).after(spPlaybook())}}}catch(e){console.warn(e)}return r}}
+// Scouting report: their favorite plays.
+{const gd=gameDialog;gameDialog=function(L,si,go){const r=gd.apply(this,arguments);try{const b=spCpuBook(L.sides[1-si].ti),body=$("coBody");if(body&&!body.querySelector(".sp-scout"))body.append(el("p","aw-line sp-scout",`Set plays: they like ${spName("oz",b.oz).toLowerCase()} off offensive-zone draws, run ${b.pp==="o131"?"a":"an"} ${spName("pp",b.pp)} power play and kill penalties in ${b.pk==="aggr"?"an aggressive setup":"a "+spName("pk",b.pk)}.`))}catch(e){}return r}}
+try{OLY_CFG["In-game coaching"].push("setPlays");OLY_KEYS.push("setPlays");DEPS.setPlays=v=>+v.igc}catch(e){}
+
+// ================= Next key moment: show the moment's pop-up =================
+{const sk=bcSkip;bcSkip=function(){if(!LV||LV.final||LV.so)return;const L=LV.L,g0=L.x+L.y,p0=(L.pens||[]).length,k0=Math.floor(LV.t/L.P);
+ sk();try{if(LV.final||!$("lvAsk").hidden)return;const I=LV.ig,man=I&&I.me>=0&&igManual(I.me);
+  if(L.x+L.y!==g0){const e=[...L.ev].reverse().find(x=>x.type==="goal");if(e){const a=I?I.auto:null;if(I)I.auto=true;try{showGoal(e)}finally{if(I)I.auto=a}LV.goal&&(LV.goal.replay=1)}return}
+  if((L.pens||[]).length!==p0){const q=L.pens[L.pens.length-1];spPenCard(q);return}
+  if(Math.floor(LV.t/L.P)!==k0){if(man&&igSet("igcPause")&&LV.line){const k=Math.floor(LV.t/L.P);if(k===3&&!L.po)igPrompt("ot");else if(k>0&&k<3)igPrompt("int")}return}
+  if(man&&kpOn()){kpCheck();if(!$("lvAsk").hidden)return;const me=I.me,d=igDiff(me),K=LV.kp||(LV.kp={}),left=L.reg-LV.t;
+   if(LV.pulled&&LV.pulled[1-me]&&!K.theyPull){K.theyPull=1;return kpAsk("They pulled their goalie",`${L.sides[1-me].name} have six attackers.`,[["Protect the net","Shorten the bench, block shots",()=>{igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:-1}));igSetBench(me,"short")},true],["Go for the empty net","Keep pressing",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1}))],["Stay the course","No change",null]])}
+   if(!L.ot&&left>0&&left<=130*L.P/1200&&!K.final2){K.final2=1;if(d<0)I.asked.late=1;
+    return kpAsk(d===0?"Tied, final two minutes":d>0?`Up ${d}, final two minutes`:`Down ${-d}, final two minutes`,`${mmss(left)} left.`,d<0?[["Pull the goalie","Six attackers now",()=>igPull(me,"out"),true],...(I.to[me]?[]:[["Call timeout","Rest your top guys",()=>igTimeout(me,false)]]),["Push the pace","Not yet on the goalie",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1,fc:1}))]]
+     :d>0?[["Shut it down","Defensive posture, shorten the bench",()=>{igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:-1}));igSetBench(me,"short")},true],["Stay the course","No change",null]]
+     :[["Go for the win","Push the pace",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1,fc:1}))],["Play for overtime","Sit back, no chances",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:-1})),true],["Stay the course","No change",null]])}}}catch(e){console.warn(e)}}
+ const b=$("lvKeyMo");if(b)b.onclick=()=>bcSkip()}
+{const eg=endGoal;endGoal=function(){if(LV&&LV.goal&&LV.goal.replay){$("lvGoal").hidden=true;LV.goal=null;return}return eg()}}
+function spPenCard(q){if(!q)return;const L=LV.L,I=LV.ig,me=I&&I.me>=0&&igManual(I.me)?I.me:-1,S=spS(),box=$("lvAsk"),wasRun=LV.run;LV.run=false;$("lvPlay").textContent="Play";
+ const close=()=>{box.hidden=true;LV.run=true;$("lvPlay").textContent="Pause";if(I)I.panelDirty=true;renderSide()};
+ const pp=1-q.side,k=me<0?null:me===pp?"pp":"pk",opts=k&&S?Object.keys(SP[k]).map(id=>{const f=spFit(me,k,id),[gl]=spGrade(f.v),b=el("button",S.form[me][k]===id?"primary":"",el("b","",spName(k,id)),el("small","",`${gl} · ${SP[k][id].d}`));b.onclick=()=>{S.form[me][k]=id;spCx(`${SP_KIND[k]}: ${spName(k,id)}`,null,"form");close()};return b}):[];
+ const go=el("button",opts.length?"":"primary","Continue");go.onclick=close;
+ box.replaceChildren(el("div","lv-goal ig-ask kp-ask",el("div","lv-goal-info",el("small","kp-tag","PENALTY"),el("div","lv-goal-h",`${q.p.name}, ${q.name.toLowerCase()}`),el("div","",`${elapsed(q.t,L.P)} · ${L.sides[q.side].name} shorthanded. ${L.sides[pp].name} on the power play.`),
+  ...(opts.length?[el("div","",k==="pp"?"How do you set up the power play?":"How do you kill it?")]:[]),el("div","pe-buttons kp-opts",...opts,go))));box.hidden=false}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v55 (291c1d4ab4)";
+window.GAME_BUILD="v56 (77cb7c4e44)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
