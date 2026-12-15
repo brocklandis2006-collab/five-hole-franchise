@@ -1140,6 +1140,21 @@ table.gs-on .gs-th:hover{color:var(--blue)}
  .fd-wrap{margin:8px 0 12px;max-height:none;border-radius:0}
  .fd-tbl .fd-pick{min-height:36px}
 }
+/* v62: promotion & relegation */
+#stand tr.pr-up td{background:color-mix(in srgb,#2f9e5b 13%,transparent)}
+#stand tr.pr-upo td{background:color-mix(in srgb,#2f9e5b 6%,transparent)}
+#stand tr.pr-down td{background:color-mix(in srgb,#d64545 13%,transparent)}
+#stand tr.pr-downo td{background:color-mix(in srgb,#e8913a 12%,transparent)}
+#stand tr.pr-cut td{border-bottom:2px solid var(--blue)}
+#stand td.pr-po{font-weight:700}
+.pr-key{display:inline-block;padding:1px 8px;border-radius:6px;margin:0 6px 4px 0;font-size:12px}
+.pr-key.pr-up{background:color-mix(in srgb,#2f9e5b 18%,transparent)}.pr-key.pr-upo{background:color-mix(in srgb,#2f9e5b 8%,transparent)}
+.pr-key.pr-down{background:color-mix(in srgb,#d64545 18%,transparent)}.pr-key.pr-downo{background:color-mix(in srgb,#e8913a 16%,transparent)}
+.pr-po-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
+.pr-mb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.pr-ln{font-size:13px;margin-top:3px}
+.pr-card{margin-top:4px}
+.pr-hist td,.pr-hist th{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3027,7 +3042,7 @@ function CT(){const L=league.ct||(league.ct={});if(L.cap==null){L.cap=+cfg().cap
 const capNow=()=>CT().cap,capSc=()=>capNow()/95.5,capLim=()=>capOnF()?capNow():Infinity;
 const minSal=()=>Math.round(capNow()*.008115*1000)/1000,maxSal=()=>Math.round(capNow()*.2*40)/40;
 const buryAmt=()=>Math.round(capNow()*.01204*1000)/1000,elcMax=()=>Math.round(capNow()*.01021*1000)/1000;
-const capFloorAmt=()=>capOnF()?Math.round(capNow()*(+cfg().capFloor||0)*10)/10:0;
+const capFloorAmt=t=>capOnF()?Math.round((t?capLimT(t):capNow())*(+cfg().capFloor||0)*10)/10:0;
 const r25=x=>Math.round(x*40)/40,ceil25=x=>Math.ceil(x*40-1e-6)/40;
 const salClamp=x=>Math.max(minSal(),Math.min(maxSal(),r25(x)));
 function money(x){x=+x||0;if(Math.abs(x)<1e-9)return"$0";const neg=x<0;x=Math.abs(x);const s=x>=.9995?`$${Math.round(x*100)/100}M`:`$${Math.round(x*1000)}K`;return(neg?"−":"")+s}
@@ -3059,7 +3074,7 @@ const farmHit=p=>ctAdv()&&p.k&&p.k.two?0:Math.max(0,capHit(p)-buryAmt());
 const deadNow=t=>(t.dead||[]).filter(d=>d.yrs>0).reduce((a,d)=>a+d.amt,0);
 const payrollOf=(t,maj,farm)=>maj.reduce((a,p)=>a+capHit(p),0)+farm.reduce((a,p)=>a+farmHit(p),0)+deadNow(t);
 const payroll=t=>payrollOf(t,ctMaj(t),ctFarm(t));
-const capSpace=t=>capLim()-payroll(t);
+const capSpace=t=>capLimT(t)-payroll(t);
 const nmcBlocks=p=>ctAdv()&&!!p.k&&p.k.cl==="nmc"&&p.k.yrs>0&&!p.k.exp;
 
 // ----- Signing -----
@@ -3138,7 +3153,7 @@ function ctCalibrate(){const L=CT(),n=league.teams.length,top=league.teams.flatM
  const old=L.mkt;L.mkt=1;const raw=top.reduce((a,p)=>a+mvBase(p.ovr)*capSc()*ageF(p)*prodF(p),0),target=.98*capNow()*n-top.length*minSal();
  const want=Math.max(.4,Math.min(3,target/Math.max(1,raw)));L.mkt=old&&L.init?Math.sqrt(old*want):want}
 // Brings a club's payroll inside the floor and the cap by scaling the non-minimum salaries (used once, when contracts are created).
-function ctFit(t){const hi=capNow()*.975,lo=Math.min(hi,capFloorAmt()+capNow()*.03);let pay=payroll(t);if(pay<=hi&&pay>=lo)return;
+function ctFit(t){const hi=capLimT(t)*.975,lo=Math.min(hi,capFloorAmt(t)+capNow()*.03);let pay=payroll(t);if(pay<=hi&&pay>=lo)return;
  const flex=ctMaj(t).filter(p=>p.k&&!p.k.elc&&p.k.sal>minSal()+.05),fx=flex.reduce((a,p)=>a+capHit(p)-minSal(),0);if(!fx)return;
  const f=Math.max(.3,Math.min(2.5,1+((pay>hi?hi:lo)-pay)/fx));flex.forEach(p=>{p.k.sal=salClamp(minSal()+(p.k.sal-minSal())*f)})}
 // First time contracts are switched on: everyone gets a deal that fits.
@@ -3196,7 +3211,7 @@ function cpuBids(){const o=league.off.ct;
  league.teams.forEach((t,ti)=>{if(ti===league.me&&ctUserRuns())return;
   const pct=teamPct(ti),mode=pct>.56?"contend":pct<.44?"rebuild":"middle";
   let room=budgetOf(t,ti)-payroll(t)-o.rfa.filter(r=>r.ti===ti).reduce((a,r)=>{const p=findPlayer(x=>x.id===r.id);return a+(p?askFor(p.p,2):0)},0);
-  const maj=ctMaj(t),poor=payroll(t)<capFloorAmt();let n=0;
+  const maj=ctMaj(t),poor=payroll(t)<capFloorAmt(t);let n=0;
   for(const p of fa){if(n>=(poor?5:3)||room<minSal())break;if(rfaIds.has(p.id))continue;
    const g=grp(p),mine=maj.filter(x=>grp(x)===g&&!(x.k&&x.k.exp)).sort((a,b)=>b.ovr-a.ovr),cut=mine[MIN[g]-1];
    if(!(mine.length<MIN[g]||!cut||p.ovr>cut.ovr+1||(poor&&p.ovr>=cut.ovr-2)))continue;
@@ -3218,15 +3233,15 @@ function ctFaDay(){const o=league.off.ct;if(o.ph!=="fa"||o.sheet)return;const me
  // Your offer sheets on restricted players held by CPU clubs.
  o.rfa.slice().forEach(r=>{const bid=(o.bids[r.id]||[]).find(b=>b.ti===me);const f=findPlayer(x=>x.id===r.id);if(!f){o.rfa.splice(o.rfa.indexOf(r),1);return}const p=f.p,own=league.teams[r.ti];
   if(bid){delete o.bids[r.id];if(bid.sal<askFor(p,bid.yrs)*.97){log.push({me:1,txt:`${p.name} turned down your offer sheet.`});return}
-   const ratio=bid.sal/mv(p),fits=payroll(own)+bid.sal<=capLim(),match=fits&&Math.random()<(ratio<=1.1?.85:ratio<=1.3?.5:.15);o.rfa.splice(o.rfa.indexOf(r),1);
+   const ratio=bid.sal/mv(p),fits=payroll(own)+bid.sal<=capLimT(own),match=fits&&Math.random()<(ratio<=1.1?.85:ratio<=1.3?.5:.15);o.rfa.splice(o.rfa.indexOf(r),1);
    if(match){ctSign(own,p,bid,"re");log.push({me:1,txt:`${own.name} matched your offer sheet for ${p.name}.`});newsAdd("contract",2,`${own.name} match offer sheet`,`${own.name} keep ${p.name} by matching a ${bid.yrs}-year, ${money(bid.sal)}-a-season offer sheet from ${league.teams[me].name}.`,{ti:[r.ti,me],ps:[p],lg:"major"})}
    else{const c=compOf(bid.sal);for(const l of [own.players,own.minors]){const i=l.indexOf(p);if(i>=0)l.splice(i,1)}delete own.lines;delete own.lines2;payComp(me,r.ti,c);ctSign(league.teams[me],p,bid,"fa");
     ctMend(own);log.push({me:1,txt:`${own.name} declined to match: ${p.name} is yours. They get your ${compTxt(c)}.`});newsAdd("contract",3,`${league.teams[me].name} land ${p.name} with an offer sheet`,`${own.name} decline to match and receive ${compTxt(c)} as compensation.`,{ti:[r.ti,me],ps:[p],lg:"major"})}
    return}
-  if(Math.random()<.35){const y=idealTerm(p),sal=reqFor(p,own,y);if(payroll(own)+sal>capLim())return;o.rfa.splice(o.rfa.indexOf(r),1);ctSign(own,p,{sal,yrs:y},"re")}});
+  if(Math.random()<.35){const y=idealTerm(p),sal=reqFor(p,own,y);if(payroll(own)+sal>capLimT(own))return;o.rfa.splice(o.rfa.indexOf(r),1);ctSign(own,p,{sal,yrs:y},"re")}});
  // Unrestricted free agents choose, best players first.
  [...league.fa].sort((a,b)=>b.ovr-a.ovr).forEach(p=>{const bids=(o.bids[p.id]||[]).map(b=>({b,s:bidScore(p,b)+(Math.random()-.5)*.04})).sort((x,y)=>y.s-x.s);if(!bids.length)return;
-  for(const{b,s}of bids){if(s<thr)break;const t=league.teams[b.ti];if(payroll(t)+b.sal>capLim()+1e-6)continue;if(b.ti!==me&&total(t)>=52)continue;
+  for(const{b,s}of bids){if(s<thr)break;const t=league.teams[b.ti];if(payroll(t)+b.sal>capLimT(t)+1e-6)continue;if(b.ti!==me&&total(t)>=52)continue;
    delete o.bids[p.id];ctSign(t,p,b,"fa");
    const mine=bids.some(x=>x.b.ti===me);if(b.ti===me)log.push({me:1,txt:`${p.name} accepted your offer: ${b.yrs} year${b.yrs>1?"s":""} at ${money(b.sal)}.`});
    else if(mine)log.push({me:1,txt:`${p.name} chose ${t.name} (${b.yrs} × ${money(b.sal)}) over your offer.`});
@@ -3241,20 +3256,20 @@ function ctFaDay(){const o=league.off.ct;if(o.ph!=="fa"||o.sheet)return;const me
  o.log=log;o.day++;if(o.day>FA_DAYS)ctFaEnd();else cpuBids()}
 // Your answer to an offer sheet: match it (he signs those terms with you) or take the picks.
 function ctSheet(match){const o=league.off.ct,s=o.sheet;if(!s)return;o.sheet=null;const f=findPlayer(x=>x.id===s.id);if(!f)return;const p=f.p,me=league.teams[league.me],other=league.teams[s.ti];
- if(match){if(payroll(me)+s.sal>capLim()+1e-6){o.sheet=s;return alert(`Matching would put you ${money(payroll(me)+s.sal-capNow())} over the cap.`)}ctSign(me,p,s,"re");o.log.push({me:1,txt:`You matched ${other.name}'s offer sheet: ${p.name} stays on ${s.yrs} × ${money(s.sal)}.`})}
+ if(match){if(payroll(me)+s.sal>capLimT(me)+1e-6){o.sheet=s;return alert(`Matching would put you ${money(payroll(me)+s.sal-capNow())} over the cap.`)}ctSign(me,p,s,"re");o.log.push({me:1,txt:`You matched ${other.name}'s offer sheet: ${p.name} stays on ${s.yrs} × ${money(s.sal)}.`})}
  else{for(const l of [me.players,me.minors]){const i=l.indexOf(p);if(i>=0)l.splice(i,1)}delete me.lines;delete me.lines2;payComp(s.ti,league.me,s.comp);ctSign(other,p,s,"fa");
   ctMend(me);o.log.push({me:1,txt:`${p.name} leaves for ${other.name}. You get their ${compTxt(s.comp)}.`});newsAdd("contract",3,`${other.name} pry ${p.name} loose with an offer sheet`,`${me.name} decline to match a ${s.yrs}-year, ${money(s.sal)}-a-season offer sheet and receive ${compTxt(s.comp)}.`,{ti:[s.ti,league.me],ps:[p],lg:"major"})}}
 // Free agency wraps up: restricted players still unsigned take their qualifying offers (yours) or re-sign (CPU), anyone else unsigned leaves.
 function ctFaEnd(){const o=league.off.ct;o.ph="done";o.sheet=null;o.bids={};
  league.teams.forEach((t,ti)=>ctOrg(t).filter(p=>p.k&&p.k.exp).forEach(p=>{const mine=ti===league.me&&ctUserRuns();
-  if(isRFA(p)&&(mine||o.rfa.some(r=>r.id===p.id))){const sal=mine?qoOf(p):reqFor(p,t,1);if(!mine&&payroll(t)+sal>capLim())return ctLetGo(t,p);setK(p,{sal,yrs:mine?1:idealTerm(p)});if(mine)o.log.push({me:1,txt:`${p.name} signs his qualifying offer: 1 year at ${money(sal)}.`})}
-  else if(!mine){const y=idealTerm(p),sal=reqFor(p,t,y);if(payroll(t)+sal<=capLim()*.98&&roleIdx(p,t)<3)setK(p,{sal,yrs:y});else ctLetGo(t,p)}
+  if(isRFA(p)&&(mine||o.rfa.some(r=>r.id===p.id))){const sal=mine?qoOf(p):reqFor(p,t,1);if(!mine&&payroll(t)+sal>capLimT(t))return ctLetGo(t,p);setK(p,{sal,yrs:mine?1:idealTerm(p)});if(mine)o.log.push({me:1,txt:`${p.name} signs his qualifying offer: 1 year at ${money(sal)}.`})}
+  else if(!mine){const y=idealTerm(p),sal=reqFor(p,t,y);if(payroll(t)+sal<=capLimT(t)*.98&&roleIdx(p,t)<3)setK(p,{sal,yrs:y});else ctLetGo(t,p)}
   else ctLetGo(t,p)}));o.rfa=[];league.teams.forEach(ctMend);
  league.fa.forEach(p=>p.faDisc=Math.min(p.faDisc||1,.8));
  const big=(o.signed||[]).sort((a,b)=>b.sal*b.yrs-a.sal*a.yrs).slice(0,4);if(big.length)newsAdd("contract",2,"Free agency wraps up",`${(o.signed||[]).length} free agents signed. The biggest deals: ${big.map(x=>`${x.name} to ${league.teams[x.ti].name} (${x.yrs} × ${money(x.sal)})`).join("; ")}.`,{ti:big.map(x=>x.ti),ps:big.map(x=>{const f=findPlayer(q=>q.id===x.id);return f&&f.p}).filter(Boolean),lg:"major"})}
 // CPU clubs end the offseason legal: over the cap they bury or let go of the worst value contracts; under the floor they sign free agents.
 function ctComply(t){let n=0,moved=0;const listOf=p=>t.players.includes(p)?t.players:t.minors;
- while(payroll(t)>capLim()+1e-6&&n++<14){const maj=ctMaj(t),worth=(p,r)=>value(p)/Math.max(.05,r);
+ while(payroll(t)>capLimT(t)+1e-6&&n++<14){const maj=ctMaj(t),worth=(p,r)=>value(p)/Math.max(.05,r);
   // First choice: send a spare player down (only the part above the buried amount counts in the minors).
   const down=maj.filter(p=>p.k&&!p.k.exp&&!nmcBlocks(p)&&maj.filter(x=>grp(x)===grp(p)).length>MIN[grp(p)]&&capHit(p)-farmHit(p)>.1).sort((a,b)=>worth(a,capHit(a)-farmHit(a))-worth(b,capHit(b)-farmHit(b)))[0];
   if(down){maj.splice(maj.indexOf(down),1);ctFarm(t).push(down);moved=1;continue}
@@ -3266,12 +3281,12 @@ function ctComply(t){let n=0,moved=0;const listOf=p=>t.players.includes(p)?t.pla
   const opt=ctOrg(t).filter(p=>p.k&&!p.k.exp&&!nmcBlocks(p)&&spare(listOf(p),p)).map(p=>{const c=ctAdv()?buyoutCost(p):releaseCost(p),cur=maj.includes(p)?capHit(p):farmHit(p);return{p,c,r:cur-(c?c.amt:0)}})
    .filter(x=>x.r>.05).sort((a,b)=>worth(a.p,a.r)-worth(b.p,b.r))[0];if(!opt)break;
   if(opt.c)(t.dead=t.dead||[]).push({name:opt.p.name,amt:opt.c.amt,yrs:opt.c.yrs,why:ctAdv()?"buyout":"release"});ctLetGo(t,opt.p);moved=1}
- n=0;while(payroll(t)<capFloorAmt()-1e-6&&n++<8){if(total(t)>=50){const cut=ctOrg(t).filter(p=>p.k&&!p.k.exp&&!releaseCost(p)&&spare(listOf(p),p)).sort((a,b)=>value(a)-value(b))[0];if(!cut)break;ctLetGo(t,cut)}
+ n=0;while(payroll(t)<capFloorAmt(t)-1e-6&&n++<8){if(total(t)>=50){const cut=ctOrg(t).filter(p=>p.k&&!p.k.exp&&!releaseCost(p)&&spare(listOf(p),p)).sort((a,b)=>value(a)-value(b))[0];if(!cut)break;ctLetGo(t,cut)}
   const room=capSpace(t),p=[...league.fa].filter(p=>askFor(p,2)<=room).sort((a,b)=>b.ovr-a.ovr)[0];if(!p)break;ctSign(t,p,{sal:askFor(p,2),yrs:2},"fa");moved=1}
  floorPenalty(t)
  if(n||moved)ctMend(t)}
 // Under the floor when the offseason ends: the shortfall is charged to this season's cap, like the NHL making clubs pay up to the floor.
-function floorPenalty(t){const short=capFloorAmt()-payroll(t);if(short>1e-6)(t.dead=t.dead||[]).push({name:"League floor penalty",amt:Math.round(short*1000)/1000,yrs:1,why:"floor"});return short}
+function floorPenalty(t){const short=capFloorAmt(t)-payroll(t);if(short>1e-6)(t.dead=t.dead||[]).push({name:"League floor penalty",amt:Math.round(short*1000)/1000,yrs:1,why:"floor"});return short}
 // Retained-salary and clause checks for trades.
 function waives(p,ti){if(!ctAdv()||!p.k||!p.k.cl||p.k.exp)return true;const key=seasonYear()+":"+ti;p.k.wv=p.k.wv||{};if(key in p.k.wv)return p.k.wv[key];
  const pr=(p.k.cl==="nmc"?.6:1)*(.12+.75*Math.max(0,Math.min(1,(teamPct(ti)-.35)/.4))*(p.age>=30?1.1:.85));return p.k.wv[key]=Math.random()<Math.min(.85,pr)}
@@ -3281,7 +3296,7 @@ const ctShort=p=>!p.k?"—":p.k.exp?`Unsigned (${p.k.st})`:`${money(capHit(p))} 
 
 // ================= Contracts: screens =================
 const ctName=p=>{const b=el("button","pl",p.name);b.onclick=e=>{e.stopPropagation();showCard(findPlayer(x=>x===p))};return b};
-function ctBar(t){const pay=payroll(t),cap=capNow(),fl=capFloorAmt(),sp=cap-pay,pct=x=>Math.max(0,Math.min(100,x/cap*100));
+function ctBar(t){const pay=payroll(t),cap=capLimT(t),fl=capFloorAmt(t),sp=cap-pay,pct=x=>Math.max(0,Math.min(100,x/cap*100));
  const tile=(k,v,cls,note)=>el("div","ct-tile"+(cls?" "+cls:""),el("small","",k),el("b","",v),...(note?[el("small","",note)]:[]));
  const bar=el("div","ct-bar",el("i",pay>cap?"over":""));bar.firstChild.style.width=pct(pay)+"%";
  if(fl){const f=el("b","");f.style.left=pct(fl)+"%";f.title="Cap floor";bar.append(f)}
@@ -3384,7 +3399,7 @@ function ctOffPanel(){const o=league.off.ct,t=league.teams[league.me],run=ctUser
    out.push(el("h3","","Restricted free agents"),el("p","aw-line","Sign one to an offer sheet: his club can match it to keep him; if they don't, he's yours and they get your picks in the next draft. They may also re-sign him before you get there."),el("div","wrap",rt))}
   const nx=el("button","primary",o.day>=FA_DAYS?"Finish free agency":`End day ${o.day} →`);nx.disabled=!!o.sheet;nx.onclick=()=>{onMajor(ctFaDay);save();show()};
   out.push(el("div","ct-go",nx,...(o.sheet?[el("span","aw-line","Answer the offer sheet first.")]:[])))}
- else{const pay=payroll(t);if(pay>capLim()+1e-6){const fx=el("button","","Get me under the cap");fx.onclick=()=>{if(!confirm(`Let your staff clear ${money(pay-capNow())}? They'll send players to the minors or swap them for cheaper farm players first, then ${ctAdv()?"buy out":"release"} the contracts that free the most room for the least talent.`))return;onMajor(()=>ctComply(t));save();show()};
+ else{const pay=payroll(t);if(pay>capLimT(t)+1e-6){const fx=el("button","","Get me under the cap");fx.onclick=()=>{if(!confirm(`Let your staff clear ${money(pay-capNow())}? They'll send players to the minors or swap them for cheaper farm players first, then ${ctAdv()?"buy out":"release"} the contracts that free the most room for the least talent.`))return;onMajor(()=>ctComply(t));save();show()};
    out.push(el("div","ct-alert",el("b","","Over the cap: "),`you're ${money(pay-capNow())} over. Trade, release${ctAdv()?" or buy out":""} players, or send players down before you finish.`,el("div","ct-go",fx)))}
   out.push(el("p","",el("b","","Free agency is over. "),"Set your roster below (at most 50 players, 23 in the majors)"+(capOnF()?", get under the cap"+(capFloorAmt()?" and above the floor":""):"")+", then finish the offseason. Unsigned players can still be signed during the season from Roster → Contracts."));
   if(o.log.length)out.push(el("div","ct-log",el("b","","Last day"),...o.log.map(x=>el("div",x.me?"me":"",x.txt))))}
@@ -3887,7 +3902,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random"},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random",prOn:0,prTiers:2,prT1:"auto",prT2:"auto",prSplit:"strength",prMove:2,prPlayoff:1,prChamp:"po",prCap:0},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3956,6 +3971,15 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["lotto","Lottery teams",same([2,4,6,8,10,12,14,16,20,24,32,48]),"How many of the worst teams are in the draft lottery. Every lottery pick is drawn, with the worst records getting the best odds; everyone else picks in reverse order of the standings. The Lottery tab shows the odds."],
  ["draft","Draft class talent",LEVELS,"How good each year's prospects are compared with a normal class.",{"-8":"Much weaker classes: few prospects become regulars.","-4":"Somewhat weaker classes.",0:"Normal classes.",4:"Deeper classes, with more future stars.",8:"Very deep classes, full of future stars."}],
  ["fog","Prospect fog",SW,"How much you know about draft prospects.",{1:"On: you see only what your scouts report (overall, archetype and letter grades, which can be a little off). Potential stays hidden.",0:"Off: prospects show full ratings and potential, like players already in the league."}],
+ ["prOn","Promotion & relegation",SW,"Split the big league into tiers. The bottom clubs of a tier go down and the top clubs of the tier below come up, every season.",{1:"On: two or three tiers, each with its own schedule and champion. Every club keeps its farm team. Needs at least 16 clubs (24 for three tiers).",0:"Off: one big league, as usual."}],
+ ["prTiers","Tiers",[[2,"2 tiers"],[3,"3 tiers"]],"",{2:"A top tier and a second tier.",3:"Three tiers (needs at least 24 clubs)."}],
+ ["prT1","Clubs in the top tier",[["auto","Even split"],[8,"8 clubs"],[9,"9 clubs"],[10,"10 clubs"],[11,"11 clubs"],[12,"12 clubs"],[13,"13 clubs"],[14,"14 clubs"],[15,"15 clubs"],[16,"16 clubs"],[17,"17 clubs"],[18,"18 clubs"],[19,"19 clubs"],[20,"20 clubs"],[21,"21 clubs"],[22,"22 clubs"],[23,"23 clubs"],[24,"24 clubs"],[25,"25 clubs"],[26,"26 clubs"],[27,"27 clubs"],[28,"28 clubs"],[29,"29 clubs"],[30,"30 clubs"],[31,"31 clubs"],[32,"32 clubs"],[33,"33 clubs"],[34,"34 clubs"],[35,"35 clubs"],[36,"36 clubs"],[37,"37 clubs"],[38,"38 clubs"],[39,"39 clubs"],[40,"40 clubs"]],"The rest go to the lower tier(s). Each tier needs at least 8 clubs.",{auto:"The clubs are split as evenly as possible."}],
+ ["prT2","Clubs in the second tier",[["auto","Even split"],[8,"8 clubs"],[9,"9 clubs"],[10,"10 clubs"],[11,"11 clubs"],[12,"12 clubs"],[13,"13 clubs"],[14,"14 clubs"],[15,"15 clubs"],[16,"16 clubs"],[17,"17 clubs"],[18,"18 clubs"],[19,"19 clubs"],[20,"20 clubs"],[21,"21 clubs"],[22,"22 clubs"],[23,"23 clubs"],[24,"24 clubs"],[25,"25 clubs"],[26,"26 clubs"],[27,"27 clubs"],[28,"28 clubs"],[29,"29 clubs"],[30,"30 clubs"],[31,"31 clubs"],[32,"32 clubs"],[33,"33 clubs"],[34,"34 clubs"],[35,"35 clubs"],[36,"36 clubs"],[37,"37 clubs"],[38,"38 clubs"],[39,"39 clubs"],[40,"40 clubs"]],"With three tiers; the third tier gets the rest.",{auto:"The rest are split evenly between tiers 2 and 3."}],
+ ["prSplit","Who starts where",[["strength","By strength"],["random","At random"]],"",{strength:"The strongest clubs start in the top tier (after a fantasy draft, by the drafted rosters).",random:"Clubs are drawn into the tiers at random."}],
+ ["prMove","Clubs up and down",[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"How many clubs go straight up and straight down between each pair of tiers.",{1:"One club up, one down.",2:"Two up, two down.",3:"Three up, three down.",4:"Four up, four down."}],
+ ["prPlayoff","Promotion playoff",SW,"One more spot is decided by a playoff series.",{1:"On: the club just above the drop zone plays the club just below the promotion spots. The winner plays in the higher tier next season.",0:"Off: only the straight places move."}],
+ ["prChamp","Tier champions",[["po","Playoffs"],["table","First place"]],"How each tier crowns its champion.",{po:"Playoffs in every tier (the top tier uses the normal playoffs, about half of each tier qualifies).",table:"Whoever finishes first. No playoffs."}],
+ ["prCap","Lower-tier salary cap",[[0,"Same cap"],[.9,"90%"],[.85,"85%"],[.75,"75%"]],"With contracts on. A club relegated last summer keeps the top-tier cap for one season.",{0:"Every tier has the same cap.","0.9":"The second tier's cap is 90% of the top tier's (81% for a third tier).","0.85":"The second tier's cap is 85% of the top tier's (72% for a third tier).","0.75":"The second tier's cap is 75% of the top tier's (56% for a third tier)."}],
  ["fantasy","Fantasy draft",SW,"Start the league with a draft instead of the generated rosters.",{1:"On: every player, big club and farm, goes into one pool and all clubs draft their organizations from scratch. You make your club's picks (or sim them). You can also redraft later, before any season's first game, from Settings.",0:"Off: clubs start with their generated rosters."}],
  ["fdOrder","Draft order",[["snake","Snake"],["straight","Straight"]],"",{snake:"The order reverses every round: whoever picks last in round 1 picks first in round 2.",straight:"The same order every round."}],
  ["fdSlot","Your pick",[["random","Random"],["first","First"],["last","Last"]],"Where your club picks in round 1.",{random:"Drawn at random with everyone else.",first:"You pick first overall.",last:"You pick last in round 1 (and first in round 2 with a snake draft)."}],
@@ -3964,10 +3988,10 @@ const SECTIONS=[["Season & playoffs","How long the season runs and how the playo
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
  ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","setPlays","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
- ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","banners","sfx"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot"]]];
+ ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","banners","sfx"]],["Promotion & relegation","Tiers, who moves up and down, and how champions are decided.",["prMove","prPlayoff","prChamp","prCap"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot","prOn","prTiers","prT1","prT2","prSplit"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
 const DEPS={olyManage:v=>+v.oly,olyEvery:v=>+v.oly,olyAt:v=>+v.oly,olySize:v=>+v.oly,olyStop:v=>+v.oly,ptsW:v=>v.ptsPreset==="custom",ptsOTW:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOW:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsOTL:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOL:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsL:v=>v.ptsPreset==="custom",ptsT:v=>v.ptsPreset==="custom"&&v.otAfter==="tie",otSk:v=>+v.otLen>0,staffMode:v=>+v.coaching,sysMode:v=>+v.coaching,fireable:v=>+v.coaching,capOn:v=>v.contracts!=="off",capAmt:v=>v.contracts!=="off",capGrow:v=>v.contracts!=="off",
- capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl,fdOrder:v=>+v.fantasy,fdSlot:v=>+v.fantasy};
+ capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl,fdOrder:v=>+v.fantasy,fdSlot:v=>+v.fantasy,prTiers:v=>+v.prOn,prT1:v=>+v.prOn,prT2:v=>+v.prOn&&+v.prTiers===3,prSplit:v=>+v.prOn,prMove:v=>+v.prOn,prPlayoff:v=>+v.prOn,prChamp:v=>+v.prOn,prCap:v=>+v.prOn&&v.contracts!=="off"};
 function fillCfg(id,v){const setup=id==="newcfg"||id==="olcfg",byK=Object.fromEntries(FIELDS.map(f=>[f[0],f])),rows={};
  const refresh=()=>{const cur=readCfg(id);for(const k in DEPS)if(rows[k])rows[k].hidden=!DEPS[k](cur)};
  const changed=()=>{refresh();if(!setup)autoSaveCfg()};
@@ -5140,12 +5164,12 @@ startup();
 {const fo=finishOff;finishOff=function(){const o=league.off&&league.off.ct;if(!ctOn()||!o)return fo();
  if(o.ph!=="done"&&ctUserRuns()&&!confirm("Finish now? The rest of free agency plays out without you: your unsigned players leave and your open offers are withdrawn."))return;
  if(o.ph!=="done")for(const id in o.bids)o.bids[id]=o.bids[id].filter(b=>b.ti!==league.me);
- if(o.ph==="resign")ctOpenFA();let n=0;while(o.ph==="fa"&&n++<12){if(o.sheet)ctSheet(payroll(league.teams[league.me])+o.sheet.sal<=capLim());ctFaDay()}
+ if(o.ph==="resign")ctOpenFA();let n=0;while(o.ph==="fa"&&n++<12){if(o.sheet)ctSheet(payroll(league.teams[league.me])+o.sheet.sal<=capLimT(league.teams[league.me]));ctFaDay()}
  const t=league.teams[league.off.me];fillOrg(t);fixMajors(t);ctSweep();
  if(ctUserRuns()){const pay=payroll(t);
-  if(pay>capLim()+1e-6){save();show();return alert(`You're ${money(pay-capNow())} over the ${money(capNow())} salary cap. Trade, release${ctAdv()?" or buy out":""} players, or send players to the minors (only the part of a salary above ${money(buryAmt())} counts down there), then finish the offseason.`)}
-  if(pay<capFloorAmt()-1e-6&&!confirm(`You're ${money(capFloorAmt()-pay)} under the ${money(capFloorAmt())} cap floor. If you finish now, the shortfall is charged to your cap this season as a floor penalty (it counts like dead money). Finish anyway?`)){save();show();return}}
- const short=ctUserRuns()?capFloorAmt()-payroll(t):0;fo();if(!league.off&&short>1e-6)floorPenalty(t);if(!league.off){ctSweep();league.teams.forEach((x,ti)=>{if(ti!==league.me||!ctUserRuns())ctComply(x)})}}}
+  if(pay>capLimT(t)+1e-6){save();show();return alert(`You're ${money(pay-capNow())} over the ${money(capNow())} salary cap. Trade, release${ctAdv()?" or buy out":""} players, or send players to the minors (only the part of a salary above ${money(buryAmt())} counts down there), then finish the offseason.`)}
+  if(pay<capFloorAmt(t)-1e-6&&!confirm(`You're ${money(capFloorAmt(t)-pay)} under the ${money(capFloorAmt(t))} cap floor. If you finish now, the shortfall is charged to your cap this season as a floor penalty (it counts like dead money). Finish anyway?`)){save();show();return}}
+ const short=ctUserRuns()?capFloorAmt(t)-payroll(t):0;fo();if(!league.off&&short>1e-6)floorPenalty(t);if(!league.off){ctSweep();league.teams.forEach((x,ti)=>{if(ti!==league.me||!ctUserRuns())ctComply(x)})}}}
 // Releasing a player leaves dead money (see releaseCost).
 {const rl=release;release=function(t,list,p){if(ctOn()&&p.k){const c=releaseCost(p);if(c)(t.dead=t.dead||[]).push({name:p.name,amt:c.amt,yrs:c.yrs,why:"release"});if(c&&(p.ovr>=76||capHit(p)>=capNow()*.03))newsAdd("contract",1,`${t.name} release ${p.name}`,`${p.name} (${p.pos}, ${p.ovr} OVR) becomes a free agent. ${money(c.amt)} stays on the ${t.name}' cap for ${c.yrs} season${c.yrs>1?"s":""}.`,{ti:[league.teams.indexOf(t)],ps:[p],lg:"major"})}
  delete p.k;p.fromTi=league.teams.indexOf(t);rl(t,list,p)}}
@@ -5195,7 +5219,7 @@ startup();
 {const sw=$("swap").onclick;$("swap").onclick=()=>{if(ctOn()){const t=league.teams[$("team").value],up=t.minors.find(p=>p.id==$("up").value),down=t.players.find(p=>p.id==$("down").value);
  if(up&&down){const[majIn,majOut]=league.flipped?[down,up]:[up,down];
   if(nmcBlocks(majOut))return alert(`${majOut.name} has a no-move clause: he can't be sent to the minors.`);
-  if(+$("team").value===league.me){const d=capHit(majIn)-farmHit(majIn)-(capHit(majOut)-farmHit(majOut));if(d>1e-6&&payroll(t)+d>capLim()+1e-6)return alert(`That call-up would put you ${money(payroll(t)+d-capNow())} over the cap.`)}}}sw()}}
+  if(+$("team").value===league.me){const d=capHit(majIn)-farmHit(majIn)-(capHit(majOut)-farmHit(majOut));if(d>1e-6&&payroll(t)+d>capLimT(t)+1e-6)return alert(`That call-up would put you ${money(payroll(t)+d-capNow())} over the cap.`)}}}sw()}}
 
 
 // ================= In-game coaching =================
@@ -5824,7 +5848,7 @@ function showTeamCard(ti,lg){if(isOly())return;lg=lg||curLg();const t=league.tea
    tile("Goals",`${c.gf}–${c.ga}`,`${c.gf-c.ga>0?"+":""}${c.gf-c.ga} goal difference`),
    tile("Special teams",`${c.ppo?(100*c.ppg/c.ppo).toFixed(1):"0.0"}% PP`,`${c.pko?(100-100*(c.ppga||0)/c.pko).toFixed(1):"0.0"}% PK`))}
  else tiles.append(tile("Record","—","No games yet this season"));
- try{if(major&&typeof ctOn==="function"&&ctOn()&&typeof payroll==="function")tiles.append(tile("Payroll",money(payroll(t)),capOnF()?`Cap ${money(capLim())}`:""))}catch(e){}
+ try{if(major&&typeof ctOn==="function"&&ctOn()&&typeof payroll==="function")tiles.append(tile("Payroll",money(payroll(t)),capOnF()?`Cap ${money(capLimT(t))}`:""))}catch(e){}
  if(s&&s.po){const po=s.po,alive=po.champ==null&&(po.alive||[]).includes(ti),inn=(po.seed||[]).includes(ti);tiles.append(tile("Playoffs",po.champ===ti?"Champions":alive?"Alive":inn?"Eliminated":"Missed",inn&&po.lab&&po.lab[ti]?`Seed ${po.lab[ti]}`:""))}
  const staff=t.staff?(major?t.staff.hc:t.staff.dev):null,cap=roster.find(p=>{try{return capRole(p,t,lg)==="C"}catch(e){return false}});
  const info=el("div","tm-info",...(staff?[el("div","",el("small","",major?"Head coach":"Farm head coach"),cBtn(staff))]:[]),...(cap?[el("div","",el("small","","Captain"),pBtn(cap))]:[]),
@@ -7293,10 +7317,147 @@ fdRedraftRow();
 // Offseason screen: a reminder that a redraft is possible once the offseason is done.
 {const so=showOff;showOff=function(){const r=so.apply(this,arguments);try{const v=$("offView");if(v&&league.off&&!$("fdOffNote")){const n=el("p","aw-line","🎲 Want a fresh start? Once the offseason is finished you can redraft the whole league (Settings › League & your team) before the first game.");n.id="fdOffNote";v.append(n)}}catch(e){}return r}}
 
+// ================= v62: promotion & relegation =================
+// The big league is split into tiers. Each tier is a "conference" of the major-league structure (league.struct.major.tiers=true), so the
+// structure editor, standings and schedule all work per tier; the schedule never crosses tiers. The farm league keeps its own (untiered) structure.
+// Season end (start of the offseason): the bottom clubs of a tier swap with the top clubs of the tier below; optionally a playoff series
+// decides one more spot. Champions per tier: playoffs (Tier 1 through the normal playoffs, lower tiers in their own brackets) or first place.
+// league.tiers={hist:[{yr,tiers:[[ti]],champs:[ti],up:[ti],down:[ti],po:[{a,b,w}]}]}; team: t.tyrs[k] seasons per tier, t.ttl=[{yr,k}] lower-tier titles, t.para (relegated last summer).
+const prOn=()=>!!(league&&!isOly()&&league.struct&&league.struct.major&&league.struct.major.tiers&&league.struct.major.confs.length>=2);
+const prT=()=>league.struct.major.confs; // the tiers, top first
+const prName=k=>(prT()[k]&&prT()[k].name)||"Tier "+(k+1);
+function prTierOf(ti){if(!prOn())return 0;const C=prT();for(let k=0;k<C.length;k++)if(C[k].divs.some(d=>d.t.includes(ti)))return k;return C.length-1}
+const prTeams=k=>prT()[k].divs.flatMap(d=>d.t);
+const prMoveN=()=>Math.max(1,Math.min(4,+cfg().prMove||2));
+const prPOon=()=>+(cfg().prPlayoff??1)===1;
+const prTable=()=>(cfg().prChamp||"po")==="table";
+const pow2f=x=>2**Math.floor(Math.log2(Math.max(1,x)));
+const prPOsize=k=>Math.max(2,Math.min(+cfg().po||16,pow2f(prTeams(k).length/2)));
+// Table order inside a tier (as on the standings page).
+function prOrder(k,s){s=s||league.season;return prTeams(k).sort((a,b)=>{const A=s.rec[a],B=s.rec[b];return ptsOf(B)-ptsOf(A)||B.w-A.w||(B.gf-B.ga)-(A.gf-A.ga)})}
+// Divisions inside a tier: by geography, 2 divisions from 12 clubs up.
+function prDivs(ids){const tids=ids.map(i=>league.teams[i].tid),D=ids.length>=12?2:1,a=autoAlign(tids,1,D)[0];return a.divs.map((d,j)=>({name:d.name,t:d.t.map(x=>ids[x]).sort((p,q)=>p-q)}))}
+// Splits the league into tiers. sizes: clubs per tier (top first). how: "strength" | "random".
+function prSplit(sizes,how){const n=league.teams.length,str=i=>{const t=league.teams[i];const top=[...t.players].sort((a,b)=>b.ovr-a.ovr).slice(0,20);return top.reduce((a,p)=>a+p.ovr,0)/(top.length||1)};
+ const ids=[...Array(n).keys()];if(how==="random")ids.sort(()=>Math.random()-.5);else ids.sort((a,b)=>str(b)-str(a));
+ const old=league.struct.major,confs=[];let s=0;sizes.forEach((z,k)=>{const part=ids.slice(s,s+z);s+=z;confs.push({name:(old.tiers&&old.confs[k]&&old.confs[k].name)||"Tier "+(k+1),divs:prDivs(part)})});
+ league.struct.major=Object.assign({},old,{confs,tiers:true,fmt:"conf"})}
+function prSizes(n,K){const c=cfg();K=Math.max(2,Math.min(3,K));if(n<16)return null;if(K===3&&n<24)K=2;
+ let t1=c.prT1==="auto"||!c.prT1?Math.round(n/K):+c.prT1;t1=Math.max(8,Math.min(n-8*(K-1),t1));
+ if(K===2)return[t1,n-t1];let t2=c.prT2==="auto"||!c.prT2?Math.round((n-t1)/2):+c.prT2;t2=Math.max(8,Math.min(n-t1-8,t2));return[t1,t2,n-t1-t2]}
+function prInit(){const c=cfg(),n=league.teams.length,sizes=prSizes(n,+c.prTiers||2);if(!sizes){league.set.prOn=0;return false}
+ ensureStruct();const S=league.struct;if(S.minor&&S.minor.mirror!==false||!S.minor||!S.minor.confs)S.minor=Object.assign(JSON.parse(JSON.stringify(S.major)),{mirror:false}); // the farm league keeps the plain alignment
+ prSplit(sizes,c.prSplit||"strength");league.tiers=league.tiers||{hist:[]};prAfterSplit();return true}
+// A new split before the first game: rebuild the schedule, and fit payrolls to each tier's cap.
+function prAfterSplit(){const s=league.season;if(s&&!s.day){s.sched=null;ensureSched(s)}if(ctOn())league.teams.forEach(t=>{if(!t.allstar)ctFit(t)})}
+// ----- Schedule: no games across tiers -----
+{const pg=pairGames;pairGames=function(n,G,st){const out=pg(n,G,st);if(!st||!st.tiers)return out;const m=placeMap(st);
+ const keep=out.filter(p=>m[p.i]&&m[p.j]&&m[p.i][0]===m[p.j][0]);if(keep.length===out.length)return out;
+ // re-spread the games over the pairs inside each tier (the tier is the "conference": weights division / tier)
+ const w=schedW(st),wt=p=>m[p.i][1]===m[p.j][1]?w[0]:w[1],tot=Array(n).fill(0);keep.forEach(p=>{tot[p.i]+=wt(p);tot[p.j]+=wt(p)});
+ keep.forEach(p=>{p.x=G*wt(p)*(1/tot[p.i]+1/tot[p.j])/2;p.w=wt(p)});return keep}}
+// ----- Standings marks, playoffs -----
+{const cm=clinchMarks;clinchMarks=function(){if(prOn()&&!league.flipped)return{};return cm()}}
+function prWithTier1(fn){const S=league.struct,old=S.major,set=league.set,po0=set.po,rk=ranked,T1=new Set(prTeams(0));
+ S.major=Object.assign({},old,{confs:[old.confs[0]]});set.po=prPOsize(0);ranked=function(){return rk().filter(x=>T1.has(x.i))};
+ try{return fn()}finally{S.major=old;set.po=po0;ranked=rk}}
+{const ip=initPO;initPO=function(){const s=league.season;if(s.po||!prOn()||league.flipped)return ip();s.prYr=seasonYear();
+ if(prTable()){const w=prOrder(0)[0];s.po={alive:[w],seed:[w],lab:{[w]:"1"},fmt:"table",note:`${prName(0)} champions: first place.`,log:[],champ:null,need:(cfg().series+1)/2,table:true}}
+ else prWithTier1(ip);prPOinit(s)}}
+// A small bracket engine for the lower tiers and the promotion playoffs.
+function mbNew(list,kind,k){const seeds=[...list],alive=brOrder(seeds.length).map(m=>seeds[m-1]);return{kind,k,alive,seed:seeds,cur:null,log:[],champ:null,need:(cfg().series+1)/2}}
+function mbDay(mb,play,label){if(mb.champ!=null)return;const s=league.season,need=mb.need;
+ if(!mb.cur){mb.cur=[];for(let i=0;i<mb.alive.length;i+=2){let[a,b]=[mb.alive[i],mb.alive[i+1]];if(mb.seed.indexOf(a)>mb.seed.indexOf(b))[a,b]=[b,a];mb.cur.push({a,b,wa:0,wb:0,g:0})}}
+ mb.cur.forEach(sr=>{if(sr.wa>=need||sr.wb>=need)return;const home=[0,1,4,6].includes(sr.g++),h=home?sr.a:sr.b,a=home?sr.b:sr.a;const res=play(h,a),[x,y]=res;
+  const box=record(h,a,res,"po",`${label}, game ${sr.g}`);delete box.pp;(s.boxes=s.boxes||[]).push(box);if(h===league.me||a===league.me)(s.mine=s.mine||[]).push(box);(x>y)===(h===sr.a)?sr.wa++:sr.wb++});
+ if(mb.cur.every(sr=>sr.wa>=need||sr.wb>=need)){const next=mb.cur.map(sr=>sr.wa>=need?sr.a:sr.b);mb.log.push(mb.cur.map(sr=>{const w=sr.wa>=need?sr.a:sr.b;return`${league.teams[w].name} beat ${league.teams[w===sr.a?sr.b:sr.a].name} ${need}-${Math.min(sr.wa,sr.wb)}`}));
+  mb.alive=next;mb.cur=null;if(next.length===1){mb.champ=next[0];prMbDone(mb)}}}
+function prMbDone(mb){const t=league.teams[mb.champ];if(mb.kind==="tier"){try{newsAdd("playoffs",2,`${t.name} win the ${prName(mb.k)} title`,`The ${t.name} are ${prName(mb.k)} playoff champions.`,{ti:[mb.champ]})}catch(e){}}
+ else{const up=mb.champ===mb.lo;try{newsAdd("playoffs",2,up?`${t.name} win the promotion playoff`:`${t.name} survive the relegation playoff`,up?`The ${t.name} beat the ${league.teams[mb.hi].name} and move up to ${prName(mb.k)}.`:`The ${t.name} beat the ${league.teams[mb.lo].name} and stay in ${prName(mb.k)}.`,{ti:[mb.hi,mb.lo]})}catch(e){}}}
+function prPOinit(s){if(s.tpo)return;const K=prT().length,m=prMoveN(),T={tiers:{},promo:[]};
+ if(!prTable())for(let k=1;k<K;k++){const o=prOrder(k,s).slice(0,prPOsize(k));T.tiers[k]=mbNew(o,"tier",k)}
+ if(prPOon())for(let k=0;k<K-1;k++){const top=prOrder(k,s),low=prOrder(k+1,s);if(top.length>m+1&&low.length>m+1){const mb=mbNew([top[top.length-1-m],low[m]],"promo",k);mb.hi=top[top.length-1-m];mb.lo=low[m];T.promo.push(mb)}}
+ s.tpo=T}
+const prMbs=s=>s&&s.tpo?[...Object.values(s.tpo.tiers),...s.tpo.promo]:[];
+{const pd=poDay;poDay=function(keep){const s=league.season;if(!prOn()||league.flipped||s.day<totalDays())return pd.apply(this,arguments);
+ initPO();const po=s.po;if(po.champ!==null)return;
+ if(po.table){// first place is champion: play out any promotion series at once
+  const play=makeGame(true);s.boxes=[];prMbs(s).forEach(mb=>{let n=0;while(mb.champ==null&&n++<50)mbDay(mb,play,mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`)});
+  po.champ=po.alive[0];try{newsChamp(po.champ)}catch(e){}league.teams[po.champ].players.forEach(p=>{p.rings=(p.rings||0)+1});const t=league.teams[po.champ];t.titles=t.titles||{major:[],minor:[]};t.titles.major.push(seasonYear());return}
+ const r=pd.apply(this,arguments);if(league.pending)return r; // your live playoff game comes first
+ const play=makeGame(true);prMbs(s).forEach(mb=>mbDay(mb,play,mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`));
+ if(po.champ!==null)prMbs(s).forEach(mb=>{let n=0;while(mb.champ==null&&n++<50)mbDay(mb,play,mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`)}); // the season can't end with a series still going
+ return r}}
+// ----- Draft order: lowest tier, worst record picks first -----
+{const lo=lottery;lottery=function(){if(!prOn())return lo();const rk=ranked;ranked=function(){const r=rk(),tier=new Map(r.map(x=>[x.i,prTierOf(x.i)]));return[...r].sort((a,b)=>tier.get(a.i)-tier.get(b.i))};try{return lo()}finally{ranked=rk}}}
+// ----- Free agents prefer higher tiers -----
+{const bs=bidScore;bidScore=function(p,b){const s=bs(p,b);return prOn()?s-.05*prTierOf(b.ti):s}}
+// ----- Salary cap per tier (lower tiers can have a lower cap; a relegated club keeps the top cap for one season) -----
+function capLimT(t){const c=capLim();if(!prOn()||!t)return c;const f=+cfg().prCap||0,ti=league.teams.indexOf(t);if(!f||ti<0||t.para)return c;const k=prTierOf(ti);return k?c*Math.pow(f,k):c}
+// ----- Season end: who goes up, who goes down -----
+function prMove(){if(!prOn())return;const s=league.season;if(!s||!s.po||s.po.champ===null||s.prDone)return;s.prDone=true;
+ const K=prT().length,m=prMoveN(),yr=s.prYr??seasonYear()-1,H={yr,tiers:prT().map((c,k)=>prOrder(k,s)),champs:[],up:[],down:[],po:[]};
+ for(let k=0;k<K;k++){const mb=s.tpo&&s.tpo.tiers[k];H.champs.push(k===0?s.po.champ:mb&&mb.champ!=null?mb.champ:H.tiers[k][0])}
+ H.champs.forEach((ti,k)=>{if(k>0&&ti!=null){const t=league.teams[ti];(t.ttl=t.ttl||[]).push({yr,k})}});
+ league.teams.forEach((t,ti)=>{const k=prTierOf(ti);t.tyrs=t.tyrs||[0,0,0];t.tyrs[k]=(t.tyrs[k]||0)+1;delete t.para});
+ const moves=[];// [team, from, to]
+ for(let k=0;k<K-1;k++){const top=H.tiers[k],low=H.tiers[k+1];const dn=top.slice(-m),up=low.slice(0,m);dn.forEach(ti=>moves.push([ti,k,k+1]));up.forEach(ti=>moves.push([ti,k+1,k]));
+  const mb=s.tpo&&s.tpo.promo.find(x=>x.k===k);if(mb&&mb.champ!=null){H.po.push({a:mb.hi,b:mb.lo,w:mb.champ});if(mb.champ===mb.lo){moves.push([mb.hi,k,k+1]);moves.push([mb.lo,k+1,k])}}}
+ const tierIds=prT().map((c,k)=>prTeams(k));moves.forEach(([ti,f,to])=>{tierIds[f]=tierIds[f].filter(x=>x!==ti);tierIds[to].push(ti);(to<f?H.up:H.down).push(ti)});
+ const old=league.struct.major;league.struct.major=Object.assign({},old,{confs:old.confs.map((c,k)=>({name:c.name,divs:prDivs(tierIds[k])}))});
+ (league.tiers=league.tiers||{hist:[]}).hist.push(H);
+ const me=league.me;moves.forEach(([ti,f,to])=>{const t=league.teams[ti],up=to<f;
+  try{newsAdd("standings",ti===me||to===0||f===0?3:2,up?`${t.name} promoted to ${prName(to)}`:`${t.name} relegated to ${prName(to)}`,up?`The ${t.name} move up from ${prName(f)} and will play in ${prName(to)} next season.`:`The ${t.name} drop out of ${prName(f)} and will play in ${prName(to)} next season.`,{ti:[ti]})}catch(e){}
+  const hc=t.staff&&t.staff.hc;if(hc)hc.sec=Math.max(0,Math.min(100,(hc.sec??60)+(up?15:-25)));
+  if(isCareer()&&ti===me){const C=CAR();C.rep=Math.max(0,Math.min(100,C.rep+(up?5:-6)))}
+  if(!up){t.para=true;if(ctAdv())[...t.players,...t.minors].forEach(p=>{if(p.k&&!p.k.elc&&p.k.yrs>0&&p.k.sal>minSal()*2){p.k.sal=salClamp(p.k.sal*.8);p.k.rc=1}})}});
+ if(ctAdv()&&moves.some(([ti,f,to])=>to>f))try{newsAdd("contract",1,"Relegation clauses kick in",`Contracts at the relegated clubs drop 20% under their relegation clauses.`,{})}catch(e){}}
+{const so=startOff;startOff=function(){try{const f=league.flipped;if(f)flip(true);try{prMove()}finally{if(f)flip(true)}}catch(e){console.warn(e)}return so.apply(this,arguments)}}
+// ----- League creation -----
+{const nl=newLeague;newLeague=function(){const r=nl.apply(this,arguments);try{if(league&&+league.set.prOn){if(prInit())save()}}catch(e){console.warn(e)}return r}}
+// After a fantasy draft at creation, split the tiers again by the new rosters (when splitting by strength).
+{const ff=fdFinish;fdFinish=function(){const init=league.fd&&league.fd.init;const r=ff.apply(this,arguments);try{if(init&&prOn()&&(cfg().prSplit||"strength")==="strength"&&!league.season.day){prSplit(prT().map((c,k)=>prTeams(k).length),"strength");prAfterSplit();save()}}catch(e){console.warn(e)}return r}}
+// Keep the flag honest if the structure editor drops to one conference.
+{const es=ensureStruct;ensureStruct=function(){const r=es.apply(this,arguments);try{const M=league.struct.major;if(M.tiers&&M.confs.length<2)M.tiers=false}catch(e){}return r}}
+// ----- Standings: tiers with promotion/relegation zones -----
+function prStand(){if(!prOn()||league.flipped)return;const sel=$("standMode");if(!sel)return;
+ if(!sel.querySelector('option[value="tiers"]')){const o0=sel.querySelector('option[value="conf"]');const o=new Option("By tier","tiers");sel.insertBefore(o,sel.firstChild);prT().forEach((c,k)=>sel.insertBefore(new Option(prName(k),"tier"+k),o0));if(!sel._pr){sel.value="tiers";sel._pr=1}}
+ [...sel.options].forEach(o=>{if(/^tier\d$/.test(o.value))o.textContent=prName(+o.value.slice(4))});
+ const mode=sel.value;if(mode!=="tiers"&&!/^tier\d$/.test(mode))return;const s=league.season,K=prT().length,m=prMoveN(),pl=prPOon();
+ const head=document.createElement("tr");["Rank","Team","GP","W","L","OTL",...(hasTies()?["T"]:[]),"PTS","GB","GF","GA"].forEach(h=>head.append(cell("td",h)));
+ const rows=[head],ks=mode==="tiers"?[...Array(K).keys()]:[+mode.slice(4)];
+ ks.forEach(k=>{const o=prOrder(k),n=o.length,poN=prTable()?1:prPOsize(k);if(ks.length>1||true){const r=document.createElement("tr");r.className="grp-row";const td=cell("td",prName(k));td.colSpan=hasTies()?11:10;r.append(td);rows.push(r)}
+  o.forEach((i,j)=>{const c=s.rec[i],tr=document.createElement("tr");[j+1,league.teams[i].name+(i===league.me?" (you)":""),gpOf(c),c.w,c.l,c.otl,...(hasTies()?[c.t||0]:[]),ptsOf(c),gbOf(s.rec[o[0]],c),c.gf,c.ga].forEach(v=>tr.append(cell("td",v)));
+   const lt=logoTag(league.teams[i]);lt.style.cssText="width:24px;height:24px";tr.children[1].prepend(lt);
+   const z=k>0&&j<m?"pr-up":k>0&&pl&&j===m?"pr-upo":k<K-1&&j>=n-m?"pr-down":k<K-1&&pl&&j===n-1-m?"pr-downo":"";if(z)tr.classList.add(z);
+   if(j<poN&&!prTable())tr.children[0].classList.add("pr-po");if(j===poN-1&&!prTable())tr.classList.add("pr-cut");rows.push(tr)})});
+ $("stand").replaceChildren(...rows);
+ $("standKey").replaceChildren(el("span","pr-key pr-up","Promoted"),...(pl?[el("span","pr-key pr-upo","Promotion playoff")]:[]),el("span","pr-key pr-down","Relegated"),...(pl?[el("span","pr-key pr-downo","Relegation playoff")]:[]),...(prTable()?[el("span","aw-line"," First place in each tier is champion.")]:[el("span","aw-line"," Bold rank: playoff spot (line under the last one).")]))}
+{const sh=show;show=function(){const r=sh.apply(this,arguments);try{prStand();prRec();prPOview()}catch(e){console.warn(e)}return r}}
+function prRec(){if(!prOn()||league.flipped)return;const rec=$("rec");if(!rec)return;const me=league.me,k=prTierOf(me),o=prOrder(k);const tail=` · ${prName(k)}: #${o.indexOf(me)+1} of ${o.length}`;
+ const last=rec.lastChild;if(last&&last.nodeType===3&&!last.textContent.includes(prName(k)+":"))last.textContent=last.textContent.replace(/, #\d+ of \d+$/,"")+tail}
+// Playoffs screen: lower-tier brackets and the promotion playoffs under the main bracket.
+function prPOview(){const box=$("playoffs");if(!box||!prOn()||league.flipped)return;const s=league.season;let old=$("prPO");if(old)old.remove();if(!s||!s.tpo)return;
+ const mbs=prMbs(s);if(!mbs.length)return;const tn=i=>league.teams[i].name;
+ const sec=el("div","pr-po-box",...mbs.map(mb=>{const title=mb.kind==="promo"?`Promotion playoff: ${prName(mb.k)} / ${prName(mb.k+1)}`:`${prName(mb.k)} playoffs`;
+  const lines=[...mb.log.flat(),...(mb.cur||[]).map(sr=>`${tn(sr.a)} ${sr.wa}, ${tn(sr.b)} ${sr.wb}`)];
+  return el("div","pr-mb",el("b","",title),...(mb.champ!=null?[el("div","aw-line",mb.kind==="promo"?(mb.champ===mb.lo?`${tn(mb.lo)} go up, ${tn(mb.hi)} go down`:`${tn(mb.hi)} stay up`):`Champion: ${tn(mb.champ)}`)]:[]),...lines.map(x=>el("div","pr-ln",x)))}));
+ sec.id="prPO";box.append(sec)}
+// ----- History: promotion & relegation by season; team card honors -----
+{const sh=showHist;showHist=function(){sh();try{const v=$("histView");if(!v||v.hidden||!league||!league.tiers||!(league.tiers.hist||[]).length)return;let o=$("prHist");if(o)o.remove();
+ const tn=i=>league.teams[i]?league.teams[i].name:"?",H=[...league.tiers.hist].reverse();
+ const tbl=el("table","pr-hist",el("tr","",cell("th","Season"),...H[0].champs.map((_,k)=>cell("th",prName(k)+" champion")),cell("th","Promoted"),cell("th","Relegated")),
+  ...H.map(h=>el("tr","",cell("td",yrLabel(h.yr)),...h.champs.map(ti=>cell("td",ti==null?"—":tn(ti))),cell("td",h.up.map(tn).join(", ")||"—"),cell("td",h.down.map(tn).join(", ")||"—"))));
+ const sec=el("section","co-sec",el("h3","","Promotion & relegation"),el("div","wrap",tbl),el("p","aw-line","Seasons in "+prName(0)+": "+league.teams.map(t=>[t.name,(t.tyrs||[])[0]||0]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]+" "+x[1]).join(" · ")));sec.id="prHist";v.append(sec)}catch(e){console.warn(e)}}}
+{const tc=showTeamCard;showTeamCard=function(ti,lg){const r=tc.apply(this,arguments);try{if(prOn()&&(lg||curLg())!=="minor"){const dlg=$("tmDlg"),t=league.teams[ti],sub=dlg&&dlg.querySelector(".pc-sub,.tm-sub,.aw-line");
+  const bits=[prName(prTierOf(ti))];if(t.para)bits.push("relegated last season");if((t.ttl||[]).length)bits.push(t.ttl.map(x=>`${prName(x.k)} champions ${yrLabel(x.yr)}`).join(", "));
+  const y=t.tyrs||[];if(y[0])bits.push(`${y[0]} season${y[0]===1?"":"s"} in ${prName(0)}`);const p=el("div","pr-card aw-line",bits.join(" · "));
+  const head=dlg&&dlg.firstElementChild;if(head)head.append(p)}}catch(e){console.warn(e)}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v61 (5c98ee8b43)";
+window.GAME_BUILD="v62 (593546e139)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
