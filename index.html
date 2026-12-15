@@ -1067,6 +1067,52 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 .sp-play.locked{opacity:.55;cursor:not-allowed}
 .sp-chips{display:flex;flex-wrap:wrap;gap:6px}
 #roster tr.ir-row td{color:var(--muted)}#roster tr.ir-row{background:rgba(210,59,74,.05)}
+/* v59: UI sweep fixes */
+.u59-s{display:none}
+.ig-tip button{white-space:nowrap;flex:none}
+.pc-edit{margin:0;align-self:flex-start}
+/* draft: the prospects table has the shared filter bar (position, type, name), so the older duplicate filters go */
+#prospView>p:has(#prospPos){display:none}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ /* live controls: short labels, wrap instead of hiding buttons off-screen */
+ .lv-ctrl .u59-l{display:none}
+ .lv-ctrl .u59-s{display:inline}
+ #live .lv-ctrl{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+ #live .lv-ctrl button,#live .lv-ctrl select{min-height:36px}
+ #lvSide button,#lvSide select{min-height:36px}
+ .bc-x{min-width:40px;min-height:40px!important;font-size:18px}
+ #bcIntro{max-height:70%;overflow:auto}
+ /* settings: long option text never pushes the page sideways */
+ .set-row .set-ctl{max-width:100%;min-width:0}
+ .set-ctl select{max-width:100%}
+ /* identity editor: tabs wrap, sheet keeps its height between tabs */
+ .id-tabs{flex-wrap:wrap;overflow:visible;row-gap:6px}
+ /* coaching summary chips start at the left */
+ .co-sum{justify-content:flex-start}
+ /* section headers with buttons: the title gets its own line */
+ .co-sh{flex-wrap:wrap}
+ /* Olympics */
+ .ol-tabs{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
+ .ol-me{flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}
+ #oly .co-sec{overflow-x:auto}
+ #oly .co-sec table th,#oly .co-sec table td{padding-left:5px;padding-right:5px}
+}
+@media (max-width:700px) and (orientation:portrait){
+ #lvStats{display:none}
+ #live .lv-ctrl button,#live .lv-ctrl select{padding:6px 9px}
+ #idDlg[open]{min-height:min(88dvh,760px);display:flex;flex-direction:column}
+ #idDlg .id-body{flex:1}
+}
+@media (max-height:500px) and (orientation:landscape){
+ /* identity editor: smaller preview strip so the editing area gets the room */
+ #idDlg .id-head{padding-top:10px;padding-bottom:8px}
+ #idDlg .id-big svg{width:40px;height:40px}
+ #idDlg .id-prow{padding:6px 14px;gap:12px}
+ #idDlg .id-jer svg{width:56px;height:46px}
+ #idDlg .id-farm svg{width:38px;height:38px;margin-bottom:2px}
+ #idDlg .id-prow figcaption{font-size:10px}
+ #bcIntro{max-width:60%;right:auto}
+}
 </style>
 </head>
 <body>
@@ -7078,10 +7124,35 @@ function spFam(ti,id){const F=league.spF&&league.spF[ti];return Math.min(1,((F&&
 {const hd=healDay;healDay=function(){hd.apply(this,arguments);try{if(league.flipped)return;league.teams.forEach(t=>{(t.minors||[]).filter(p=>p.irFrom&&!p.inj).forEach(p=>{delete p.irFrom;const g=grp(p),w=t.players.filter(x=>grp(x)===g&&!x.inj).sort((a,b)=>a.ovr-b.ovr)[0];if(!w||w.ovr>=p.ovr)return;
   t.players[t.players.indexOf(w)]=p;t.minors[t.minors.indexOf(p)]=w;if(t.lines){const k=t.lines.indexOf(w.id);if(k>=0)t.lines[k]=p.id}if(t.lines2){const k=t.lines2.indexOf(p.id);if(k>=0)t.lines2[k]=w.id}})})}catch(e){console.warn(e)}}}
 
+// ================= v59: UI sweep fixes (live game, cards, identity editor, Olympics, draft, settings) =================
+const ui59Phone=()=>matchMedia("(max-width:700px),(max-height:500px) and (orientation:landscape)").matches;
+// ---------- Live: short control labels on phones (long label kept for desktop and tests) ----------
+function ui59Ctrl(){const S={lvKeyMo:"⏭ Key moment",lvNext:"⏩ Period",lvSkip:"⏭ End",lvClose:"✕"};
+ for(const id in S){const b=$(id);if(!b||b.querySelector(".u59-l"))continue;const long=b.textContent;b.replaceChildren(el("span","u59-l",long),el("span","u59-s",S[id]));if(!b.title)b.title=long}
+ const sp=$("lvSpeed");if(sp&&sp.parentElement&&sp.parentElement.tagName==="LABEL"){const lab=sp.parentElement;[...lab.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const s=el("span","u59-l",n.textContent);n.replaceWith(s)}})}
+ const k=$("lvKey");if(k&&k.parentElement&&!k.parentElement.querySelector(".u59-l")){const lab=k.parentElement;[...lab.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){n.replaceWith(el("span","u59-l",n.textContent),el("span","u59-s"," Key only"))}})}}
+// ---------- Live: storylines card goes away once the game moves on, or a pop-up shows ----------
+function ui59Intro(){const c=$("bcIntro");if(!c||!LV)return;if(c._t0==null)c._t0=LV.t;
+ const vis=id=>{const e=$(id);return e&&!e.hidden};if(LV.t-c._t0>45||LV.final||vis("lvGoal")||vis("lvAsk"))c.remove()}
+{const r=bcRender;bcRender=function(){const out=r.apply(this,arguments);try{
+  if(LV&&LV.final)document.querySelectorAll("#live .lv-top .bc-pp").forEach(e=>e.remove()); // no PP clock / empty-net tag on a final
+  ui59Intro()}catch(e){}return out}}
+{const s=bcSkip;bcSkip=function(){const c=$("bcIntro");if(c)c.remove();return s.apply(this,arguments)}}
+// ---------- Live: after the final, no line changes ----------
+{const f=finish;finish=function(){const r=f.apply(this,arguments);try{const b=$("lvChg");if(b&&LV&&LV.final)b.hidden=true;const c=$("bcIntro");if(c)c.remove()}catch(e){}return r}}
+{const c=chgBtn;chgBtn=function(){const r=c.apply(this,arguments);try{const b=$("lvChg");if(b&&LV&&LV.final)b.hidden=true}catch(e){}return r}}
+{const o=openLive;openLive=function(){const r=o.apply(this,arguments);try{ui59Ctrl()}catch(e){console.warn(e)}return r}}
+// ---------- Intermission report (and any table in the pop-up): short team names in the header on phones ----------
+function ui59Ask(){if(!ui59Phone()||!LV||!LV.L)return;const L=LV.L,names=L.sides.map(sd=>[sd.name,bcShort(sd.ti)]);
+ document.querySelectorAll("#lvAsk table th").forEach(th=>{const m=names.find(n=>n[0]===th.textContent);if(m)th.textContent=m[1]})}
+{const a=$("lvAsk");if(a)new MutationObserver(()=>{try{ui59Ask()}catch(e){}}).observe(a,{childList:true,subtree:true})}
+// ---------- Player card: "Edit player" is a normal button, not the big close-style one ----------
+{const s=showCard;showCard=function(){const r=s.apply(this,arguments);try{document.querySelectorAll("#card button.pc-close").forEach(b=>{if(/Edit player/.test(b.textContent)){b.classList.remove("pc-close");b.classList.add("pc-edit")}})}catch(e){}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v58 (3c11cc9b84)";
+window.GAME_BUILD="v59 (95d3ffe4a5)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
