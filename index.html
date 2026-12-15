@@ -1064,6 +1064,8 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 @media (max-width:700px),(max-height:500px) and (orientation:landscape){.sp-play{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:5px}.sp-play b,.sp-dia{flex:1 1 100%}}
 #live .sp-play{min-height:0}
 @media (max-height:500px) and (orientation:landscape){.sp-card{top:6px;bottom:auto}.sp-play{flex:0 0 150px}}
+.sp-play.locked{opacity:.55;cursor:not-allowed}
+.sp-chips{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -7047,10 +7049,30 @@ function spPenCard(q){if(!q)return;const L=LV.L,I=LV.ig,me=I&&I.me>=0&&igManual(
  box.replaceChildren(el("div","lv-goal ig-ask kp-ask",el("div","lv-goal-info",el("small","kp-tag","PENALTY"),el("div","lv-goal-h",`${q.p.name}, ${q.name.toLowerCase()}`),el("div","",`${elapsed(q.t,L.P)} · ${L.sides[q.side].name} shorthanded. ${L.sides[pp].name} on the power play.`),
   ...(opts.length?[el("div","",k==="pp"?"How do you set up the power play?":"How do you kill it?")]:[]),el("div","pe-buttons kp-opts",...opts,go))));box.hidden=false}
 
+// ===== v57: set plays phase 3: familiarity and coach unlocks =====
+// Advanced plays need a head coach with enough tactics; reps in live games make a play sharper (fades a little each offseason).
+const SP_LOCK={quick:62,cycle:58,o131:56,over:64,aggr:60,over6:62,breakout:55,tie:0,point:0,crash:0,clear:0,change:0,umb:0,box:0,diamond:0,crash6:0,point6:0};
+function spTeam(si){return league.teams[LV.L.sides[si].ti]}
+function spTac(t){try{if(!coachingOn()||!t||!t.staff||!t.staff.hc)return 99;const hc=t.staff.hc;if(hc.you&&typeof youC==="function"){const y=youC();if(y&&y.r&&y.r.tac!=null)return y.r.tac}return hc.r&&hc.r.tac!=null?hc.r.tac:60}catch(e){return 99}}
+const spLocked=(t,id)=>spTac(t)<(SP_LOCK[id]||0);
+function spFam(ti,id){const F=league.spF&&league.spF[ti];return Math.min(1,((F&&F[id])||0)/150)}
+{const f=spFit;spFit=function(si,k,id){const r=f(si,k,id);try{const fam=spFam(LV.L.sides[si].ti,id);if(fam>0){r.v=Math.min(95,r.v+8*fam);r.why.push(`familiar ${Math.round(fam*100)}%`)}}catch(e){}return r}}
+{const f=spStat;spStat=function(si,id,key,n){f(si,id,key,n);try{if(key==="n"&&id&&LV&&!LV.L.allstar){const ti=LV.L.sides[si].ti;league.spF=league.spF||{};const F=league.spF[ti]=league.spF[ti]||{};F[id]=(F[id]||0)+1}}catch(e){}}}
+{const f=spPick;spPick=function(si,k){const t=spTeam(si),ok=Object.keys(SP[k]).filter(id=>!spLocked(t,id));let id=f(si,k);if(!ok.includes(id)){id=ok.sort((a,b)=>spFit(si,k,b).v-spFit(si,k,a).v)[0]||id}return id}}
+{const f=spRenderCard;spRenderCard=function(){f();try{const C=spS()&&spS().card;if(!C)return;const t=spTeam(C.si),ids=Object.keys(SP[C.k]);
+  document.querySelectorAll("#spCard .sp-play").forEach((b,i)=>{const id=ids[i];if(spLocked(t,id)){b.disabled=true;b.classList.add("locked");b.append(el("span","sp-badge warn",`🔒 Needs a ${SP_LOCK[id]}+ tactics coach`))}})}catch(e){console.warn(e)}}}
+{const f=spPenCard;spPenCard=function(q){f(q);try{const I=LV.ig,me=I&&I.me;if(me==null||me<0)return;const t=spTeam(me);document.querySelectorAll("#lvAsk .kp-opts button").forEach(b=>{const nm=b.querySelector("b");if(!nm)return;const id=Object.values(SP).flatMap(o=>Object.keys(o).filter(k=>o[k].n===nm.textContent))[0];if(id&&spLocked(t,id)){b.disabled=true;b.append(el("small","",`🔒 needs ${SP_LOCK[id]}+ tactics`))}})}catch(e){}}}
+{const f=igSTsec;igSTsec=function(me,sp){const box=f(me,sp);try{const t=spTeam(me);box.querySelectorAll(".sp-ig .ig-seg button").forEach(b=>{const id=Object.values(SP).flatMap(o=>Object.keys(o).filter(k=>o[k].n===b.textContent))[0];if(id&&spLocked(t,id)){b.disabled=true;b.title=`Needs a head coach with ${SP_LOCK[id]}+ tactics`;b.textContent+=" 🔒"}})}catch(e){}return box}}
+{const f=spPlaybook;spPlaybook=function(){const box=f();try{const t=league.teams[league.me],tac=spTac(t),all=Object.keys(SP).flatMap(k=>Object.keys(SP[k]).map(id=>({k,id})));
+  box.querySelectorAll("select").forEach(s=>[...s.options].forEach(o=>{if(o.value&&spLocked(t,o.value)){o.disabled=true;o.textContent+=" 🔒"}}));
+  const chips=all.map(({k,id})=>{const lk=spLocked(t,id),fam=spFam(league.me,id);return el("span","ln-k "+(lk?"fit-weak":fam>=.66?"fit-great":fam>=.33?"fit-good":""),`${spName(k,id)}: ${lk?"🔒 "+SP_LOCK[id]+"+ tactics":Math.round(fam*100)+"% familiar"}`)});
+  box.append(el("h4","","Familiarity & unlocks"),el("p","aw-line",tac>=99?"Coaching is off: every play is open.":`Your head coach's tactics: ${Math.round(tac)}. Advanced plays need a stronger tactician. Plays get sharper the more you run them in live games (full at about 150 reps, roughly 10 games of leaning on it); some of it fades each offseason.`),el("div","sp-chips",...chips))}catch(e){console.warn(e)}return box}}
+{const f=newSeason;newSeason=function(){const r=f.apply(this,arguments);try{if(league&&league.spF)Object.values(league.spF).forEach(F=>Object.keys(F).forEach(k=>F[k]=Math.floor(F[k]*.6)))}catch(e){}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v56 (77cb7c4e44)";
+window.GAME_BUILD="v57 (1b0127058c)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
