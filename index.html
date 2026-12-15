@@ -6730,11 +6730,14 @@ swapSelect=function(cands,disabled,onPick){const b=el("button","ln-swapbtn ln-sw
      sorts:[["lead","Best leader",(a,b)=>b.q-a.q],["ovr","Best overall",(a,b)=>b.p.ovr-a.p.ovr],["age","Oldest",(a,b)=>b.p.age-a.p.age]],
      onPick:p=>{sel.value=String(p.id);sel.onchange&&sel.onchange()},extra:"Tap a player to give him the letter. If he already wears one, the two trade."})};
    sel.replaceWith(b)})}catch(e){console.warn(e)}return r}}
+// Any redraw of the roster screens (after a swap, a call-up, a captain change, switching teams) keeps the new line editor.
+{const ex=extra;extra=function(){const r=ex.apply(this,arguments);try{const box=$("lines");if(box&&league&&!isOly()){const ti=+$("team").value,t=league.teams[ti],mine=ti===league.me&&canLinesNow();
+  box.replaceChildren(...lnEditor(t,mine,()=>{save();extra()}))}}catch(e){console.error(e)}return r}}
 
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v55 (5e3a891a0a)";
+window.GAME_BUILD="v55 (291c1d4ab4)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
