@@ -1006,6 +1006,26 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 .hl-btn{display:flex;gap:6px}.hl-btn button{margin:0;padding:4px 10px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);min-height:0}
 @media (max-width:700px),(max-height:500px) and (orientation:landscape){.hl-bar{left:6px;right:6px;top:6px;padding:4px 8px;gap:6px}.hl-txt b{font-size:12.5px}}
 .bc-pp.bc-press{background:#ff8a2a;color:#1b0e00;animation:hlb 1.2s ease-in-out infinite}
+/* v55 hotfix: captains rows, shootout labels, picker on phones */
+.ln-row{grid-template-columns:minmax(34px,max-content) minmax(0,1fr) 30px auto}
+.ln-row .ln-pos{white-space:nowrap}
+.ln-row .cap-q{grid-column:2/4;grid-row:2;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.ln-row>.ln-sw{grid-column:4;grid-row:1}
+#caps .ln-rows{display:flex!important;flex-direction:column}
+#caps .ln-grid{grid-template-columns:minmax(0,520px)}
+.ln-swap label{min-width:0;max-width:100%}
+.ln-swap select{max-width:100%;min-width:0}
+.ln-pick{max-width:100vw}
+.lp-tools{padding:8px 18px 0}
+@media (max-width:700px){
+ .ln-row{grid-template-columns:minmax(30px,max-content) minmax(0,1fr) 28px auto}
+ #caps .ln-grid{grid-template-columns:1fr}
+ .ln-swap label{flex:1 1 100%}
+ .ln-swap select{width:100%}
+ .lp-tools{padding:8px 14px 0}
+}
+.ln-section>button{white-space:nowrap;flex:none}
+@media (max-width:700px){.ln-section{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -6684,10 +6704,37 @@ function pressPen(p){try{const si=LV.sideOf&&LV.sideOf.get(p);if(si==null)return
 // Scorebug: a PRESSURE tag for the team camped in the other end.
 {const br=bcRender;bcRender=function(){br();try{if(!bcOn()||LV.final)return;[0,1].forEach(si=>{if(pressOf(si)>.15){const cell=$(si===0?"lvH":"lvA").querySelector(".bc-team");if(cell&&!cell.querySelector(".bc-press"))cell.querySelector(".bc-sc").before(el("span","bc-pp bc-press","PRESSURE"))}})}catch(e){}}}
 
+// ===== v55 hotfix: captains section layout, picker menus =====
+// One picker dialog for every "swap" list: who you're replacing, sorting, ratings, and where each player plays now.
+function lnDlg(){return $("lnPick")||(()=>{const d=document.createElement("dialog");d.id="lnPick";d.className="ln-pick";d.setAttribute("aria-label","Choose a player");document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()});return d})()}
+function lnTeamOf(p){return league&&league.teams.find(t=>t.players&&t.players.includes(p))}
+function lnListPick({title,sub,rows,onPick,extra,sorts}){const dlg=lnDlg(),close=el("button","pc-close","✕");close.setAttribute("aria-label","Close");close.onclick=()=>dlg.close();
+ const S=sorts||[["ovr","Best overall",(a,b)=>(!!a.p.inj-!!b.p.inj)||b.p.ovr-a.p.ovr],["age","Youngest",(a,b)=>a.p.age-b.p.age]];let sortBy=S[0][0];const list=el("div","lp-list");
+ const paint=()=>{const f=S.find(s=>s[0]===sortBy)[2];list.replaceChildren(...(rows.length?[...rows].sort(f).map(r=>{const p=r.p,nm=groupNames(p),t=lnTeamOf(p),where=r.where??(t&&typeof lnSlotName==="function"?lnSlotName(t,p.id):"");
+   const b=el("button","lp-row"+(p.inj?" lp-inj":""),el("div","lp-main",el("span","lp-pos",p.pos),el("div","lp-who",el("b","",p.name),el("small","",`#${p.num??"—"} · ${p.type} · ${p.pos==="G"?"catches":"shoots"} ${p.hand} · age ${p.age}`)),el("span","lp-ovr t-"+tier(p.ovr),String(p.ovr))),
+    el("div","lp-attrs",...(p.attrs||[]).map((v,i)=>el("span","lp-at",el("small","",(nm[i]||"").slice(0,3).toUpperCase()),el("b","t-"+tier(v),String(v))))),
+    el("div","lp-foot",el("span","lp-where"+(where==="Extra"?" lp-extra":""),p.inj?`Injured: ${p.inj.name} (${p.inj.left} g)`:where==="Extra"?"Not dressed":where?`Now: ${where}`:""),...(r.tag?[el("span","ln-k "+(r.tagCl||""),r.tag)]:[])));
+   b.onclick=()=>{dlg.close();onPick(p)};return b}):[el("p","aw-line","Nobody else can take this spot.")]))};
+ const seg=el("div","ol-filt lp-sort",...S.map(([k,l])=>{const b=el("button",sortBy===k?"on":"",l);b.onclick=()=>{sortBy=k;seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));paint()};return b}));
+ dlg.replaceChildren(el("div","lp-head",el("div","",el("h2","",title),el("div","pc-sub",sub||"")),close),el("div","lp-tools",seg),...(extra?[el("p","aw-line lp-hint",extra)]:[]),list);paint();if(!dlg.open)dlg.showModal()}
+// Special teams / Olympic pickers: same rich list, and it says which spot you're filling.
+swapSelect=function(cands,disabled,onPick){const b=el("button","ln-swapbtn ln-sw","⇄ Swap");b.disabled=disabled;b.setAttribute("aria-label","Swap with");
+ b.onclick=()=>{const row=b.closest(".ln-row,.ln-tile"),card=b.closest(".ln-card"),title=card&&card.querySelector(".ln-card-h b")?card.querySelector(".ln-card-h b").textContent:"Choose a player",pos=row&&row.querySelector(".ln-pos")?row.querySelector(".ln-pos").textContent:"",cur=row&&row.querySelector(".ln-name")?row.querySelector(".ln-name").textContent:"";
+  lnListPick({title:`${title}${pos?" · "+pos:""}`,sub:cur&&cur!=="Empty"?`Now: ${cur}`:"Empty spot",rows:cands.map(p=>({p})),onPick:p=>onPick(p.id),extra:"Tap a player to put him here (if he's already in this unit, the two trade places)."})};return b};
+// Captains: stacked rows like the other cards, and the same picker (sorted by how good a leader he'd be).
+{const sc=showCaps;showCaps=function(){const r=sc.apply(this,arguments);try{const box=$("caps");if(!box)return r;const t=league.teams[$("team").value],sk=t.players.filter(p=>p.pos!=="G");
+  box.querySelectorAll(".ln-tiles").forEach(x=>x.classList.add("ln-rows"));
+  box.querySelectorAll("select.ln-sel").forEach(sel=>{const row=sel.closest(".ln-row,.ln-tile"),lab=(sel.getAttribute("aria-label")||"").replace(/^Choose /,""),b=el("button","ln-swapbtn ln-sw","⇄ Swap");b.disabled=sel.disabled;
+   b.onclick=()=>{const cur=row&&row.querySelector(".ln-name")?row.querySelector(".ln-name").textContent:"";
+    lnListPick({title:lab?lab[0].toUpperCase()+lab.slice(1):"Captain",sub:cur&&cur!=="Empty"?`Now: ${cur}`:"Nobody yet",rows:sk.filter(p=>p.name!==cur).map(p=>{const q=capQ(p);return{p,q,where:capRoleAny(p)?`Wears the ${capRoleAny(p)}`:"",tag:capLabel(q),tagCl:"fit-"+(q>=.6?"great":q>=.2?"good":q>-.2?"ok":"weak")}}),
+     sorts:[["lead","Best leader",(a,b)=>b.q-a.q],["ovr","Best overall",(a,b)=>b.p.ovr-a.p.ovr],["age","Oldest",(a,b)=>b.p.age-a.p.age]],
+     onPick:p=>{sel.value=String(p.id);sel.onchange&&sel.onchange()},extra:"Tap a player to give him the letter. If he already wears one, the two trade."})};
+   sel.replaceWith(b)})}catch(e){console.warn(e)}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v54 (cfbf81e440)";
+window.GAME_BUILD="v55 (5e3a891a0a)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
