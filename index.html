@@ -814,6 +814,67 @@ body{touch-action:manipulation;-webkit-tap-highlight-color:rgba(43,108,196,.15)}
  #setup.sw[open]{inset:0;margin:auto;width:min(760px,94vw)!important;max-height:calc(100dvh - 12px);border-radius:14px}
  .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.ol-rules{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.ol-rules summary{cursor:pointer;font-weight:700;padding:4px 0}
+.ol-rules .set-sec{border:0;padding:4px 0;margin:0;background:none}
+/* line editor */
+.ln-sec{margin:0 0 18px}
+.ln-sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;padding-left:10px;border-left:4px solid var(--blue)}
+.ln-sec-h h3{margin:0;font-size:17px}
+.ln-sec-D .ln-sec-h{border-left-color:#0f8a6a}
+.ln-sec-G .ln-sec-h{border-left-color:#c9a227}
+.ln-sec-F .ln-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ln-sec-D .ln-grid,.ln-sec-G .ln-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ln-u-F{border-top:3px solid var(--blue)}.ln-u-D{border-top:3px solid #0f8a6a}.ln-u-G{border-top:3px solid #c9a227}
+.ln-rows{display:flex;flex-direction:column}
+.ln-prow{display:grid;grid-template-columns:34px minmax(0,1fr) 32px 22px;align-items:center;gap:8px;width:100%;margin:0;padding:8px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;min-height:48px}
+.ln-prow:first-child{border-top:0}
+.ln-prow:hover{background:var(--soft)}
+.ln-prow .ln-pos{font-size:11px;font-weight:700;color:var(--muted)}
+.ln-prow .ln-pname{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--blue)}
+.ln-prow .ln-meta{display:block}
+.ln-prow .ln-ovr{text-align:right;font-size:16px;font-weight:800}
+.ln-chev{color:var(--muted);text-align:center;font-size:15px}
+.ln-injured-row .ln-pname{color:var(--red)}
+.ln-pick{width:min(620px,96vw);padding:0}
+.lp-head{display:flex;justify-content:space-between;gap:10px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.lp-head h2{margin:0}
+.lp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 18px 0}
+.lp-only{display:flex;align-items:center;gap:6px;font-size:13.5px}
+.lp-hint{padding:4px 18px 0;margin:0}
+.lp-list{display:flex;flex-direction:column;gap:6px;padding:10px 18px 18px;max-height:min(60vh,560px);overflow:auto}
+.lp-row{display:flex;flex-direction:column;gap:6px;margin:0;padding:10px 12px;text-align:left;border-radius:12px;width:100%}
+.lp-row:hover{border-color:var(--blue);background:var(--blue-soft)}
+.lp-main{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center}
+.lp-pos{font-size:11px;font-weight:700;color:var(--muted)}
+.lp-who b{display:block;font-size:15px}
+.lp-who small{display:block;color:var(--muted);font-size:12px}
+.lp-ovr{font-size:20px;font-weight:800}
+.lp-attrs{display:flex;flex-wrap:wrap;gap:4px}
+.lp-at{display:flex;align-items:baseline;gap:3px;padding:1px 6px;border-radius:6px;background:var(--soft);font-size:12px}
+.lp-at small{color:var(--muted);font-size:10px;font-weight:700}
+.lp-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.lp-where{color:var(--muted);font-weight:600}
+.lp-extra{color:#a06a00}
+.lp-st{color:var(--muted)}
+.lp-inj{opacity:.7}.lp-inj .lp-where{color:var(--red)}
+.ln-swapbtn{margin:0;padding:4px 10px;font-size:12.5px}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ .ln-sec-F .ln-grid,.ln-sec-D .ln-grid,.ln-sec-G .ln-grid{grid-template-columns:1fr}
+ .lp-head,.lp-tools{padding-left:14px;padding-right:14px}
+ .lp-hint{padding:4px 14px 0}
+ .lp-list{padding:10px 14px 16px;max-height:none}
+}
+@media (max-height:500px) and (orientation:landscape){.ln-sec-F .ln-grid,.ln-sec-D .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ln-pick,.ln-pick *{box-sizing:border-box}
+.lp-row,.lp-main,.lp-who{min-width:0}
+.lp-who b,.lp-who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-head>div{min-width:0}
+
+#lvSide .lv-tbl td:first-child,#lvSide .lv-tbl th:first-child{text-align:right;color:var(--muted);width:26px;padding-right:2px}
+#lvSide .lv-tbl td:nth-child(2),#lvSide .lv-tbl th:nth-child(2){text-align:left}
+#lvSide .lv-tbl tr.lv-on td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
 </style>
 </head>
 <body>
@@ -2313,7 +2374,7 @@ function gameDialog(L,si,go){const dlg=$("coDlg"),oi=L.sides[1-si].ti,me=L.sides
  $("coTitle").textContent=`Scouting report: ${o.name}`;$("coBody").replaceChildren(rep,el("h4","","Tonight's game plan"),el("div","gp-grid",...rows));
  let started=false;const start=()=>{if(started)return;started=true;L.plan[si]=planFx(cur);go()}; // closing the report starts the game too
  const ok=el("button","primary","Start the game");ok.onclick=()=>dlg.close();$("coBtns").replaceChildren(ok);dlg.addEventListener("close",start,{once:true});dlg.showModal()}
-{const ol=openLive;openLive=function(L){if(L.allstar||!coachingOn()||L._planned)return ol(L);L._planned=true;const si=L.sides.findIndex(sd=>sd.ti===league.me);if(si<0||!L.plan)return ol(L);gameDialog(L,si,()=>ol(L))}}
+{const ol=openLive;openLive=function(L){if(L.allstar||!coachingOn()||L._planned)return ol(L);L._planned=true;const si=isOly()&&!league.oly.manage?-1:L.sides.findIndex(sd=>sd.ti===league.me);if(si<0||!L.plan)return ol(L);gameDialog(L,si,()=>openLive(L))}}
 
 // ================= Nationalities and flags =================
 // Every player and coach has a country. It follows his surname (a Virtanen is almost always Finnish), so the league mix looks real:
@@ -2610,9 +2671,9 @@ function olyRoster(){const t=natT(league.me),O=league.oly,lock=O.games.some(x=>x
   const sel=swapSelect(t.players.filter(p=>grp(p)===slotGrp(slot)&&p!==cur),false,id=>{const i=t.lines.indexOf(id);if(i>=0)t.lines[i]=t.lines[slot];t.lines[slot]=id;save();showOly()});return lnTile(lab,cur,sel)}))}));
  const al=el("button","","Auto-set lines");al.onclick=()=>{autoLines(t);save();showOly()};
  return[el("section","co-sec",el("div","co-sh",el("h3","","Lines"),al),lines),el("section","co-sec",el("div","co-sh",el("h3","","Roster"),auto),msg,el("div","ol-pls",...rows))]}
-function showOly(){if(!isOly())return;const O=league.oly,box=$("olyIn"),tabs=[["home","Overview"],["sched","Schedule"],["stand","Groups"],["bracket","Knockouts"],["lead","Leaders"],...(O.manage?[["roster","Your team"]]:[])];
+function showOly(){if(!isOly())return;const O=league.oly,box=$("olyIn"),tabs=[["home","Overview"],["sched","Schedule"],["stand","Groups"],["bracket","Knockouts"],["lead","Leaders"],...(O.manage?[["roster","Your team"],...(coachingOn()?[["coach","Coaching"]]:[])]:[])];
  const nav=el("div","ol-tabs",...tabs.map(([k,l])=>{const b=el("button",k===olyTab?"on":"",l);b.onclick=()=>{olyTab=k;showOly()};return b})),menu=el("button","","☰ Main menu");menu.onclick=()=>{save();showMenu()};
- const body={home:olyHome,sched:olySched,stand:olyStand,bracket:olyBracket,lead:olyLeaders,roster:olyRoster}[olyTab]();
+ const body={home:olyHome,sched:olySched,stand:olyStand,bracket:olyBracket,lead:olyLeaders,roster:olyRoster,coach:olyCoach}[olyTab]();
  box.replaceChildren(el("div","ol-head",el("div","",el("small","","Men's ice hockey · "+O.src.toLowerCase()),el("h1","",`🏅 ${O.year} Winter Games`)),menu),nav,...body);$("oly").hidden=false}
 
 // ================= League news =================
@@ -3631,7 +3692,7 @@ const SECTIONS=[["Season & playoffs","How long the season runs and how the playo
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
 const DEPS={olyManage:v=>+v.oly,olyEvery:v=>+v.oly,olyAt:v=>+v.oly,olySize:v=>+v.oly,olyStop:v=>+v.oly,ptsW:v=>v.ptsPreset==="custom",ptsOTW:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOW:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsOTL:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOL:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsL:v=>v.ptsPreset==="custom",ptsT:v=>v.ptsPreset==="custom"&&v.otAfter==="tie",otSk:v=>+v.otLen>0,staffMode:v=>+v.coaching,sysMode:v=>+v.coaching,fireable:v=>+v.coaching,capOn:v=>v.contracts!=="off",capAmt:v=>v.contracts!=="off",capGrow:v=>v.contracts!=="off",
  capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl};
-function fillCfg(id,v){const setup=id==="newcfg",byK=Object.fromEntries(FIELDS.map(f=>[f[0],f])),rows={};
+function fillCfg(id,v){const setup=id==="newcfg"||id==="olcfg",byK=Object.fromEntries(FIELDS.map(f=>[f[0],f])),rows={};
  const refresh=()=>{const cur=readCfg(id);for(const k in DEPS)if(rows[k])rows[k].hidden=!DEPS[k](cur)};
  const changed=()=>{refresh();if(!setup)autoSaveCfg()};
  const secs=SECTIONS.filter(([t,,ks])=>setup||!ks.includes("str")).map(([title,desc,ks],si)=>{const sec=el("section","set-sec",el("h3","",title),el("p","",desc));sec.id=id+"-sec"+si;
@@ -3952,7 +4013,7 @@ function kits(L){if(L.allstar)return ASKIT.map(k=>({...k}));if(isOly())return na
 function openLive(L){if(cfg().sfx)audio();const kit=kits(L),c=kit.map(k=>k.col);
  // The home club's logo at center ice (the farm club's for a minor-league game).
  const img=new Image();img.onload=()=>{rinkCache=null};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(logoSvg(league.teams[L.sides[0].ti],L.flipped?"minor":"major"));
- LV={L,col:c,kit,logoImg:L.allstar||isOly()?null:img,t:0,ei:0,inBox:null,bk:null,so:null,per:-1,run:true,hold:0,fly:null,goal:null,final:false,poss:0,carrier:null,nextPass:0,face:null,P:0,markT:null,slotT:0,
+ LV={L,col:c,kit,logoImg:L.allstar?null:(league.teams[L.sides[0].ti]&&league.teams[L.sides[0].ti].nat?flagImg(league.teams[L.sides[0].ti].nat):img),t:0,ei:0,inBox:null,bk:null,so:null,per:-1,run:true,hold:0,fly:null,goal:null,final:false,poss:0,carrier:null,nextPass:0,face:null,P:0,markT:null,slotT:0,
   stat:{passes:0,dPasses:0,takeaways:0,hits:0,picks:0,att:0,blocks:0,misses:0,pens:0,changes:0,dumps:0,open:0},pk:{x:0,y:0,vx:0,vy:0,owner:null,pass:null},feed:[],tab:L.sides[0].ti===league.me?0:1,last:performance.now(),statT:0,
   caps:L.sides.map(sd=>{const t=league.teams[sd.ti],c=((t.caps||{})[L.flipped?"minor":"major"])||{},m=new Map();if(c.C!=null)m.set(c.C,"C");(c.A||[]).forEach(id=>m.set(id,"A"));return m}),
   pulled:[false,false],pullAt:[50+rnd(45),50+rnd(45)],
@@ -4095,16 +4156,16 @@ function coach(si,stop){const L=LV.L,st=LV.line[si],mode=modeFor(si),sd=L.sides[
  if(mode==="ev"){
   // A change only happens after a real shift (15s+) and only if the next group is actually fresher.
   const fE=avgEn(st.f),dE=avgEn(st.d),fresher=(g,e)=>avgEn(g)>e+12;
-  const fNeed=st.fi<0||(t-st.fT>15&&(fE<52||t-st.fT>55)),dNeed=st.di<0||(t-st.dT>15&&(dE<55||t-st.dT>52));
+  const frc=chgForced(si),fNeed=st.fi<0||(t-st.fT>15&&(fE<52||t-st.fT>55))||(frc&&t-st.fT>4),dNeed=st.di<0||(t-st.dT>15&&(dE<55||t-st.dT>52))||(frc&&t-st.dT>4);
   st.want=fNeed||dNeed;st.wantF=fNeed&&st.fi>=0;st.wantD=dNeed&&st.di>=0;
   // On the fly, a change has to be a skate to the bench, so the coach waits until the group is reasonably close to it.
   const near=g=>stop||g.length===0||avgDist(si,g)<(LV.per===1?80:60);
   // On the fly, forwards and defense don't change at the same moment: one group waits until the other is done.
   const busy=(a,b)=>LV.dots[si].slice(a,b).some(d=>d.pending||d.leaving||(d.wait&&!d.wait.home));
   const fOk=stop||!busy(3,5),dOk=stop||!busy(0,3);
-  if(fNeed&&fOk&&(safe||(fE<30&&pfx>-25))&&!holds(st.f)&&(near(st.f)||fE<26)){const i=pickGroup(si,sd.F,st.fi,matchup(si,"F",[7,4,1.5,0]));if(st.fi<0||fresher(sd.F[i],fE)||t-st.fT>90){st.fi=i;st.f=hl(si,sd.F[i]);st.fT=t;changed=true}}
-  if(dNeed&&dOk&&!changed&&(safe||(dE<28&&pfx>-25))&&!holds(st.d)&&(near(st.d)||dE<24)){const i=pickGroup(si,sd.D,st.di,matchup(si,"D",[6,3,0]));if(st.di<0||fresher(sd.D[i],dE)||t-st.dT>80){st.di=i;st.d=hl(si,sd.D[i]);st.dT=t;changed=true}}}
- else{const cur=[...st.f,...st.d],e=avgEn(cur),need=t-st.fT>12&&(e<50||t-st.fT>({pp:70,pk:45,ot:40,ea:50}[mode]));st.want=need;st.wantF=st.wantD=need;
+  if(fNeed&&fOk&&(frc||safe||(fE<30&&pfx>-25))&&!holds(st.f)&&(frc||near(st.f)||fE<26)){const i=pickGroup(si,sd.F,st.fi,matchup(si,"F",[7,4,1.5,0]));if(st.fi<0||fresher(sd.F[i],fE)||t-st.fT>90||(frc&&i!==st.fi)){st.fi=i;st.f=hl(si,sd.F[i]);st.fT=t;changed=true}}
+  if(dNeed&&dOk&&!changed&&(frc||safe||(dE<28&&pfx>-25))&&!holds(st.d)&&(frc||near(st.d)||dE<24)){const i=pickGroup(si,sd.D,st.di,matchup(si,"D",[6,3,0]));if(st.di<0||fresher(sd.D[i],dE)||t-st.dT>80||(frc&&i!==st.di)){st.di=i;st.d=hl(si,sd.D[i]);st.dT=t;changed=true}}}
+ else{const cur=[...st.f,...st.d],e=avgEn(cur),need=(t-st.fT>12&&(e<50||t-st.fT>({pp:70,pk:45,ot:40,ea:50}[mode])))||(chgForced(si)&&t-st.fT>4);st.want=need;st.wantF=st.wantD=need;
   if(need&&(safe||e<30)&&!holds(cur)&&(stop||avgDist(si,cur)<70||e<26)){const us=unitsFor(si,mode);st.ui=pickGroup(si,us,st.ui,[8,0,0]);const u=hl(si,us[st.ui]);st.f=u.filter(p=>p.pos!=="D");st.d=u.filter(p=>p.pos==="D");st.fT=st.dT=t;changed=true}}
  if(changed){applyLine(si);LV.stat.changes++}}
 // How far the players in a group are from their bench door (anyone not on the ice yet counts as already there).
@@ -4315,6 +4376,7 @@ function brain(dt){fightHazard(dt);if(LV.fight)return;const L=LV.L,pk=LV.pk,own=
   if(fx>40&&top&&dist(top,own)<5&&Fr(si,top.x,top.y)[0]<fx&&Math.random()<1-Math.exp(-penOdds(top.p,.3*PENK)*dt)&&callPenalty(top,["Hooking","Tripping","Holding"]))return;
   // In trouble deep in his own end: clear it.
   if(fx<-55&&P>.7&&Math.random()<1-Math.exp(-1*dt))return dump(own,si);
+  if(chgForced(si)&&fx<20&&P>.2&&Math.random()<1-Math.exp(-2.2*dt))return dump(own,si); // your call: get it deep and change
   // Gassed and hemmed in: get it out of the zone any way he can.
   if(fx<-25&&P>.35&&LV.line[si].want&&Math.random()<1-Math.exp(-.6*dt))return dump(own,si);
   if(LV.reset[si]>LV.t&&!LV.line[si].want)LV.reset[si]=0; // fresh legs are out: go
@@ -4617,9 +4679,9 @@ function rinkBase(){const c=document.createElement("canvas");c.width=206*RS;c.he
 function drawRink(){const cv=$("rink"),g=cv.getContext("2d");if(!rinkCache)rinkCache=rinkBase();g.clearRect(0,0,cv.width,cv.height);g.drawImage(rinkCache,0,0);
  g.textAlign="center";g.textBaseline="middle";
  // Benches: who's resting, with an energy bar each.
- [0,1].forEach(si=>{const x0=si===0?-31:7,on=new Set(LV.dots[si].map(d=>d.p)),ghosts=new Set(LV.ghosts.map(h=>h.p)),bench=LV.L.sides[si].sk.filter(p=>!on.has(p)&&!ghosts.has(p)&&p!==boxedP(si));
+ [0,1].forEach(si=>{const x0=si===0?7:-31,on=new Set(LV.dots[si].map(d=>d.p)),ghosts=new Set(LV.ghosts.map(h=>h.p)),bench=LV.L.sides[si].sk.filter(p=>!on.has(p)&&!ghosts.has(p)&&p!==boxedP(si));
   g.fillStyle="rgba(30,43,55,.06)";g.strokeStyle=LV.col[si];g.lineWidth=2;g.beginPath();g.roundRect(RX(x0),RY(-54),24*RS,10*RS,6);g.fill();g.stroke();
-  {const lab=idOf(league.teams[LV.L.sides[si].ti])[LV.L.flipped?"m":"n"],nick=(typeof lab==="string"?lab:lab.n).toUpperCase()+" BENCH";let fz=11;g.font=`600 ${fz}px system-ui`;while(fz>7&&g.measureText(nick).width>22*RS)g.font=`600 ${--fz}px system-ui`;g.fillStyle="#617384";g.fillText(nick,RX(x0+12),RY(-52.3))} // shrinks to fit a long nickname
+  {const T_=league.teams[LV.L.sides[si].ti],lab=T_&&T_.nat?T_.name:idOf(T_)[LV.L.flipped?"m":"n"],nick=(typeof lab==="string"?lab:lab.n).toUpperCase()+" BENCH";let fz=11;g.font=`600 ${fz}px system-ui`;while(fz>7&&g.measureText(nick).width>22*RS)g.font=`600 ${--fz}px system-ui`;g.fillStyle="#617384";g.fillText(nick,RX(x0+12),RY(-52.3))} // shrinks to fit a long nickname
   const waiting=new Set(LV.dots[si].map(d=>d.pending).filter(Boolean));
   // Two rows that always fit inside the bench: with a crowded bench (3-on-3 overtime) the dots get smaller and closer together.
   const per=Math.max(7,Math.ceil(bench.length/2)),gap=Math.min(3.3,21.6/per),rad=Math.min(6.5,gap*RS*.42),fs=Math.round(rad*1.25);
@@ -4660,10 +4722,10 @@ function renderSide(){if($("lvSide").hidden)return;const L=LV.L,st=liveStats(),s
  const tabs=el("div","lv-tabs",...[1,0].map(i=>{const b=el("button",i===si?"on":"",L.sides[i].name);b.onclick=()=>{LV.tab=i;renderSide()};return b}));
  const row=(cells,tag="td")=>el("tr","",...cells.map(c=>cell(tag,String(c))));
  const sk=[...sd.sk].sort((a,b)=>{const x=st.map.get(a),y=st.map.get(b);return(y.g+y.a)-(x.g+x.a)||y.g-x.g||y.toi-x.toi});
- const t1=el("table","lv-tbl",row(["Skater","Pos","G","A","P","SOG","+/-","PIM","TOI","⚡"],"th"),...sk.map(p=>{const r=st.map.get(p),tr=row([shortName(p),p.pos,r.g,r.a,r.g+r.a,r.sog,(r.pm>0?"+":"")+r.pm,r.pim,mmss(r.toi),Math.round(enOf(p))]);
+ const t1=el("table","lv-tbl",row(["#","Skater","Pos","G","A","P","SOG","+/-","PIM","TOI","⚡"],"th"),...sk.map(p=>{const r=st.map.get(p),tr=row([p.num??"",shortName(p),p.pos,r.g,r.a,r.g+r.a,r.sog,(r.pm>0?"+":"")+r.pm,r.pim,mmss(r.toi),Math.round(enOf(p))]);
    if(LV.dots[si].some(d=>d.p===p))tr.className="lv-on";return tr}));
  const sa=st.done.filter(e=>e.side!==si&&!e.en).length,ga=st.done.filter(e=>e.type==="goal"&&e.side!==si&&!e.en).length;
- const t2=el("table","lv-tbl",row(["Goalie","SA","SV","GA","SV%","⚡"],"th"),row([shortName(sd.g),sa,sa-ga,ga,sa?(1-ga/sa).toFixed(3):"—",Math.round(enOf(sd.g))]));
+ const t2=el("table","lv-tbl",row(["#","Goalie","SA","SV","GA","SV%","⚡"],"th"),row([sd.g.num??"",shortName(sd.g),sa,sa-ga,ga,sa?(1-ga/sa).toFixed(3):"—",Math.round(enOf(sd.g))]));
  const W=LV.whistles,o=1-si,lines=el("div","aw-line",`Icing: ${W.ice[si]} (opponent ${W.ice[o]}) · Offside: ${W.off[si]} (opponent ${W.off[o]})`+(LV.doff?` · delayed offside on ${L.sides[LV.doff.si].name}`:""));
  $("lvSide").replaceChildren(tabs,t1,t2,lines)}
 function renderFeed(){const key=$("lvKey").checked,list=key?LV.feed.filter(f=>f.goal):LV.feed;
@@ -4878,7 +4940,7 @@ const igLm=ti=>{const t=league.teams[ti];return!!(coachingOn()&&t&&t.staff&&t.st
 const igCanCall=()=>!isCareer()||can("lines");
 // ---------- Live games ----------
 function igInit(){const L=LV.L;LV.ig=null;if(!igOn()||L.allstar)return;
- const me=L.sides.findIndex(sd=>sd.ti===league.me);
+ const me=isOly()&&!league.oly.manage?-1:L.sides.findIndex(sd=>sd.ti===league.me);
  const I=LV.ig={me,auto:false,to:[0,0],toQ:[0,0],tac:[0,1].map(()=>({pace:0,fc:0,entry:0})),bench:["norm","norm"],dbl:[null,null],match:[null,null],pull:[null,null],
   swapped:[0,0],swapQ:[0,0],swEval:[0,0],ppU:[0,0],pp5:[0,0],pkAgg:[0,0],tough:[null,null],boost:[null,null],calls:[],next:[20+rnd(20),20+rnd(20)],gaT:[[],[]],asked:{},chal:null,cancel:false,
   q:L.sides.map(sd=>igQ(sd.ti)),acc:L.sides.map(sd=>igAcc(sd.ti)),lm:L.sides.map(sd=>igLm(sd.ti)),modeKey:"",panelDirty:true,
@@ -5684,18 +5746,24 @@ function nextOlyYear(y){const D=new Date();y=y||D.getFullYear()+(D.getMonth()>1?
  O.build=true;save()}}
 {const so=showOly;showOly=function(){const O=isOly()&&league.oly;if(O&&O.manage&&O.build){O.build=false;olyTab="roster"}return so()}}
 let olyRF={pos:"all",sort:"ovr"};
-{const orr=olyRoster;olyRoster=function(){const out=orr(),O=league.oly,me=league.me,played=O.games.some(x=>x.res&&(x.h===me||x.a===me));
+// Your Olympic roster is final once you lock it in (or once your first game is played); lines can still change.
+const olyLocked=()=>{const O=league.oly,me=league.me;return !!(O&&(O.locked||O.games.some(x=>x.res&&(x.h===me||x.a===me))))};
+{const orr=olyRoster;olyRoster=function(){const out=orr(),O=league.oly,me=league.me,locked=olyLocked();
  const sec=out[1];if(!sec)return out;const list=sec.querySelector(".ol-pls");if(!list)return out;
  const rows=[...list.children].map(r=>{const info=(r.querySelector(".aw-line")||{}).textContent||"",pos=info.split(" · ")[0],age=+((/age (\d+)/.exec(info)||[])[1]||0),ovr=+((r.querySelector("b")||{}).textContent||0);return{r,pos,age,ovr,on:r.classList.contains("on")}});
  const G=p=>p==="G"?"G":p==="D"?"D":"F";
+ if(locked){rows.forEach(x=>{const c=x.r.querySelector("input");if(c)c.disabled=true;if(!x.on)x.r.remove()});sec.querySelectorAll(".co-sh button").forEach(b=>b.remove());
+  const h=sec.querySelector("h3");if(h)h.textContent="Roster (locked)";const m=sec.querySelector("p.aw-line");if(m)m.textContent="Your 25 are set for the tournament. You can still change the lines.";
+  const ord=x=>"FDG".indexOf(G(x.pos));rows.filter(x=>x.on).sort((a,b)=>ord(a)-ord(b)||b.ovr-a.ovr).forEach(x=>list.append(x.r));return out}
  const apply=()=>{const ord={ovr:(a,b)=>b.ovr-a.ovr,age:(a,b)=>a.age-b.age||b.ovr-a.ovr,pos:(a,b)=>"FDG".indexOf(G(a.pos))-"FDG".indexOf(G(b.pos))||b.ovr-a.ovr,picked:(a,b)=>b.on-a.on||b.ovr-a.ovr}[olyRF.sort];
   rows.sort(ord).forEach(x=>{x.r.hidden=olyRF.pos!=="all"&&G(x.pos)!==olyRF.pos;list.append(x.r)})};
  const chips=el("div","ol-filt",...[["all","All"],["F","Forwards"],["D","Defense"],["G","Goalies"]].map(([k,l])=>{const b=el("button",olyRF.pos===k?"on":"",l);b.onclick=()=>{olyRF.pos=k;chips.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));apply()};return b}));
  const sort=document.createElement("select");sort.setAttribute("aria-label","Sort");[["ovr","Best first"],["pos","By position"],["age","Youngest first"],["picked","Picked first"]].forEach(([k,l])=>sort.append(new Option(l,k)));sort.value=olyRF.sort;sort.onchange=()=>{olyRF.sort=sort.value;apply()};
  const tools=el("div","ol-tools",chips,sort);list.before(tools);apply();
- if(!played){const t=league.teams[me];out.unshift(el("section","co-sec ol-build",el("h3","",`Build your team: ${t.name}`),
-  el("p","aw-line",`You're behind the bench. Pick your 25 (at least 12 forwards, 6 defensemen and 2 goalies) from every eligible ${t.name} player, then set your lines. The roster locks after your first game; in your games you make the calls (timeouts, line matching, pulling the goalie).`),
-  (()=>{const b=el("button","primary","Done: go to the tournament");b.onclick=()=>{olyTab="home";showOly()};return el("div","pe-buttons",b)})()))}
+ const t=league.teams[me],lockB=el("button","primary","🔒 Lock in roster");lockB.onclick=()=>{if(!confirm(`Lock in these ${t.players.length} players? The roster can't change after this (lines still can).`))return;O.locked=true;save();olyTab="home";showOly()};
+ out.unshift(el("section","co-sec ol-build",el("h3","",`Build your team: ${t.name}`),
+  el("p","aw-line",`You're behind the bench. Pick your 25 (at least 12 forwards, 6 defensemen and 2 goalies) from every eligible ${t.name} player, set your lines, then lock in the roster. Once it's locked (or your first game is played) the roster is final; lines can still change. In your games you make the calls: timeouts, line matching, line changes, pulling the goalie.`),
+  el("div","pe-buttons",lockB)));
  return out}}
 // ---------- Key dates: All-Star weekend, trade deadline, Olympic break, end of the season ----------
 function keyDates(){const s=league&&league.season;if(!s||isOly()||s.po)return[];const d=s.day,out=[],c=cfg();
@@ -5986,7 +6054,7 @@ function swSummary(){const s=$("swSum");if(!s)return;const n=(typeof picked!=="u
 // ---------- Line editor: one compact row per player, details folded away ----------
 lnTile=function(pos,p,sel){const name=el("button","pl ln-name",p?p.name:"Empty");name.onclick=()=>p&&showCard(findPlayer(q=>q===p));
  const meta=el("div","ln-meta"+(p&&p.inj?" ln-injured":""),p?(p.inj?`INJURED: ${p.inj.name} (${p.inj.left} g)`:`${(r=>r?r+" · ":"")(capRoleAny(p))}#${p.num??"—"} · ${p.type} · ${p.pos==="G"?"catches":"shoots"} ${p.hand}`):"");
- if(sel){sel.classList.add("ln-sw");const o=sel.options[0];if(o)o.textContent="Swap…"}
+ if(sel){sel.classList.add("ln-sw");const o=sel.options&&sel.options[0];if(o)o.textContent="Swap…"}
  return el("div","ln-tile ln-row",el("span","ln-pos",pos),el("div","ln-who",name,meta),el("span","ln-ovr t-"+tier(p?p.ovr:0),p?String(p.ovr):"—"),...(sel?[sel]:[]))};
 lnCard=function(title,ps,tiles,fitList,fitWith){const v=ps.filter(Boolean),avg=v.length?Math.round(v.reduce((a,p)=>a+p.ovr,0)/v.length):0;
  const c=el("div","ln-card",el("div","ln-card-h",el("b","",title),el("span","ln-chip","Avg "+avg)),el("div","ln-tiles ln-rows",...tiles));
@@ -6001,10 +6069,121 @@ lnCard=function(title,ps,tiles,fitList,fitWith){const v=ps.filter(Boolean),avg=v
 // Phones: long setting descriptions show two lines; tap to read the rest.
 document.addEventListener("click",e=>{const s=e.target.closest(".set-row small:not(.set-opt)");if(s&&matchMedia("(max-width:700px),(max-height:500px) and (orientation:landscape)").matches)s.closest(".set-row").classList.toggle("m-more")});
 
+// ================= v47: Olympic live fixes, Olympic coach mode, new line editor =================
+// A flag as a square image for center ice (rinkCache redraws once it loads).
+function flagImg(nat){const inner=flagSvg(nat).replace(/^<svg[^>]*>|<\/svg>$/g,""),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 24 24" width="240" height="240"><g>${inner}</g></svg>`;
+ const im=new Image();im.onload=()=>{rinkCache=null};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);return im}
+// ---------- Better flags (Canada, United States, Slovakia, Slovenia, Kazakhstan, Great Britain) ----------
+const FLAG_FIX=(()=>{const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+ const LEAF="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z";
+ const star=(cx,cy,r,f)=>{let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;p+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(2)+" "+(cy+rr*Math.sin(a)).toFixed(2)}return`<path d="${p}Z" fill="${f}"/>`};
+ let stars="";for(let row=0;row<9;row++){const n=row%2?5:6,off=row%2?.8:0;for(let k=0;k<n;k++)stars+=star(.8+off+k*1.6,.48+row*.96,.36,"#fff")}
+ return{
+  CAN:R(0,0,24,16,"#fff")+R(0,0,6,16,"#D80621")+R(18,0,6,16,"#D80621")+`<path transform="translate(12 8.3) scale(.0029)" d="${LEAF}" fill="#D80621"/>`,
+  USA:[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>R(0,i*16/13,24,16/13+.02,i%2?"#fff":"#B22234")).join("")+R(0,0,9.6,16*7/13,"#3C3B6E")+stars,
+  SVK:R(0,0,24,5.34,"#fff")+R(0,5.33,24,5.34,"#0B4EA2")+R(0,10.66,24,5.34,"#EE1C25")+
+   `<clipPath id="svkS"><path d="M5.4 3.6h6.4v4.6c0 2.9-1.6 4.3-3.2 5.1-1.6-.8-3.2-2.2-3.2-5.1z"/></clipPath><path d="M5.4 3.6h6.4v4.6c0 2.9-1.6 4.3-3.2 5.1-1.6-.8-3.2-2.2-3.2-5.1z" fill="#EE1C25" stroke="#fff" stroke-width=".55"/>`+
+   `<g clip-path="url(#svkS)"><path d="M4.8 13.6V11.2q.95-1.25 1.9-.1q.95-1.6 1.9-.2q.95-1.6 1.9.2q.95-1.15 1.9.1v2.4z" fill="#0B4EA2"/></g><path d="M8.35 4.4h.5v6h-.5zM7.1 5.6h3v.5h-3zM6.7 7.1h3.8v.55h-3.8z" fill="#fff"/>`,
+  SLO:R(0,0,24,5.34,"#fff")+R(0,5.33,24,5.34,"#005CE5")+R(0,10.66,24,5.34,"#ED1C24")+
+   `<clipPath id="sloS"><path d="M4.3 2.4h4.2v3.6c0 1.8-1 2.7-2.1 3.2-1.1-.5-2.1-1.4-2.1-3.2z"/></clipPath><path d="M4.3 2.4h4.2v3.6c0 1.8-1 2.7-2.1 3.2-1.1-.5-2.1-1.4-2.1-3.2z" fill="#005CE5" stroke="#ED1C24" stroke-width=".35"/>`+
+   `<g clip-path="url(#sloS)"><path d="M4 7.2L5.2 5.5l.6.6.6-1.7.6 1.7.6-.6L8.8 7.2z" fill="#fff"/><path d="M4 7.6q.6-.35 1.2 0t1.2 0 1.2 0 1.2 0M4 8.3q.6-.35 1.2 0t1.2 0 1.2 0 1.2 0" stroke="#005CE5" stroke-width=".28" fill="none"/></g>`+
+   star(5.4,3.1,.32,"#FFDD00")+star(7.4,3.1,.32,"#FFDD00")+star(6.4,3.75,.32,"#FFDD00"),
+  KAZ:R(0,0,24,16,"#00AFCA")+(()=>{let r="";for(let i=0;i<32;i++){const a=i*Math.PI/16,x1=13+2.3*Math.cos(a),y1=6.6+2.3*Math.sin(a),x2=13+3.3*Math.cos(a+.05),y2=6.6+3.3*Math.sin(a+.05);r+=`M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`}return`<path d="${r}" stroke="#FEC50C" stroke-width=".32"/>`})()+
+   `<circle cx="13" cy="6.6" r="1.9" fill="#FEC50C"/><path d="M8.2 10.3q2.4-.3 4.8 1q2.4-1.3 4.8-1q-1 .9-2.5 1.1q-.9.1-1.5.9l-.8.9-.8-.9q-.6-.8-1.5-.9q-1.5-.2-2.5-1.1z" fill="#FEC50C"/>`+
+   `<path d="M1.6 .6v14.8" stroke="#FEC50C" stroke-width=".35"/>`+[1,3,5,7,9,11,13].map(y=>`<path d="M1.6 ${y+.2}q1.2.3 1 1.2q-.2.6-.8.4M1.6 ${y+.2}q-.9.4-.7 1.1" stroke="#FEC50C" stroke-width=".32" fill="none"/>`).join(""),
+  GBR:`<clipPath id="ukT"><path d="M12 8h12v8zv8H0zH0V0zV0h12z"/></clipPath>`+R(0,0,24,16,"#012169")+`<path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3.2"/><path d="M0 0L24 16M24 0L0 16" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="2.1"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.3"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="3.2"/>`}})();
+{const fs=flagSvg;flagSvg=function(c){const b=FLAG_FIX[c];if(!b)return fs(c);return`<svg viewBox="0 0 24 16" aria-hidden="true">${b}<rect x=".25" y=".25" width="23.5" height="15.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".5"/></svg>`}}
+// ---------- Olympics: rules & coaching settings in the setup ----------
+const OLY_CFG={"Game play":["plen","shotK","fights","injuries","simple"],"Coaching":["coaching","staffMode","sysMode"],"In-game coaching":["igc","igcChal","igcPause","igcHints","igcAlerts"],"Live games":["speed","banners","sfx"]};
+const OLY_KEYS=Object.values(OLY_CFG).flat();
+{const os=olySetup;olySetup=function(){os();const body=$("olBody");if(!body||$("olcfg"))return;
+ const box=el("div","");box.id="olcfg";const det=document.createElement("details");det.className="ol-rules";det.append(el("summary","","Rules & coaching"),el("p","aw-line","How the games play and how much coaching there is. Olympic overtime and tiebreak rules stay as they are."),box);body.append(det);
+ const v=Object.assign({},cfg(),{coaching:1,igc:1,staffMode:"full"});fillCfg("olcfg",v);
+ box.querySelectorAll(".set-sec").forEach(sec=>{const t=(sec.querySelector("h3")||{}).textContent;if(!OLY_CFG[t]){sec.remove();return}
+  sec.querySelectorAll(".set-row").forEach(r=>{const i=r.querySelector("[id^=olcfg]");const k=i&&i.id.slice(5);if(k&&!OLY_CFG[t].includes(k))r.remove()})})}}
+{const ob=olyBuild;olyBuild=async function(o){let pick=null;try{if($("olcfg")){const v=readCfg("olcfg");pick={};OLY_KEYS.forEach(k=>{if(k in v)pick[k]=v[k]})}}catch(e){}
+ await ob(o);if(!isOly())return;if(pick)Object.assign(league.set,pick);
+ if(coachingOn()){ensureStaff();league.teams.forEach(t=>{t.fam={major:62,minor:62};if(!t.sysAuto&&t.sysAuto!==false)t.sysAuto=true});
+  if(league.oly.manage){const t=league.teams[league.me],c=makeCoach("hc",.72);c.you=true;c.name="You";c.nat=t.nat;t.staff.hc=c;t.sysAuto=false;setSystem(t,autoSystem(t),1)}}
+ save()}}
+{const ib=iloBuild;iloBuild=function(){const r=ib.apply(this,arguments);try{if(coachingOn()){ensureStaff();league.teams.forEach(t=>{t.fam={major:62,minor:62}})}}catch(e){console.warn(e)}return r}}
+// The Olympic Coaching tab: your staff, what it's worth, and your systems.
+function olyCoach(){const t=league.teams[league.me];if(!coachingOn())return[el("p","aw-line","Coaching is off for these Games.")];ensureStaff();
+ return[el("section","co-sec",el("div","co-top",el("div","",el("h3","",`${t.name}: bench staff`),el("p","aw-line","Your assistants were named with you. Their strengths and your systems shape every game, like in a league.")),el("div","co-sum",...staffSummary(t)))),
+  el("div","co-grid",...roleList().map(role=>coachCard(t.staff[role],role,t,false))),systemsUI(t,true)]}
+{const sc=showCoaching;showCoaching=function(){if(isOly()){if(typeof olyTab!=="undefined"&&olyTab==="coach")showOly();return}return sc()}}
+// ---------- In-game coaching: "Change lines" ----------
+// For about 25 seconds the unit on the ice looks to clear or dump the puck and get off; it ends once both groups have changed.
+function chgForced(si){const f=LV&&LV.chgF;if(!f||!f[si])return false;const st=LV.line&&LV.line[si];if(LV.t>f[si].until||(st&&st.fT>f[si].at&&st.dT>f[si].at)){f[si]=null;chgBtn();return false}return true}
+function callChange(si){if(!LV||!LV.L||LV.L.done)return;LV.chgF=LV.chgF||[null,null];LV.chgF[si]={at:LV.t,until:LV.t+25};
+ try{igCall(si,`${LV.L.sides[si].name}: change lines (get it deep and get off)`,"chg",true)}catch(e){}chgBtn()}
+function chgBtn(){const b=$("lvChg");if(!b||!LV)return;const I=LV.ig,me=I&&I.me>=0?I.me:-1;b.hidden=me<0||!!(LV.L&&LV.L.done);if(me<0)return;const on=!!(LV.chgF&&LV.chgF[me]);b.textContent=on?"⇄ Changing…":"⇄ Change lines";b.disabled=on;b.classList.toggle("primary",!on)}
+{const ctrl=document.querySelector("#live .lv-ctrl");if(ctrl&&!$("lvChg")){const b=el("button","","⇄ Change lines");b.id="lvChg";b.hidden=true;b.title="Your players clear or dump the puck and change lines";b.onclick=()=>{const I=LV&&LV.ig;if(I&&I.me>=0)callChange(I.me)};ctrl.insertBefore(b,ctrl.children[1]||null)}}
+{const o=openLive;openLive=function(L){o(L);try{if(LV&&LV.L===L){LV.chgF=[null,null];chgBtn()}}catch(e){}}}
+// ---------- Line editor: Forwards / Defense / Goalies, tap a player to see who could take his spot ----------
+const LN_UNITS=[{sec:"F",title:"Line 1",start:0,labels:["LW","C","RW"]},{sec:"F",title:"Line 2",start:3,labels:["LW","C","RW"]},{sec:"F",title:"Line 3",start:6,labels:["LW","C","RW"]},{sec:"F",title:"Line 4",start:9,labels:["LW","C","RW"]},
+ {sec:"D",title:"Pair 1",start:12,labels:["LD","RD"]},{sec:"D",title:"Pair 2",start:14,labels:["LD","RD"]},{sec:"D",title:"Pair 3",start:16,labels:["LD","RD"]},{sec:"G",title:"Goalies",start:18,labels:["Starter","Backup"]}];
+const lnSlotName=(t,id)=>{const k=(t.lines||[]).indexOf(id);if(k<0||k>19)return"Extra";const u=LN_UNITS.find(u=>k>=u.start&&k<u.start+u.labels.length);return`${u.title} ${u.labels[k-u.start]}`};
+// The fit list a unit is judged with (forward lines are judged with the D pair that usually backs them).
+function lnFitList(t,u,lines){const P=id=>byId(t,id),L=lines||t.lines;if(u.sec==="G")return null;const ps=u.labels.map((_,k)=>P(L[u.start+k]));
+ if(u.sec==="D")return ps;const pr=[0,1,2,2][u.start/3];return[...ps,P(L[12+pr*2]),P(L[13+pr*2])]}
+const lnSg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1),lnCl=x=>x>=.8?"great":x>=0?"good":x>-.8?"ok":"weak";
+function lnPick(t,slot,u,onDone,editable){const cur=byId(t,t.lines[slot]),g=slotGrp(slot),cands=t.players.filter(p=>grp(p)===g&&p!==cur);
+ const base=u.sec!=="G"?unitFit(lnFitList(t,u).filter(Boolean)):null;
+ const rows=cands.map(p=>{let fit=null;if(base){const L=t.lines.slice(),j=L.indexOf(p.id);if(j>=0)L[j]=L[slot];L[slot]=p.id;const f=unitFit(lnFitList(t,u,L).filter(Boolean));fit={o:f.o-base.o,d:f.d-base.d,tot:f.o+f.d-base.o-base.d}}return{p,fit}});
+ let sortBy=base?"fit":"ovr",posOnly=false;const want=u.labels[slot-u.start];
+ const dlg=$("lnPick")||(()=>{const d=document.createElement("dialog");d.id="lnPick";d.className="ln-pick";d.setAttribute("aria-label","Choose a player");document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()});return d})();
+ const close=el("button","pc-close","✕");close.setAttribute("aria-label","Close");close.onclick=()=>dlg.close();
+ const list=el("div","lp-list");
+ const paint=()=>{const shown=rows.filter(r=>!posOnly||u.sec!=="F"||r.p.pos===want).sort(sortBy==="fit"?(a,b)=>b.fit.tot-a.fit.tot||b.p.ovr-a.p.ovr:sortBy==="age"?(a,b)=>a.p.age-b.p.age:(a,b)=>(!!a.p.inj-!!b.p.inj)||b.p.ovr-a.p.ovr);
+  list.replaceChildren(...(shown.length?shown.map(({p,fit})=>{const nm=groupNames(p),s=p.s||{},where=lnSlotName(t,p.id);
+   const b=el("button","lp-row"+(p.inj?" lp-inj":""),
+    el("div","lp-main",el("span","lp-pos",p.pos),el("div","lp-who",el("b","",p.name),el("small","",`#${p.num??"—"} · ${p.type} · ${p.pos==="G"?"catches":"shoots"} ${p.hand} · age ${p.age}`)),el("span","lp-ovr t-"+tier(p.ovr),String(p.ovr))),
+    el("div","lp-attrs",...(p.attrs||[]).map((v,i)=>el("span","lp-at",el("small","",(nm[i]||"").slice(0,3).toUpperCase()),el("b","t-"+tier(v),String(v))))),
+    el("div","lp-foot",el("span","lp-where"+(where==="Extra"?" lp-extra":""),p.inj?`Injured: ${p.inj.name} (${p.inj.left} g)`:where==="Extra"?"Not dressed":`Now: ${where}`),
+     ...(s.gp?[el("span","lp-st",`${s.gp} GP · ${s.g||0} G · ${s.a||0} A`)]:[]),
+     ...(fit?[el("span","ln-k fit-"+lnCl(fit.o),"Off "+lnSg(fit.o)),el("span","ln-k fit-"+lnCl(fit.d),"Def "+lnSg(fit.d))]:[])));
+   b.disabled=!editable;b.onclick=()=>{const j=t.lines.indexOf(p.id);if(j>=0)t.lines[j]=t.lines[slot];t.lines[slot]=p.id;dlg.close();onDone()};return b}):[el("p","aw-line","Nobody else at this position is on the roster.")]))};
+ const seg=el("div","ol-filt lp-sort",...[...(base?[["fit","Best fit"]]:[]),["ovr","Best overall"],["age","Youngest"]].map(([k,l])=>{const b=el("button",sortBy===k?"on":"",l);b.onclick=()=>{sortBy=k;seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));paint()};return b}));
+ const only=document.createElement("input");only.type="checkbox";only.onchange=()=>{posOnly=only.checked;paint()};
+ const head=el("div","lp-head",el("div","",el("h2","",`${u.title} · ${want}`),el("div","pc-sub",cur?`Now: ${cur.name} (${cur.pos}, ${cur.ovr})${base?` · this unit: Off ${lnSg(base.o)}, Def ${lnSg(base.d)}`:""}`:"Empty spot")),close);
+ dlg.replaceChildren(head,el("div","lp-tools",seg,...(u.sec==="F"?[el("label","lp-only",only,` Only ${want}s`)]:[])),
+  el("p","aw-line lp-hint",editable?(base?"Tap a player to put him here (if he's in another spot, the two trade places). Off/Def: how this unit's fit would change.":"Tap a player to put him here."):"You can't change these lines right now."),list);
+ paint();if(!dlg.open)dlg.showModal()}
+function lnEditor(t,editable,onDone){const P=id=>byId(t,id);
+ const unitCard=u=>{const ps=u.labels.map((_,k)=>P(t.lines[u.start+k])),v=ps.filter(Boolean),avg=v.length?Math.round(v.reduce((a,p)=>a+p.ovr,0)/v.length):0;
+  const rows=u.labels.map((lab,k)=>{const p=ps[k],slot=u.start+k;const b=el("button","ln-prow"+(p&&p.inj?" ln-injured-row":""),el("span","ln-pos",lab),
+    el("div","ln-who",el("b","ln-pname",p?p.name:"Empty"),el("small","ln-meta"+(p&&p.inj?" ln-injured":""),p?(p.inj?`INJURED: ${p.inj.name} (${p.inj.left} g)`:`${(r=>r?r+" · ":"")(capRoleAny(p))}#${p.num??"—"} · ${p.type} · ${p.pos==="G"?"catches":"shoots"} ${p.hand}`):"")),
+    el("span","ln-ovr t-"+tier(p?p.ovr:0),p?String(p.ovr):"—"),el("span","ln-chev",editable?"⇄":"›"));
+   b.onclick=()=>lnPick(t,slot,u,onDone,editable);return b});
+  const card=el("div","ln-card ln-u-"+u.sec,el("div","ln-card-h",el("b","",u.title),el("span","ln-chip","Avg "+avg)),el("div","ln-rows",...rows));
+  if(u.sec!=="G"){const f=unitFit(lnFitList(t,u).filter(Boolean)),chem=chemNote(ps),chemEl=el("p","ln-fit",chem),cw=((/Chemistry:\s*([^·.]+)/.exec(chemEl.textContent)||[])[1]||"").trim();
+   let sys=null;if(coachingOn()&&v.length){const f2=v.reduce((a,p)=>a+sysFitP(p,t),0)/v.length;sys=[fitWord(f2),f2>=.1?"good":f2>=-.15?"ok":"weak"]}
+   const det=document.createElement("details");det.className="ln-det";det.append(el("summary","","Details"),el("p","ln-fit",el("b","","Fit"+(u.sec==="F"?" (with D pair "+([0,1,2,2][u.start/3]+1)+")":"")+": "),"offense "+lnSg(f.o)+", defense "+lnSg(f.d),...(f.good.length?[el("br"),"✓ "+f.good.join(", ")]:[]),...(f.bad.length?[el("br"),"✗ "+f.bad.join(", ")]:[])),chemEl);
+   card.append(el("div","ln-sum",el("span","ln-k fit-"+lnCl(f.o),"Off "+lnSg(f.o)),el("span","ln-k fit-"+lnCl(f.d),"Def "+lnSg(f.d)),...(cw?[el("span","ln-k","Chem: "+cw)]:[]),...(sys?[el("span","ln-k fit-"+sys[1],"System: "+sys[0])]:[])),det)}
+  return card};
+ const sec=(k,title,sub)=>el("section","ln-sec ln-sec-"+k,el("div","ln-sec-h",el("h3","",title),el("small","aw-line",sub)),el("div","ln-grid",...LN_UNITS.filter(u=>u.sec===k).map(unitCard)));
+ return[sec("F","Forwards","Four lines: left wing, center, right wing."),sec("D","Defense","Three pairs: left and right defense."),sec("G","Goalies","Who starts, and who backs up.")]}
+// Main Lines screen
+{const sh=show;show=function(){const r=sh.apply(this,arguments);try{const box=$("lines");if(box&&league&&!isOly()){const ti=+$("team").value,t=league.teams[ti],mine=ti===league.me&&canLinesNow();
+  box.replaceChildren(...lnEditor(t,mine,()=>{save();extra()}));const h=box.parentElement&&box.parentElement.querySelector('.ln-hint');if(h)h.textContent="Tap a player to see who could take his spot, with each option's ratings and how the line's fit would change. Tap a name in the list to make the swap."}}catch(e){console.error(e)}return r}}
+// Olympic "Your team" tab
+{const orr=olyRoster;olyRoster=function(){const out=orr();try{const t=league.teams[league.me];out.forEach(sec=>{const g=sec.querySelector&&sec.querySelector(".ln-grid");if(g&&sec.querySelector("h3")&&/Lines/.test(sec.querySelector("h3").textContent))g.replaceWith(el("div","ln-wrap",...lnEditor(t,true,()=>{save();showOly()})))})}catch(e){console.error(e)}return out}}
+// Other pickers (special teams): a button that opens the same kind of list instead of a dropdown.
+swapSelect=function(cands,disabled,onPick){const b=el("button","ln-swapbtn","⇄ Swap");b.disabled=disabled;b.setAttribute("aria-label","Swap with");
+ b.onclick=()=>{const dlg=$("lnPick")||(()=>{const d=document.createElement("dialog");d.id="lnPick";d.className="ln-pick";document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()});return d})();
+  const close=el("button","pc-close","✕");close.onclick=()=>dlg.close();
+  dlg.replaceChildren(el("div","lp-head",el("h2","","Choose a player"),close),el("div","lp-list",...[...cands].sort((a,c)=>(!!a.inj-!!c.inj)||c.ovr-a.ovr).map(p=>{const r=el("button","lp-row"+(p.inj?" lp-inj":""),el("div","lp-main",el("span","lp-pos",p.pos),el("div","lp-who",el("b","",p.name),el("small","",`#${p.num??"—"} · ${p.type} · ${p.pos==="G"?"catches":"shoots"} ${p.hand}${p.inj?" · injured":""}`)),el("span","lp-ovr t-"+tier(p.ovr),String(p.ovr))));
+   r.onclick=()=>{dlg.close();onPick(p.id)};return r})));dlg.showModal()};return b};
+// ---------- Olympics: no two teammates wear the same number (the better player keeps it) ----------
+function olyNums(){if(!isOly())return;league.teams.forEach(t=>{const taken=new Set();[...t.players].sort((a,b)=>b.ovr-a.ovr).forEach(p=>{if(p.num!=null&&!taken.has(p.num))taken.add(p.num);else{p.num=null;giveNumber(p,taken)}})})}
+{const so=showOly;showOly=function(){try{olyNums()}catch(e){}return so()}}
+{const ow=olyWatch;olyWatch=function(x){try{olyNums()}catch(e){}return ow(x)}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v46 (cd192c8dd2)";
+window.GAME_BUILD="v47 (2d16477598)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
