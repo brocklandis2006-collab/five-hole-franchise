@@ -890,6 +890,11 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 .tm-tiles>*{min-width:0!important;margin:0!important}
 .tm-tiles .pc-tile b,.tm-tiles b{font-size:22px;line-height:1.15}
 @media (max-width:700px){.tm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ln-why{margin:4px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.ln-why li{padding-left:18px;position:relative;margin:2px 0}
+.ln-good li::before{content:"✓";position:absolute;left:2px;color:#1e7b45;font-weight:700}
+.ln-bad li::before{content:"✗";position:absolute;left:2px;color:var(--red);font-weight:700}
+.ln-tip{margin:6px 0 0;font-size:12.5px;color:var(--ink);background:var(--soft);border-radius:8px;padding:5px 9px}
 </style>
 </head>
 <body>
@@ -6176,7 +6181,7 @@ function lnEditor(t,editable,onDone){const P=id=>byId(t,id);
   const card=el("div","ln-card ln-u-"+u.sec,el("div","ln-card-h",el("b","",u.title),el("span","ln-chip","Avg "+avg)),el("div","ln-rows",...rows));
   if(u.sec!=="G"){const f=unitFit(lnFitList(t,u).filter(Boolean)),chem=chemNote(ps),chemEl=el("p","ln-fit",chem),cw=((/Chemistry:\s*([^·.]+)/.exec(chemEl.textContent)||[])[1]||"").trim();
    let sys=null;if(coachingOn()&&v.length){const f2=v.reduce((a,p)=>a+sysFitP(p,t),0)/v.length;sys=[fitWord(f2),f2>=.1?"good":f2>=-.15?"ok":"weak"]}
-   const det=document.createElement("details");det.className="ln-det";det.append(el("summary","","Details"),el("p","ln-fit",el("b","","Fit"+(u.sec==="F"?" (with D pair "+([0,1,2,2][u.start/3]+1)+")":"")+": "),"offense "+lnSg(f.o)+", defense "+lnSg(f.d),...(f.good.length?[el("br"),"✓ "+f.good.join(", ")]:[]),...(f.bad.length?[el("br"),"✗ "+f.bad.join(", ")]:[])),chemEl);
+   const det=document.createElement("details");det.className="ln-det";det.append(el("summary","","Details"),el("p","ln-fit",el("b","","Fit"+(u.sec==="F"?" (with D pair "+([0,1,2,2][u.start/3]+1)+")":"")+": "),"offense "+lnSg(f.o)+", defense "+lnSg(f.d)),...(f.good.length?[el("ul","ln-why ln-good",...f.good.map(x=>el("li","",x)))]:[]),...(f.bad.length?[el("ul","ln-why ln-bad",...f.bad.map(x=>el("li","",x)))]:[]),...((f.tips||[]).length?[el("p","ln-tip","💡 Would help: "+f.tips.join("; ")+".")]:[]),chemEl);
    card.append(el("div","ln-sum",el("span","ln-k fit-"+lnCl(f.o),"Off "+lnSg(f.o)),el("span","ln-k fit-"+lnCl(f.d),"Def "+lnSg(f.d)),...(cw?[el("span","ln-k","Chem: "+cw)]:[]),...(sys?[el("span","ln-k fit-"+sys[1],"System: "+sys[0])]:[])),det)}
   return card};
  const sec=(k,title,sub)=>el("section","ln-sec ln-sec-"+k,el("div","ln-sec-h",el("h3","",title),el("small","aw-line",sub)),el("div","ln-grid",...LN_UNITS.filter(u=>u.sec===k).map(unitCard)));
@@ -6256,10 +6261,49 @@ function gsSyncBars(){document.querySelectorAll(".gs-bar").forEach(b=>{const h=b
 {const g=go;go=function(v){const r=g(v);try{gsSyncBars()}catch(e){}return r}}
 {let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;try{gsSyncBars()}catch(e){}})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]})}
 
+// ================= v49: line fit explanations that name names =================
+// Same math as unitFit (the numbers don't change); the reasons now say who does what, how well, what's missing, and what would help.
+const lnLast=p=>p?(p.name||"").split(" ").slice(-1)[0]:"";
+function unitWhy(list){const R0=list.filter(p=>p&&p.r).map(roles),F=R0.filter(x=>!x.D),Dm=R0.filter(x=>x.D),R=R0,pos=[],neg=[],tips=[];
+ const lnLast=p=>{const x=R0.find(y=>y.p===p),n=(p.name||"").split(" ").slice(-1)[0];return x&&x.D&&F.length?n+" (D)":n};
+ const top=(L,k)=>L.reduce((m,x)=>!m||x[k]>m[k]?x:m,null),mx=(L,k)=>L.reduce((m,x)=>Math.max(m,x[k]),0),lvl=(v,a,b,c)=>v>=.95?a:v>=.75?b:c;
+ // finisher + setup man
+ let duo=0,fin=null,set=null;R.forEach(a=>R.forEach(b=>{if(a!==b){const v=Math.min(a.sh,b.pm);if(v>duo){duo=v;fin=a;set=b}}}));
+ if(F.length){if(duo>=.5)pos.push({v:2.4*duo,t:`${lnLast(fin.p)} (finisher) and ${lnLast(set.p)} (setup man) ${lvl(duo,"are a natural pairing","work well together","can connect")}`});
+  else{const S=top(R,"sh"),P=top(R,"pm");if(mx(R,"sh")<.5){neg.push({v:1,t:"nobody here is a real finisher"});tips.push("add a shooter (a sniper or power forward)")}
+   else if(mx(R,"pm")<.5){neg.push({v:1,t:`nobody to set up ${lnLast(S.p)}`});tips.push(`give ${lnLast(S.p)} a playmaker`)}
+   else neg.push({v:.6,t:`${lnLast(S.p)} and ${lnLast(P.p)} don't quite click as shooter and passer`})}}
+ // net-front and point shot
+ const nfP=top(F,"nf"),ptP=top(Dm,"pt"),nf=mx(F,"nf"),pt=mx(Dm,"pt");
+ if(nf>=.5)pos.push({v:1.4*nf*Math.max(pt,.5*mx(F,"sh")),t:`${lnLast(nfP.p)} ${nf>.8?"parks":"goes"} in front of the net${pt>.5?` to screen ${(ptP.p.name||"").split(" ").slice(-1)[0]}'s point shot`:" for rebounds and tips"}`});
+ else if(F.length>=3&&nf<.2){neg.push({v:.8,t:"no one goes to the net for screens and rebounds"});tips.push("try a power forward or grinder in front")}
+ else if(F.length>=3&&pt>.6)neg.push({v:.3,t:`${(ptP.p.name||"").split(" ").slice(-1)[0]}'s point shot has no one screening the goalie`});
+ // puck carrier
+ const crP=top(R,"cr"),cr=mx(R,"cr");if(cr>=.5)pos.push({v:.9*cr,t:`${lnLast(crP.p)} ${cr>.8?"drives":"can carry"} the puck through the neutral zone`});
+ else if(F.length>=3){neg.push({v:.4,t:"nobody carries it in: they'll dump and chase"});tips.push("a speedster would help them gain the zone")}
+ // overlaps
+ const sf=F.filter(x=>x.shoot>.62);if(sf.length>=3){neg.push({v:1.5,t:`${sf.map(x=>lnLast(x.p)).join(", ")} all shoot first, and someone has to pass`});tips.push("swap one shooter for a playmaker")}
+ const nofin=F.filter(x=>x.shoot<.38);if(nofin.length>=2&&mx(R,"sh")<.45)neg.push({v:1.5,t:`${nofin.map(x=>lnLast(x.p)).join(" and ")} look to pass, with nobody to shoot`});
+ // backchecking
+ const dcP=top(F,"dc"),dc=mx(F,"dc");if(dc>=.5)pos.push({v:1.6*dc,t:`${lnLast(dcP.p)} ${dc>.8?"is a reliable backchecker":"helps on the backcheck"}`,d:1});
+ else if(F.length>=2)neg.push({v:.5,t:"no forward is a strong backchecker",d:1});
+ if(F.length>=2&&F.reduce((a,x)=>a+x.bc,0)/F.length<.4){const lazy=F.filter(x=>x.bc<.4).map(x=>lnLast(x.p));neg.push({v:1.2,t:`${lazy.join(", ")} cheat up ice instead of coming back`,d:1});tips.push("add a two-way forward")}
+ // the D pair
+ if(Dm.length===2){const[a,b]=Dm,ab=Math.min(a.hm,b.cr+b.pm),ba=Math.min(b.hm,a.cr+a.pm),bal=Math.max(ab,ba),home=ab>=ba?a:b,mover=home===a?b:a;
+  if(bal>=.5)pos.push({v:1.6*Math.min(1,bal),t:`${lnLast(home.p)} stays home while ${lnLast(mover.p)} ${mover.cr>mover.pm?"carries":"moves"} the puck${bal>.9?": a textbook pair":""}`,d:1});
+  else{const hmx=Math.max(a.hm,b.hm),mv=Math.max(a.cr+a.pm,b.cr+b.pm);neg.push({v:.5,d:1,t:hmx<.5?`neither ${lnLast(a.p)} nor ${lnLast(b.p)} is a stay-home defender`:mv<.5?`neither ${lnLast(a.p)} nor ${lnLast(b.p)} is much of a puck mover`:`${lnLast(a.p)} and ${lnLast(b.p)} play the same style, so the roles overlap`});
+   tips.push(hmx<.5?"pair a stay-home defenseman with them":mv<.5?"add a puck-moving defenseman":"split them up: one stay-home, one puck mover")}
+  if(a.rush>.6&&b.rush>.6){neg.push({v:2,t:`${lnLast(a.p)} and ${lnLast(b.p)} both jump into the rush, leaving odd-man rushes back`,d:1});tips.push("pair one of them with a stay-home defenseman")}
+  if(Math.max(a.cr,b.cr,a.pm/.7,b.pm/.7)<.35){neg.push({v:1,t:`neither ${lnLast(a.p)} nor ${lnLast(b.p)} moves the puck well`});tips.push("add an offensive or two-way defenseman")}}
+ // a weak unit always gets a suggestion: the weakest piece
+ if(!tips.length&&neg.length){const gaps=[];if(F.length){if(duo<.75)gaps.push([duo,"a better shooter and passer pairing"]);if(nf<.5)gaps.push([nf,"someone who goes to the net"]);if(dc<.5)gaps.push([dc,"a stronger two-way forward"])}if(gaps.length)tips.push(gaps.sort((x,y)=>x[0]-y[0])[0][1])}
+ pos.sort((x,y)=>y.v-x.v);neg.sort((x,y)=>y.v-x.v);return{pos,neg,tips:[...new Set(tips)].slice(0,2)}}
+{const uf=unitFit;unitFit=function(list){const r=uf(list);try{const w=unitWhy(list);r.good=w.pos.map(x=>x.t);r.bad=w.neg.map(x=>x.t);r.tips=w.tips}catch(e){}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v48 (007cbd7d13)";
+window.GAME_BUILD="v49 (db1629853d)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
