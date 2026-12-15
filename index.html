@@ -967,6 +967,17 @@ table.gs-on .gs-th:hover{color:var(--blue)}
  .bc-intro{left:8px;right:8px;bottom:8px;max-width:none;font-size:12px}
 }
 @media (max-width:700px) and (orientation:portrait){.bc-strip{flex-wrap:wrap}.bc-mom{width:100%;justify-content:space-between}.bc-mbar{flex:1}.bc-tick{flex-basis:100%}}
+/* v51 */
+#lvSide .lv-tbl tr.lv-pick{cursor:pointer}
+#lvSide .lv-tbl tr.lv-pick:hover td{background:var(--blue-soft)}
+#lvSide .lv-tbl tr.lv-sel td{background:var(--blue-soft)}
+#lvSide .lv-tbl tr.lv-act td{text-align:left;background:var(--soft);padding:6px 8px;white-space:normal}
+#lvSide .lv-tbl tr.lv-act button{margin:0 8px 0 0;padding:4px 12px}
+.kp-tag{display:block;color:#c47a00;font-weight:800;letter-spacing:.08em;font-size:11px}
+.kp-opts{flex-direction:column;align-items:stretch}
+.kp-opts button{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;padding:8px 12px}
+.kp-opts button small{font-weight:400;color:var(--muted);font-size:12px}
+.kp-opts button.primary small{color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -3714,7 +3725,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3751,6 +3762,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["simple","Intangibles",[[0,"Full (8 ratings)"],[1,"Simplified"]],"The mental side of each player's ratings.",{0:"All eight are shown and used: offensive IQ, defensive IQ, discipline, consistency, clutch, leadership, work ethic and coachability.",1:"Only offensive IQ, defensive IQ and discipline matter. The other five are hidden and treated as average everywhere (captains, chemistry and development included)."}],
  ["speed","Live game speed",SPEEDS.map(v=>[v,v+"× real time"]),"How fast live games play to start with; you can change it during a game. At 1×, a 20-minute period takes 20 minutes."],
  ["banners","Rafter banners",SW,"Banners above the rink in live games.",{1:"Championship and retired-number banners hang from the rafters.",0:"No banners."}],
+ ["keyPrompts","Key-moment prompts",SW,"In your live games, the game stops at turning points and asks what you want to do.",{1:"Going into the 3rd, protecting a late lead, when the other team takes over, your first power play, and overtime: pick a plan (each choice changes your tactics, bench or goalie).",0:"No key-moment stops. You can still make every call from the Coaching tab."}],
  ["smartSpeed","Smart speed",SW,"Slows a live game down for the big moments.",{1:"The last two minutes of a close game, overtime, power plays and a pulled goalie play at a slower speed (up to 3x). A Next key moment button skips ahead.",0:"Games always run at the speed you pick."}],
  ["bcLook","Broadcast look",SW,"A TV-style scorebug, momentum bar, ticker and storylines in live games.",{1:"Scorebug with team colors, power-play and empty-net clocks, a momentum bar, a scrolling ticker, and tonight's storylines at puck drop.",0:"The plain scoreboard."}],
  ["sfx","Sound effects",SW,"Sound in live games.",{1:"Shots, hits, whistles, the goal horn and the crowd.",0:"Live games are silent."}],
@@ -3782,7 +3794,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["str","Starting team strength",LEVELS,"How good every team's players are when the league is created. Stronger leagues score a bit more.",{"-8":"Much weaker players than normal.","-4":"Somewhat weaker players.",0:"Normal strength.",4:"Somewhat stronger players.",8:"Much stronger players."}]];
 const SECTIONS=[["Season & playoffs","How long the season runs and how the playoffs work.",["games","po","series"]],["Game play","How games are played, in both the fast sim and live games.",["plen","shotK","home","fights","injuries","simple"]],["Standings points","What each result is worth in the standings. The points percentage and every race use it.",["ptsPreset","ptsW","ptsOTW","ptsSOW","ptsOTL","ptsSOL","ptsL","ptsT"]],["Overtime","How tied games are settled, in both sims.",["otLen","otSk","otAfter","poOT"]],
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
- ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","igcChal","igcPause","igcHints","igcAlerts"]],
+ ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
  ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
@@ -4626,6 +4638,7 @@ function physics(dt,noPuck,lineup=noPuck){const pk=LV.pk,own=pk.owner;
     tx=c.x+ux*9.5;ty=uy*9.5}}
   let vmax=k===5?(d.leaving?17:9):15+d.p.r.spd*.12,acc=k===5?30:16+d.p.r.acc*.1;
   if(k!==5){const f=perf(d.p);vmax*=f;acc*=.8+.2*f} // tired legs
+  if(d.stun&&d.stun>LV.t){vmax*=.45;acc*=.4} // rocked by a hit
   if(d===own)vmax*=.86*(1-.25*Math.min(1,LV.P));
   if(d.chase){vmax*=1.1;acc*=1.5}            // racing to a loose puck
   if(d.back){const b=.95+.5*tn(d.p,"bc");vmax*=b;acc*=1.4*b} // backchecking hard (how hard depends on the player)
@@ -6444,10 +6457,66 @@ function bcSkip(){if(!LV||LV.final||LV.so)return;const L=LV.L,g0=L.x+L.y,p0=(L.p
 {const c=document.querySelector("#live .lv-ctrl"),nx=$("lvNext");if(c&&nx&&!$("lvKeyMo")){const b=el("button","","⏭ Next key moment");b.id="lvKeyMo";b.title="Sim ahead to the next goal, penalty, period break or close finish";b.onclick=bcSkip;nx.before(b)}}
 try{OLY_CFG["Live games"].push("smartSpeed","bcLook");OLY_KEYS.push("smartSpeed","bcLook")}catch(e){}
 
+// ================= v51: hits that hurt, send out / call back players, key-moment prompts =================
+// ---------- Hits: the player hit is stunned for a moment and loses some legs; the hitter pays a little too ----------
+{const ah=afterHit;afterHit=function(hitter,victim){try{if(hitter&&victim&&hitter.p&&victim.p&&LV&&!LV.L.allstar){const h=hitter.p.r,v=victim.p.r,pow=((h.chk||60)*.6+(h.str||60)*.4)-((v.bal||60)*.6+(v.str||60)*.4);
+  const k=Math.max(0,Math.min(1,.5+pow/50));victim.stun=LV.t+.8+1.6*k;victim.dazed=performance.now();
+  LV.en.set(victim.p,Math.max(0,enOf(victim.p)-(4+8*k)));LV.en.set(hitter.p,Math.max(0,enOf(hitter.p)-1.5))}}catch(e){}return ah(hitter,victim)}}
+// ---------- Send out / call back a specific player (your team, with in-game coaching) ----------
+const lvPool=(si,isD)=>{const sd=LV.L.sides[si],st=LV.line[si],on=new Set([...st.f,...st.d]);return sd.sk.filter(q=>!outP(q)&&!on.has(q)&&(q.pos==="D")===isD&&q!==boxedP(si))};
+function lvSendOut(si,p){const st=LV.line[si];if(!st||outP(p)||p===boxedP(si))return false;const isD=p.pos==="D",grpL=isD?st.d:st.f;if(grpL.includes(p))return false;
+ // he replaces the most tired skater at his position group (same position first)
+ const cand=grpL.map((q,i)=>({q,i})).filter(x=>x.q&&!(LV.pk.owner&&LV.pk.owner.p===x.q)),same=cand.filter(x=>x.q.pos===p.pos),pickFrom=same.length?same:cand;if(!pickFrom.length)return false;
+ const out=pickFrom.sort((a,b)=>enOf(a.q)-enOf(b.q))[0];grpL[out.i]=p;applyLine(si);
+ try{igCall(si,`${LV.L.sides[si].name}: ${p.name} goes on for ${out.q.name}`,"sub",true)}catch(e){}return true}
+function lvCallBack(si,p){const st=LV.line[si];if(!st)return false;const isD=p.pos==="D",grpL=isD?st.d:st.f,i=grpL.indexOf(p);if(i<0)return false;
+ const pool=lvPool(si,isD),same=pool.filter(q=>q.pos===p.pos),rep=(same.length?same:pool).sort((a,b)=>enOf(b)-enOf(a))[0];if(!rep)return false;grpL[i]=rep;applyLine(si);
+ try{igCall(si,`${LV.L.sides[si].name}: ${p.name} comes off, ${rep.name} goes on`,"sub",true)}catch(e){}return true}
+{const rs=renderSide;renderSide=function(){rs();try{const I=LV&&LV.ig;if(!I||I.me<0||LV.tab!==I.me||LV.final||$("lvSide").hidden)return;const sd=LV.L.sides[I.me],st=LV.line&&LV.line[I.me];if(!st)return;
+  const tb=document.querySelector("#lvSide .lv-tbl");if(!tb)return;const on=new Set([...st.f,...st.d]),byKey=new Map(sd.sk.map(p=>[String(p.num??"")+"|"+shortName(p),p]));
+  [...tb.rows].slice(1).forEach(r=>{const p=byKey.get(r.cells[0].textContent+"|"+r.cells[1].textContent);if(!p)return;r.classList.add("lv-pick");if(LV.selP===p)r.classList.add("lv-sel");
+   r.onclick=()=>{LV.selP=LV.selP===p?null:p;renderSide()};
+   if(LV.selP===p){const isOn=on.has(p),hurt=outP(p),boxed=p===boxedP(I.me),act=el("tr","lv-act"),td=el("td","");td.colSpan=r.cells.length;
+    const b=el("button","primary",isOn?`↩ Call ${shortName(p)} back`:`➜ Send ${shortName(p)} out`);b.disabled=hurt||boxed;
+    b.onclick=e=>{e.stopPropagation();const ok=isOn?lvCallBack(I.me,p):lvSendOut(I.me,p);LV.selP=null;if(!ok)igToast&&igToast(isOn?"Nobody fresh to replace him.":"Can't send him out right now.");renderSide()};
+    td.append(b,el("small","aw-line",hurt?" Injured or out of the game.":boxed?" He's in the penalty box.":isOn?" He heads to the bench; the freshest player at his position replaces him.":` He replaces your most tired ${p.pos==="D"?"defenseman":"forward"} on the ice. Energy ${Math.round(enOf(p))}.`));act.append(td);r.after(act)}})}catch(e){console.warn(e)}}}
+// ---------- Key-moment prompts ----------
+const kpOn=()=>+(cfg().keyPrompts??1)===1;
+function kpAsk(title,text,opts){const I=LV.ig;LV.run=false;$("lvPlay").textContent="Play";const box=$("lvAsk");
+ const close=()=>{box.hidden=true;LV.run=true;$("lvPlay").textContent="Pause";if(I)I.panelDirty=true;renderSide()};
+ box.replaceChildren(el("div","lv-goal ig-ask kp-ask",el("div","lv-goal-info",el("small","kp-tag","KEY MOMENT"),el("div","lv-goal-h",title),el("div","",text),
+  el("div","pe-buttons kp-opts",...opts.map(([t,sub,f,pri])=>{const b=el("button",pri?"primary":"",el("b","",t),...(sub?[el("small","",sub)]:[]));b.onclick=()=>{try{f&&f()}catch(e){console.warn(e)}close()};return b})))));
+ box.hidden=false;play&&play("whistle")}
+function kpCheck(){const I=LV.ig;if(!I||I.me<0||LV.headless||!kpOn()||!igManual(I.me)||LV.final||LV.so||!$("lvAsk").hidden||LV.goal)return;
+ const L=LV.L,me=I.me,sd=L.sides[me],P=L.P,k=Math.floor(LV.t/P),d=igDiff(me),left=L.reg-LV.t,K=LV.kp||(LV.kp={});
+ // 3rd period, tied or within one: set the tone
+ if(k===2&&LV.t-2*P<20*P/1200&&!K.third&&Math.abs(d)<=1){K.third=1;return kpAsk(d===0?"Tied going into the 3rd":d>0?"Up one going into the 3rd":"Down one going into the 3rd","Twenty minutes left. How do you want to play it?",[
+  ["Go for it","Push the pace and forecheck hard",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1,fc:1})),d<=0],["Play it safe","Sit back, take no chances",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:-1})),d>0],["Stay the course","Keep playing your game",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:0,fc:0}))]])}
+ // protecting a one-goal lead late
+ if(k===2&&!L.ot&&d===1&&left<=180*P/1200&&left>40*P/1200&&!K.lead){K.lead=1;return kpAsk("Protect the lead?",`Up one with ${mmss(left)} left.`,[
+  ["Shut it down","Defensive posture, shorten the bench",()=>{igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:-1}));igSetBench(me,"short")},true],["Keep pressing","Go for the insurance goal",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1,fc:1}))],["Leave it to the staff","No change",null]])}
+ // a bad stretch: two against in 4 minutes, or three unanswered
+ const ag=L.ev.filter(e=>e.type==="goal"),mine=ag.filter(e=>e.side===me),against=ag.filter(e=>e.side!==me),recent=against.filter(e=>LV.t-e.t<240*P/1200);
+ let run=0;for(let i=ag.length-1;i>=0&&ag[i].side!==me;i--)run++;
+ if((recent.length>=2||run>=3)&&!K["slide"+against.length]&&against.length>=2&&!LV.goal){K["slide"+against.length]=1;const g=sd.g;
+  return kpAsk("They're taking over",`${against.length-mine.length>0?"":"It's slipping. "}${run>=3?`${run} unanswered goals.`:"Two goals against in a few minutes."} What's the call?`,[
+   ...(I.to[me]?[]:[["Call a timeout","Rest your players, settle things",()=>igTimeout(me,false),true]]),...(sd.g2&&!sd.g2.inj&&I.swapped[me]<2?[["Change goalies",`${sd.g2.name} in for ${g.name}`,()=>igSwap(me,false)]]:[]),
+   ["Shake up the lines","Roll four lines and change now",()=>{igSetBench(me,"roll");callChange(me)}],["Ride it out","No change",null]])}
+ // our first power play of the night
+ const box=LV.inBox&&LV.t<LV.inBox.end?LV.inBox:null;if(box&&box.side!==me&&!K.pp&&box.end-LV.t>100*P/1200){K.pp=1;
+  return kpAsk("Power play","Your first power play of the night. Who goes out?",[["Top unit first","Your best players start it",()=>{I.ppU[me]=0},true],["Five forwards","More offense, riskier at the back",()=>{I.pp5[me]=1;I.pp5u=null}],["Second unit first","Save the top unit for the second half",()=>{I.ppU[me]=1}]])}
+ // overtime
+ if(L.ot&&!K.ot&&LV.t-L.reg<15*P/1200){K.ot=1;return kpAsk("Overtime","Sudden death. How do you play it?",[["Go for the win","Attack: odd-man rushes both ways",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1,fc:1})),true],["Patient","Keep the puck, wait for a chance",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:0}))],["Stay the course","No change",null]])}}
+{const it=igTick;igTick=function(){it();try{kpCheck()}catch(e){console.warn(e)}}}
+try{OLY_CFG["In-game coaching"].push("keyPrompts");OLY_KEYS.push("keyPrompts");DEPS.keyPrompts=v=>+v.igc}catch(e){}
+// A dazed marker over a player who just got rocked.
+{const dr=drawRink;drawRink=function(){dr();try{if(!LV||!LV.dots)return;const g=$("rink").getContext("2d");g.save();g.font=`700 ${3*RS}px system-ui`;g.textAlign="center";g.textBaseline="middle";
+ LV.dots.forEach(T=>T.forEach(d=>{if(d.p&&d.stun&&d.stun>LV.t){g.fillStyle="#f2b733";g.fillText("✦",RX(d.x+2.2),RY(d.y-2.6))}}));g.restore()}catch(e){}}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v50 (1821765d5d)";
+window.GAME_BUILD="v51 (636eeaa7a7)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
