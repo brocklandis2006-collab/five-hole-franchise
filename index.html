@@ -978,6 +978,26 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 .kp-opts button{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;padding:8px 12px}
 .kp-opts button small{font-weight:400;color:var(--muted);font-size:12px}
 .kp-opts button.primary small{color:rgba(255,255,255,.85)}
+/* v52 */
+.cx-card{max-width:560px}
+.cx-top{display:flex;align-items:center;gap:14px;margin:6px 0}
+.cx-grade{font-size:40px;font-weight:900;width:72px;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--soft);flex:none}
+.cx-grade.g-A{background:#d9f2e3;color:#1e7b45}.cx-grade.g-B{background:#dfeafb;color:#1f58a8}.cx-grade.g-C{background:#fbf1d6;color:#8a6400}.cx-grade.g-D,.cx-grade.g-F{background:#f8dadd;color:#9b1c2c}
+.cx-star{margin:6px 0;font-weight:700;color:#8a6400}
+.cx-list{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+.cx-good li::marker{content:"✓  ";color:#1e7b45}.cx-bad li::marker{content:"✗  ";color:var(--red)}
+.cx-xp{margin:10px 0 0;padding:6px 10px;border-radius:8px;background:var(--soft);font-size:13px}
+.cx-lvl{font-weight:800;color:var(--blue)}
+.cx-xprow{display:flex;align-items:center;gap:10px;margin:6px 0}
+.cx-xprow .co-bar{flex:1;max-width:320px}
+.cx-perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:8px 0}
+.cx-perk{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;padding:8px 10px}
+.cx-perk small{color:var(--muted);font-size:12px;font-weight:400}
+.cx-perk.on{border-color:#1e7b45;background:#e8f6ee}
+.cx-perk:disabled:not(.on){opacity:.6}
+@media(prefers-color-scheme:dark){.cx-perk.on{background:#123a24}}
+@media (max-width:700px){.cx-grade{font-size:30px;width:56px;height:56px}}
+#lvAsk{z-index:6}
 </style>
 </head>
 <body>
@@ -3725,7 +3745,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3762,6 +3782,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["simple","Intangibles",[[0,"Full (8 ratings)"],[1,"Simplified"]],"The mental side of each player's ratings.",{0:"All eight are shown and used: offensive IQ, defensive IQ, discipline, consistency, clutch, leadership, work ethic and coachability.",1:"Only offensive IQ, defensive IQ and discipline matter. The other five are hidden and treated as average everywhere (captains, chemistry and development included)."}],
  ["speed","Live game speed",SPEEDS.map(v=>[v,v+"× real time"]),"How fast live games play to start with; you can change it during a game. At 1×, a 20-minute period takes 20 minutes."],
  ["banners","Rafter banners",SW,"Banners above the rink in live games.",{1:"Championship and retired-number banners hang from the rafters.",0:"No banners."}],
+ ["callCard","Call scorecard",SW,"A minute or two after each of your calls, a short verdict pops up: did it work?",{1:"Timeouts, line changes, substitutions, tactics, goalie moves, pulls and challenges each get a quick result (goals and shots after the call). Your report card after the game uses them either way.",0:"No pop-ups during the game; the report card still judges your calls."}],
  ["keyPrompts","Key-moment prompts",SW,"In your live games, the game stops at turning points and asks what you want to do.",{1:"Going into the 3rd, protecting a late lead, when the other team takes over, your first power play, and overtime: pick a plan (each choice changes your tactics, bench or goalie).",0:"No key-moment stops. You can still make every call from the Coaching tab."}],
  ["smartSpeed","Smart speed",SW,"Slows a live game down for the big moments.",{1:"The last two minutes of a close game, overtime, power plays and a pulled goalie play at a slower speed (up to 3x). A Next key moment button skips ahead.",0:"Games always run at the speed you pick."}],
  ["bcLook","Broadcast look",SW,"A TV-style scorebug, momentum bar, ticker and storylines in live games.",{1:"Scorebug with team colors, power-play and empty-net clocks, a momentum bar, a scrolling ticker, and tonight's storylines at puck drop.",0:"The plain scoreboard."}],
@@ -3794,7 +3815,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["str","Starting team strength",LEVELS,"How good every team's players are when the league is created. Stronger leagues score a bit more.",{"-8":"Much weaker players than normal.","-4":"Somewhat weaker players.",0:"Normal strength.",4:"Somewhat stronger players.",8:"Much stronger players."}]];
 const SECTIONS=[["Season & playoffs","How long the season runs and how the playoffs work.",["games","po","series"]],["Game play","How games are played, in both the fast sim and live games.",["plen","shotK","home","fights","injuries","simple"]],["Standings points","What each result is worth in the standings. The points percentage and every race use it.",["ptsPreset","ptsW","ptsOTW","ptsSOW","ptsOTL","ptsSOL","ptsL","ptsT"]],["Overtime","How tied games are settled, in both sims.",["otLen","otSk","otAfter","poOT"]],
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
- ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","igcChal","igcPause","igcHints","igcAlerts"]],
+ ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
  ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
@@ -6513,10 +6534,93 @@ try{OLY_CFG["In-game coaching"].push("keyPrompts");OLY_KEYS.push("keyPrompts");D
 {const dr=drawRink;drawRink=function(){dr();try{if(!LV||!LV.dots)return;const g=$("rink").getContext("2d");g.save();g.font=`700 ${3*RS}px system-ui`;g.textAlign="center";g.textBaseline="middle";
  LV.dots.forEach(T=>T.forEach(d=>{if(d.p&&d.stun&&d.stun>LV.t){g.fillStyle="#f2b733";g.fillText("✦",RX(d.x+2.2),RY(d.y-2.6))}}));g.restore()}catch(e){}}}
 
+// ================= v52: call scorecard, coach's report card, coaching stats, XP & perks =================
+// Your own record as a coach lives in league.cx: XP, level, perks, and stats by season.
+const CX=()=>{const c=league.cx=league.cx||{xp:0,lvl:1,pts:0,perks:[],seasons:{}};return c};
+const cxSeason=()=>{const c=CX(),y=seasonYear(),s=c.seasons[y]=c.seasons[y]||{gp:0,w:0,l:0,calls:0,good:0,bad:0,grades:[],to:[0,0],pull:[0,0,0],chal:[0,0],chg:[0,0],sub:[0,0],tac:[0,0]};return s};
+const cxOn=()=>!!(LV&&LV.ig&&LV.ig.me>=0&&igManual(LV.ig.me)&&!LV.L.allstar);
+const PERKS={tm:["⏱️ Timeout master","Your timeouts give 15 more energy and the boost lasts 30 seconds longer."],bb:["🔁 Bench boss","A called line change comes off faster, and the new group jumps on with 5 extra energy."],
+ mot:["🔥 Motivator","Trailing in the 3rd, your team plays 2% better."],st:["🎯 Special teams guru","Your power play and penalty kill play 2% better."],
+ cls:["🧊 Closer","Protecting a lead in the last 3 minutes, your team plays 2% better."],fs:["⚡ Fast starts","Your team plays 2% better in the first 5 minutes of every period."]};
+const hasPerk=k=>!!(league&&league.cx&&league.cx.perks.includes(k));
+const cxNeed=l=>Math.round(80*l*Math.pow(l,.35)); // XP from level l to l+1
+// ---------- Logging your calls ----------
+function cxLog(kind,label,win){if(!cxOn())return;const L=LV.L,me=LV.ig.me,ev=L.ev;(LV.cx=LV.cx||[]).push({kind,label,t:LV.t,win:(win||180)*L.P/1200,ev0:ev.length,res:null})}
+{const f=igTimeout;igTimeout=function(si,now){const r=f(si,now);try{if(r===true&&LV.ig&&si===LV.ig.me){cxLog("to","Timeout");if(hasPerk("tm")){skD(LV.dots[si]).forEach(d=>{if(d.p)LV.en.set(d.p,Math.min(100,enOf(d.p)+15))});const b=LV.ig.boost[si];if(b)b.until+=30}}}catch(e){}return r}}
+{const f=igSwap;igSwap=function(si,now){const r=f(si,now);try{if(r===true&&LV.ig&&si===LV.ig.me){cxLog("swap",`Goalie change: ${LV.L.sides[si].g.name} in`,600);LV.ggUntil=LV.t+600*LV.L.P/1200}}catch(e){}return r}}
+{const f=callChange;callChange=function(si){f(si);try{if(LV.ig&&si===LV.ig.me){cxLog("chg","Line change",60);if(hasPerk("bb")&&LV.chgF&&LV.chgF[si]){LV.chgF[si].bb=1}}}catch(e){}}}
+{const f=lvSendOut;lvSendOut=function(si,p){const r=f(si,p);if(r)cxLog("sub",`Sent out ${p.name}`,120);return r}}
+{const f=lvCallBack;lvCallBack=function(si,p){const r=f(si,p);if(r)cxLog("sub",`Called back ${p.name}`,120);return r}}
+{const f=igSetTac;igSetTac=function(si,t,cpu){const o=LV&&LV.ig&&LV.ig.tac[si]&&{...LV.ig.tac[si]};f(si,t,cpu);try{if(!cpu&&LV.ig&&si===LV.ig.me&&o&&(o.pace!==t.pace||o.fc!==t.fc||o.entry!==t.entry))cxLog("tac",t.pace>0||t.fc>0?"Pushed the pace":t.pace<0?"Sat back":"Back to your game",300)}catch(e){}}}
+// pulls and challenges are spotted from the game itself
+function cxWatch(){if(!cxOn())return;const L=LV.L,me=LV.ig.me,I=LV.ig;
+ if(LV.pulled&&LV.pulled[me]&&!LV.cxPull){LV.cxPull={t:LV.t,ev0:L.ev.length};cxLog("pull","Pulled the goalie",9999)}
+ if(LV.pulled&&!LV.pulled[me]&&LV.cxPull)LV.cxPull=null;
+ const C=I.calls||[];for(LV.cxC=LV.cxC||0;LV.cxC<C.length;LV.cxC++){const c=C[LV.cxC];if(c.si===me&&c.kind==="chal"){const good=/overturned/.test(c.text);(LV.cx=LV.cx||[]).push({kind:"chal",label:"Coach's challenge",t:LV.t,res:{good:good?1:-1,txt:good?"Goal overturned":"Goal stands (and a penalty)"}});cxVerdictToast(LV.cx[LV.cx.length-1])}}
+ // verdicts once each window has passed
+ (LV.cx||[]).forEach(c=>{if(c.res)return;const end=c.t+c.win;if(c.kind==="pull"){if(!LV.pulled[me]||L.done)c.res=cxJudge(c,LV.t)}else if(LV.t>=end||L.done)c.res=cxJudge(c,Math.min(LV.t,end));if(c.res)cxVerdictToast(c)})}
+function cxJudge(c,tEnd){const L=LV.L,me=LV.ig.me,ev=L.ev.slice(c.ev0).filter(e=>e.t<=tEnd+.01),gf=ev.filter(e=>e.type==="goal"&&e.side===me).length,ga=ev.filter(e=>e.type==="goal"&&e.side!==me).length,sf=ev.filter(e=>e.side===me).length,sa=ev.filter(e=>e.side!==me).length;
+ const mins=Math.max(1,Math.round((tEnd-c.t)/(60*L.P/1200)));let good=gf>ga?1:ga>gf?-1:sf-sa>=2?1:sa-sf>=3?-1:0,txt;
+ if(c.kind==="pull"){const ea=ev.some(e=>e.type==="goal"&&e.side===me&&e.ea),en=ev.some(e=>e.type==="goal"&&e.side!==me&&e.en);good=ea?1:en?-1:0;txt=ea?"The extra attacker scored!":en?"Empty-netter against":"No goal either way"}
+ else if(c.kind==="chg")txt=ga?"Caught on the change: goal against":gf?"Fresh legs paid off: goal for":"Clean change";
+ else if(c.kind==="swap"){const gsa=sa,gga=ga;good=gsa?(gga/gsa<.08?1:gga/gsa>.14?-1:0):0;txt=`New goalie: ${gsa-gga} saves on ${gsa} shots`}
+ else txt=`Next ${mins} min: goals ${gf}-${ga}, shots ${sf}-${sa}`;
+ return{good,txt,gf,ga,sf,sa}}
+function cxVerdictToast(c){if(LV.headless||!+(cfg().callCard??1))return;const ic=c.res.good>0?"✅":c.res.good<0?"❌":"➖";try{igToast(`${ic} ${c.label}: ${c.res.txt}`)}catch(e){}}
+// ---------- Perks in the game ----------
+function cxPerks(){if(!cxOn()||!league.cx||!league.cx.perks.length)return;const L=LV.L,me=LV.ig.me,P=L.P,d=me===0?L.x-L.y:L.y-L.x,mode=LV.line&&LV.line[me]&&LV.line[me].mode;
+ if(hasPerk("mot")&&LV.t>=2*P&&d<0)LV.tf[me]+=.02;if(hasPerk("cls")&&!L.ot&&d>0&&L.reg-LV.t<180*P/1200)LV.tf[me]+=.02;if(hasPerk("st")&&(mode==="pp"||mode==="pk"))LV.tf[me]+=.02;if(hasPerk("fs")&&(LV.t%P)<300*P/1200)LV.tf[me]+=.02}
+{const it=igTick;igTick=function(){it();try{cxWatch();cxPerks()}catch(e){console.warn(e)}}}
+// Bench boss: the new group comes on with a bit more energy.
+{const al=applyLine;applyLine=function(si,from){const st=LV.line&&LV.line[si],before=st?new Set([...st.f,...st.d]):null;const r=al(si,from);try{if(LV.chgF&&LV.chgF[si]&&LV.chgF[si].bb&&st)[...st.f,...st.d].forEach(p=>{if(p&&!before.has(p))LV.en.set(p,Math.min(100,enOf(p)+5))})}catch(e){}return r}}
+// ---------- The report card ----------
+function cxReport(){const L=LV.L,me=LV.ig.me,won=(me===0?L.x>L.y:L.y>L.x),C=(LV.cx||[]).filter(c=>c.res);
+ const good=C.filter(c=>c.res.good>0),bad=C.filter(c=>c.res.good<0),diff=me===0?L.x-L.y:L.y-L.x;
+ const evs=L.ev.filter(e=>e.type==="goal"),trailed=(()=>{let a=0,b=0,m=0;evs.forEach(e=>{if(e.side===me)a++;else b++;m=Math.max(m,b-a)});return m})();
+ let score=70+7*good.length-7*bad.length+(won?8:L.ot||L.so?-1:-5)+(won&&trailed>=2?8:won&&trailed===1?3:0);score=Math.max(35,Math.min(100,score));
+ const grade=score>=93?"A+":score>=88?"A":score>=82?"B+":score>=76?"B":score>=70?"C+":score>=64?"C":score>=56?"D":"F";
+ const star=good.find(c=>c.res.gf>0&&(c.kind==="pull"||c.kind==="to"||c.kind==="chg"||c.kind==="tac"));
+ const xp=({"A+":45,A:40,"B+":34,B:30,"C+":24,C:20,D:12,F:6}[grade])+5*good.length+(won?10:0);
+ return{grade,score,good,bad,C,won,trailed,star,xp}}
+function cxFinish(){if(!cxOn())return;try{cxWatch()}catch(e){}const R=cxReport(),S=cxSeason(),c=CX();
+ S.gp++;R.won?S.w++:S.l++;S.calls+=R.C.length;S.good+=R.good.length;S.bad+=R.bad.length;S.grades.push(R.score);
+ R.C.forEach(x=>{const k={to:"to",pull:null,chal:"chal",chg:"chg",sub:"sub",tac:"tac",swap:null}[x.kind];if(k&&S[k])S[k][x.res.good>0?0:1]+=x.res.good!==0?1:0});
+ R.C.filter(x=>x.kind==="pull").forEach(x=>{S.pull[0]++;if(x.res.good>0)S.pull[1]++;if(x.res.good<0)S.pull[2]++});
+ const lvl0=c.lvl;c.xp+=R.xp;while(c.lvl<10&&c.xp>=cxNeed(c.lvl)){c.xp-=cxNeed(c.lvl);c.lvl++;c.pts++}
+ LV.cxR=Object.assign(R,{lvlUp:c.lvl>lvl0});try{save()}catch(e){}if(!LV.headless||$("live").open)cxShow(R)}
+function cxShow(R){const box=$("lvAsk");if(!box)return;{const bi=$("bcIntro");if(bi)bi.remove()}const c=CX(),L=LV.L,me=LV.ig.me;
+ const item=x=>el("li","",el("b","",x.label),` · ${elapsed(x.t,L.P)} · ${x.res.txt}`);
+ const close=el("button","primary","Done");close.onclick=()=>{box.hidden=true};
+ box.replaceChildren(el("div","lv-goal ig-ask cx-card",el("div","lv-goal-info",el("small","kp-tag","COACH'S REPORT CARD"),
+  el("div","cx-top",el("div","cx-grade g-"+R.grade[0],R.grade),el("div","",el("b","",R.won?"Win":"Loss"),el("div","aw-line",`${R.C.length} call${R.C.length===1?"":"s"} judged · ${R.good.length} paid off · ${R.bad.length} backfired${R.trailed>=2&&R.won?` · came back from ${R.trailed} down`:""}`))),
+  ...(R.star?[el("p","cx-star",`⭐ Coaching star: ${R.star.label} (${R.star.res.txt})`)]:[]),
+  ...(R.good.length?[el("h4","","Best calls"),el("ul","cx-list cx-good",...R.good.slice(0,3).map(item))]:[]),
+  ...(R.bad.length?[el("h4","","Calls that backfired"),el("ul","cx-list cx-bad",...R.bad.slice(0,3).map(item))]:[]),
+  ...(!R.C.length?[el("p","aw-line","No calls of yours were judged this game. Timeouts, line changes, substitutions, tactics, goalie moves and challenges all count.")]:[]),
+  el("div","cx-xp",el("b","",`+${R.xp} XP`),` · Coaching level ${c.lvl}`+(c.lvl<10?` · ${c.xp}/${cxNeed(c.lvl)} to next`:" (max)")+(R.lvlUp?" · 🎉 Level up! Pick a perk in the Coaching tab.":"")),
+  el("div","pe-buttons",close))));box.hidden=false}
+{const f=finish;finish=function(){const was=LV&&LV.final;f();try{if(!was&&LV&&LV.final&&LV.ig)cxFinish()}catch(e){console.warn(e)}}}
+// ---------- Your coaching (Coaching view): level, perks, season stats ----------
+function cxSection(){const c=CX(),S=c.seasons[seasonYear()]||null,all=Object.values(c.seasons),sum=k=>all.reduce((a,s)=>a+(Array.isArray(s[k])?0:s[k]||0),0);
+ const bar=el("span","co-bar",(i=>{i.style.width=Math.min(100,c.lvl>=10?100:100*c.xp/cxNeed(c.lvl))+"%";i.className="t-good";return i})(el("i","")));
+ const perks=Object.entries(PERKS).map(([k,[n,d]])=>{const own=c.perks.includes(k),b=el("button","cx-perk"+(own?" on":""),el("b","",n),el("small","",d));b.disabled=own||c.pts<1;b.onclick=()=>{if(c.pts<1||own)return;c.perks.push(k);c.pts--;save();showCoaching()};return b});
+ const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null,gl=v=>v==null?"—":v>=93?"A+":v>=88?"A":v>=82?"B+":v>=76?"B":v>=70?"C+":v>=64?"C":v>=56?"D":"F";
+ const rec=(a)=>a?`${a[0]}-${a[1]}`:"—";
+ const one=(()=>{const s=league.season,me=league.me,G=(s.mine||[]).filter(b=>b.ti&&b.sc&&b.ti.includes(me));let w=0,l=0,ow=0,ol=0;G.forEach(b=>{const k=b.ti.indexOf(me),d=b.sc[k]-b.sc[1-k];if(Math.abs(d)===1){d>0?w++:l++}if(b.fin){d>0?ow++:ol++}});return{w,l,ow,ol}})();
+ const rows=S?[["Games coached live",`${S.gp} (${S.w}-${S.l})`],["Average report card",gl(avg(S.grades))],["Calls that paid off",`${S.good} of ${S.calls}`],["Timeouts (paid off-backfired)",rec(S.to)],["Line changes",rec(S.chg)],["Substitutions",rec(S.sub)],["Tactics changes",rec(S.tac)],["Challenges won-lost",rec(S.chal)],["Goalie pulls: tying goals / empty-netters",`${S.pull[1]} / ${S.pull[2]} in ${S.pull[0]}`],["One-goal games",`${one.w}-${one.l}`],["Overtime & shootout",`${one.ow}-${one.ol}`]]:[["This season","No live games coached yet."]];
+ return el("section","co-sec cx-sec",el("div","co-sh",el("h3","","Your coaching"),el("span","cx-lvl",`Level ${c.lvl}`)),
+  el("div","cx-xprow",bar,el("small","aw-line",c.lvl>=10?"Max level":`${c.xp} / ${cxNeed(c.lvl)} XP to level ${c.lvl+1}`)),
+  el("p","aw-line","You earn XP in live games you coach: from the report card, calls that pay off, and wins. Each level gives a perk point."+(c.pts?` You have ${c.pts} perk point${c.pts>1?"s":""} to spend.`:"")),
+  el("div","cx-perks",...perks),el("h4","",`${yrLabel(seasonYear())} coaching stats`),el("div","tm-list",...rows.map(([a,b])=>el("div","tm-row",el("b","",a),el("span","aw-line",b)))),
+  ...(all.length>1?[el("p","aw-line",`Career: ${sum("gp")} games coached live, ${sum("good")} of ${sum("calls")} calls paid off.`)]:[]))}
+{const sc=showCoaching;showCoaching=function(){const r=sc.apply(this,arguments);try{if(!isOly()&&league&&+$("team").value===league.me){const box=$("coachBox");if(box&&box.firstChild){const old=box.querySelector(".cx-sec");if(old)old.remove();const top=box.querySelector(".co-top");(top?top:box.firstChild).after(cxSection())}}}catch(e){console.warn(e)}return r}}
+// Coaching off? The section still shows (your calls work with in-game coaching on).
+
+try{OLY_CFG["In-game coaching"].push("callCard");OLY_KEYS.push("callCard");DEPS.callCard=v=>+v.igc}catch(e){}
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v51 (636eeaa7a7)";
+window.GAME_BUILD="v52 (6836aab50a)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
