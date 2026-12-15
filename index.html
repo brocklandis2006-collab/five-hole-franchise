@@ -1113,6 +1113,33 @@ table.gs-on .gs-th:hover{color:var(--blue)}
  #idDlg .id-prow figcaption{font-size:10px}
  #bcIntro{max-width:60%;right:auto}
 }
+/* v61: fantasy draft room */
+.fd-dlg{width:min(1100px,96vw);max-width:none;padding:0}
+.fd-head{display:flex;justify-content:space-between;gap:12px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.fd-head h2{margin:0}
+.fd-clock{margin:12px 20px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.fd-clock.mine{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.fd-clock.fd-done{border-color:#2f9e5b;box-shadow:inset 4px 0 0 #2f9e5b}
+.fd-clock>b{font-size:16px}
+.fd-next{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0;font-size:12.5px;color:var(--muted)}
+.fd-up.me{color:var(--blue);font-weight:700}
+.fd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.fd-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fd-btns button{margin:0}
+.fd-tabs{display:flex;gap:4px;padding:0 20px;flex-wrap:wrap}
+.fd-tabs button{margin:0}
+.fd-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.fd-wrap{margin:10px 20px 20px;max-height:min(56vh,640px);overflow:auto}
+.fd-tbl td,.fd-tbl th{white-space:nowrap}
+.fd-tbl .fd-pick{margin:0;padding:4px 12px}
+.fd-log tr.fd-me td{background:var(--blue-soft);font-weight:600}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ .fd-head{padding:12px 14px 8px}
+ .fd-clock{margin:10px 12px}
+ .fd-tabs{padding:0 12px}
+ .fd-wrap{margin:8px 0 12px;max-height:none;border-radius:0}
+ .fd-tbl .fd-pick{min-height:36px}
+}
 </style>
 </head>
 <body>
@@ -3860,7 +3887,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random"},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3929,15 +3956,18 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["lotto","Lottery teams",same([2,4,6,8,10,12,14,16,20,24,32,48]),"How many of the worst teams are in the draft lottery. Every lottery pick is drawn, with the worst records getting the best odds; everyone else picks in reverse order of the standings. The Lottery tab shows the odds."],
  ["draft","Draft class talent",LEVELS,"How good each year's prospects are compared with a normal class.",{"-8":"Much weaker classes: few prospects become regulars.","-4":"Somewhat weaker classes.",0:"Normal classes.",4:"Deeper classes, with more future stars.",8:"Very deep classes, full of future stars."}],
  ["fog","Prospect fog",SW,"How much you know about draft prospects.",{1:"On: you see only what your scouts report (overall, archetype and letter grades, which can be a little off). Potential stays hidden.",0:"Off: prospects show full ratings and potential, like players already in the league."}],
+ ["fantasy","Fantasy draft",SW,"Start the league with a draft instead of the generated rosters.",{1:"On: every player, big club and farm, goes into one pool and all clubs draft their organizations from scratch. You make your club's picks (or sim them). You can also redraft later, before any season's first game, from Settings.",0:"Off: clubs start with their generated rosters."}],
+ ["fdOrder","Draft order",[["snake","Snake"],["straight","Straight"]],"",{snake:"The order reverses every round: whoever picks last in round 1 picks first in round 2.",straight:"The same order every round."}],
+ ["fdSlot","Your pick",[["random","Random"],["first","First"],["last","Last"]],"Where your club picks in round 1.",{random:"Drawn at random with everyone else.",first:"You pick first overall.",last:"You pick last in round 1 (and first in round 2 with a snake draft)."}],
  ["str","Starting team strength",LEVELS,"How good every team's players are when the league is created. Stronger leagues score a bit more.",{"-8":"Much weaker players than normal.","-4":"Somewhat weaker players.",0:"Normal strength.",4:"Somewhat stronger players.",8:"Much stronger players."}]];
 const SECTIONS=[["Season & playoffs","How long the season runs and how the playoffs work.",["games","po","series"]],["Game play","How games are played, in both the fast sim and live games.",["plen","shotK","home","fights","injuries","simple"]],["Standings points","What each result is worth in the standings. The points percentage and every race use it.",["ptsPreset","ptsW","ptsOTW","ptsSOW","ptsOTL","ptsSOL","ptsL","ptsT"]],["Overtime","How tied games are settled, in both sims.",["otLen","otSk","otAfter","poOT"]],
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
  ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","setPlays","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
- ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
+ ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","banners","sfx"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
 const DEPS={olyManage:v=>+v.oly,olyEvery:v=>+v.oly,olyAt:v=>+v.oly,olySize:v=>+v.oly,olyStop:v=>+v.oly,ptsW:v=>v.ptsPreset==="custom",ptsOTW:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOW:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsOTL:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOL:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsL:v=>v.ptsPreset==="custom",ptsT:v=>v.ptsPreset==="custom"&&v.otAfter==="tie",otSk:v=>+v.otLen>0,staffMode:v=>+v.coaching,sysMode:v=>+v.coaching,fireable:v=>+v.coaching,capOn:v=>v.contracts!=="off",capAmt:v=>v.contracts!=="off",capGrow:v=>v.contracts!=="off",
- capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl};
+ capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl,fdOrder:v=>+v.fantasy,fdSlot:v=>+v.fantasy};
 function fillCfg(id,v){const setup=id==="newcfg"||id==="olcfg",byK=Object.fromEntries(FIELDS.map(f=>[f[0],f])),rows={};
  const refresh=()=>{const cur=readCfg(id);for(const k in DEPS)if(rows[k])rows[k].hidden=!DEPS[k](cur)};
  const changed=()=>{refresh();if(!setup)autoSaveCfg()};
@@ -7149,10 +7179,124 @@ function ui59Ask(){if(!ui59Phone()||!LV||!LV.L)return;const L=LV.L,names=L.sides
 // ---------- Player card: "Edit player" is a normal button, not the big close-style one ----------
 {const s=showCard;showCard=function(){const r=s.apply(this,arguments);try{document.querySelectorAll("#card button.pc-close").forEach(b=>{if(/Edit player/.test(b.textContent)){b.classList.remove("pc-close");b.classList.add("pc-edit")}})}catch(e){}return r}}
 
+// ================= v61: fantasy draft =================
+// Every player in the league (big club and farm) goes into one pool and the clubs draft their organizations from scratch.
+// At league creation (setting "fantasy") or before any season's first game (Settings > League & your team > Redraft the league).
+// Players stay on their old clubs until the draft is finished, so the league keeps working if you close the page mid-draft:
+// league.fd = {pool:[player ids], order:[team index per pick], pick, picks:[{ti,id}], rounds, snake, init, done}.
+const FD_MIN={F:12,D:6,G:2};
+function fdOn(){return !!(league&&league.fd&&!league.fd.done)}
+let FDC=null; // runtime cache: player map, taken ids, picks per club
+function fdCache(){const F=league.fd;if(FDC&&FDC.F===F&&FDC.n===F.picks.length)return FDC;if(!FDC||FDC.F!==F){FDC={F,P:fdAllPlayersRaw(),n:0,taken:new Set(),mine:league.teams.map(()=>[])}}
+ for(let i=FDC.n;i<F.picks.length;i++){const x=F.picks[i];FDC.taken.add(x.id);const p=FDC.P.get(x.id);if(p)FDC.mine[x.ti].push(p)}FDC.n=F.picks.length;return FDC}
+function fdAllPlayers(){return league.fd?fdCache().P:fdAllPlayersRaw()}
+function fdAllPlayersRaw(){const m=new Map();league.teams.forEach(t=>{if(t.allstar)return;[...t.players,...t.minors].forEach(p=>m.set(p.id,p))});return m}
+function fdCanRedraft(){if(!league||isOly()||league.off||league.flipped||fdOn())return false;const s=league.season;if(!s||s.day>0||s.po)return false;
+ if(isCareer()&&!can("roster"))return false;return true}
+// Builds the pick order. slot: "random" | "first" | "last" for your club; snake reverses every other round.
+function fdStart(init){FDC=null;const n=league.teams.length,ids=[...fdAllPlayersRaw().keys()],rounds=Math.ceil(ids.length/n),c=cfg(),snake=(c.fdOrder||"snake")!=="straight";
+ const base=[...league.teams.keys()].sort(()=>Math.random()-.5),slot=c.fdSlot||"random",me=league.me;
+ if(slot==="first"||slot==="last"){base.splice(base.indexOf(me),1);slot==="first"?base.unshift(me):base.push(me)}
+ const order=[];for(let r=0;r<rounds;r++)order.push(...(snake&&r%2?[...base].reverse():base));order.length=ids.length;
+ const cnt={F:0,D:0,G:0},P=fdAllPlayersRaw();ids.forEach(id=>cnt[grp(P.get(id))]++);
+ const max={};for(const g in cnt)max[g]=Math.ceil(cnt[g]/n)+(g==="G"?1:2);
+ league.fd={pool:ids,order,pick:0,picks:[],rounds,snake,init:!!init,done:false,max,base,yr:seasonYear()};save()}
+const fdTaken=()=>fdCache().taken;
+function fdMine(ti){return [...fdCache().mine[ti]]}
+function fdLeftFor(ti){const F=league.fd;let n=0;for(let i=F.pick;i<F.order.length;i++)if(F.order[i]===ti)n++;return n}
+// Which position groups this club may still take: a cap per group, and once its remaining picks are only just enough to fill
+// a big-club lineup (12 F, 6 D, 2 G), only the groups it's short of.
+function fdAllowed(ti){const F=league.fd,have={F:0,D:0,G:0};fdMine(ti).forEach(p=>have[grp(p)]++);
+ const short={};let need=0;for(const g in FD_MIN){short[g]=Math.max(0,FD_MIN[g]-have[g]);need+=short[g]}
+ const left=fdLeftFor(ti),ok={};for(const g in FD_MIN)ok[g]=have[g]<F.max[g]&&(left>need||short[g]>0);return{ok,have,short,left}}
+// What a club's top 23 cap hits would come to with this player.
+function fdPay(ti,extra){if(!ctOn())return 0;const hits=fdMine(ti).concat(extra?[extra]:[]).map(capHit).sort((a,b)=>b-a).slice(0,23);
+ return hits.reduce((a,x)=>a+x,0)+(typeof deadNow==="function"?deadNow(league.teams[ti]):0)}
+// How a CPU general manager rates a player for the draft: now, plus upside for the young, minus decline for veterans.
+function fdScore(p){const up=Math.max(0,(p.pot||p.ovr)-p.ovr);return p.ovr+(p.age<=24?up*.45:0)-Math.max(0,p.age-31)*1.6-(p.inj?Math.min(8,p.inj.left/6):0)}
+function fdCpuPick(ti){const F=league.fd,C=fdCache(),P=C.P,taken=C.taken,A=fdAllowed(ti),cap=ctOn()&&capOnF()?capNow()*.99:Infinity;
+ const avail=[];for(const id of F.pool)if(!taken.has(id)){const p=P.get(id);if(p)avail.push(p)}if(!avail.length)return null;
+ // needs: a little extra for the group it's shortest in, relative to its picks left
+ const bonus=g=>A.short[g]>0?Math.min(6,A.short[g]*14/Math.max(1,A.left)):0;
+ let base=0,low=0,full=false;if(cap<Infinity){const hits=C.mine[ti].map(capHit).sort((a,b)=>b-a);full=hits.length>=23;const top=hits.slice(0,23);base=top.reduce((a,x)=>a+x,0)+(typeof deadNow==="function"?deadNow(league.teams[ti]):0);low=full?top[22]:0}
+ let best=null,bv=-1e9;for(const p of avail){const g=grp(p);if(!A.ok[g])continue;let v=fdScore(p)+bonus(g)+Math.random()*1.5;
+  if(cap<Infinity){const h=capHit(p),pay=full?base+Math.max(0,h-low):base+h+Math.max(0,22-C.mine[ti].length)*minSal()*1.15;if(pay>cap)v-=40}if(v>bv){bv=v;best=p}}
+ return best||avail.sort((a,b)=>fdScore(b)-fdScore(a))[0]}
+function fdTake(id){const F=league.fd;if(F.done||F.pick>=F.order.length)return false;const ti=F.order[F.pick];F.picks.push({ti,id,r:Math.floor(F.pick/league.teams.length)+1});F.pick++;
+ if(F.pick>=F.order.length||F.picks.length>=F.pool.length)F.ready=true;return true}
+const fdMyTurn=()=>{const F=league.fd;return !F.ready&&F.order[F.pick]===league.me&&!fdAutoMe()};
+// In a career without roster powers your club's GM drafts for you.
+const fdAutoMe=()=>isCareer()&&!can("roster");
+// Sims picks until it's your turn (or to the end with all=true; then your club picks like a CPU club).
+function fdSim(all){const F=league.fd;let n=0;while(!F.ready&&n++<1e5){const ti=F.order[F.pick];if(ti===league.me&&!all&&!fdAutoMe())break;const p=fdCpuPick(ti);if(!p){F.ready=true;break}fdTake(p.id)}save()}
+// Hands out the organizations: the best 12 F / 6 D / 2 G of each club's picks play in the big league, the rest on the farm.
+function fdFinish(){const F=league.fd,P=fdAllPlayers(),n=league.teams.length;if(league.flipped)flip(true);
+ const org=league.teams.map(()=>[]);F.picks.forEach(x=>{const p=P.get(x.id);if(p)org[x.ti].push(p)});
+ const left=F.pool.filter(id=>!fdTaken().has(id)).map(id=>P.get(id)).filter(Boolean);
+ league.teams.forEach((t,ti)=>{if(t.allstar)return;const o=org[ti],maj=[];
+  for(const g in FD_MIN){const gp=o.filter(p=>grp(p)===g).sort((a,b)=>(b.ovr-(b.inj?12:0))-(a.ovr-(a.inj?12:0)));maj.push(...gp.slice(0,FD_MIN[g]))}
+  // extra big-club spots (up to 23) for the best of the rest who are ready
+  const rest=o.filter(p=>!maj.includes(p)).sort((a,b)=>b.ovr-a.ovr);while(maj.length<20&&rest.length)maj.push(rest.shift());
+  t.players=maj;t.minors=o.filter(p=>!maj.includes(p));t.caps={};delete t.lines;delete t.lines2;fillOrg(t);
+  [...t.players,...t.minors].forEach(p=>{delete p.irFrom;if(p.k)delete p.k.ret})});
+ if(left.length)(league.fa=league.fa||[]).push(...left); // nobody took them: free agents
+ if(ctOn()){if(F.init)league.teams.forEach(t=>{if(!t.allstar)ctFit(t)});else league.teams.forEach((t,ti)=>{if(!t.allstar&&ti!==league.me&&typeof ctComply==="function")try{ctComply(t)}catch(e){}})}
+ league.teams.forEach(t=>{if(t.allstar)return;try{assignCaptains(t,"major",true);assignCaptains(t,"minor",true)}catch(e){}});
+ both(()=>{});assignNumbers();F.done=true;F.ready=true;
+ const me=league.teams[league.me],top=fdMine(league.me).slice(0,1)[0],first=P.get(F.picks[0]&&F.picks[0].id);
+ try{newsAdd("draft",3,"Fantasy draft: the league starts over",`Every player went back into one pool and ${n} clubs drafted their organizations from scratch${first?`. ${first.name} went first overall to the ${league.teams[F.picks[0].ti].name}`:""}${top?`. The ${me.name} opened with ${top.name}`:""}.`,{ti:[F.picks[0]?F.picks[0].ti:league.me],ps:[first,top]})}catch(e){}
+ save()}
+// The whole draft with no one watching (careers, tests).
+function fdAuto(){if(!league.fd)fdStart(true);fdSim(true);fdFinish()}
+
+// ---------- The draft room ----------
+const FDV={tab:"avail",q:""};
+function fdDlg(){let d=$("fdDlg");if(!d){d=document.createElement("dialog");d.id="fdDlg";d.className="fd-dlg";document.body.append(d);d.addEventListener("cancel",e=>e.preventDefault())}return d}
+function fdOpen(){if(!league||!league.fd)return;const d=fdDlg();fdRender();if(!d.open)d.showModal()}
+function fdRender(){const F=league.fd,d=fdDlg(),n=league.teams.length,P=fdAllPlayers(),taken=fdTaken(),me=league.me,tn=i=>league.teams[i].name;
+ const head=el("div","fd-head",el("div","",el("h2","","🎲 Fantasy draft"),el("div","aw-line",F.ready?`All ${F.picks.length} picks are in.`:`Round ${Math.floor(F.pick/n)+1} of ${F.rounds} · pick ${F.pick+1} of ${F.order.length} · ${F.snake?"snake order":"same order every round"}`)));
+ const body=[];
+ if(F.ready){const mine=fdMine(me).sort((a,b)=>b.ovr-a.ovr),fin=el("button","primary","Finish the draft and start the season");fin.onclick=()=>{fdFinish();d.close();try{show()}catch(e){}};
+  body.push(el("div","fd-clock fd-done",el("b","","Your new organization is ready."),el("div","aw-line",`${mine.length} players. The best 12 forwards, 6 defensemen and 2 goalies start in the big league; the rest go to the farm. You can change all of it on the Roster and Lines screens.`),el("div","fd-btns",fin)))}
+ else{const on=F.order[F.pick],mineNow=fdMyTurn(),A=fdAllowed(me);
+  const next=[];for(let i=F.pick;i<F.order.length&&next.length<6;i++)next.push(el("span","fd-up"+(F.order[i]===me?" me":""),`${i+1}. ${tn(F.order[i])}`));
+  const simB=el("button",mineNow?"":"primary",mineNow?"⏩ Sim to my next pick":"⏩ Sim to my pick");simB.disabled=mineNow;simB.onclick=()=>{fdSim(false);fdRender()};
+  const autoB=el("button","","🤖 Pick for me");autoB.disabled=!mineNow;autoB.onclick=()=>{const p=fdCpuPick(me);if(p){fdTake(p.id);fdSim(false);fdRender()}};
+  const allB=el("button","","⏭ Sim the rest");allB.title="Every remaining pick, yours included, is made automatically";allB.onclick=()=>{if(!confirm("Sim the rest of the draft? Your club's picks will be made for you."))return;fdSim(true);fdRender()};
+  const chips=["F","D","G"].map(g=>el("span","ln-k"+(A.short[g]?" fit-weak":""),`${{F:"Forwards",D:"Defense",G:"Goalies"}[g]} ${A.have[g]}${A.short[g]?` (need ${FD_MIN[g]})`:""}`));
+  if(ctOn())chips.push(el("span","ln-k",`Top-23 payroll ${money(fdPay(me))}${capOnF()?" of "+money(capNow()):""}`));
+  body.push(el("div","fd-clock"+(mineNow?" mine":""),el("b","",mineNow?"You're on the clock":fdAutoMe()?`Your GM drafts for the ${tn(me)}`:`On the clock: ${tn(on)}`),el("div","fd-next",...next),el("div","fd-chips",...chips),el("div","fd-btns",simB,autoB,allB)))}
+ const tabs=el("div","fd-tabs",...[["avail","Available"],["mine","My picks"],["log","Draft log"]].map(([k,l])=>{const b=el("button",FDV.tab===k?"on":"",l);b.onclick=()=>{FDV.tab=k;fdRender()};return b}));
+ const ct=ctOn(),cols=["","Player","Pos","OVR","POT","Age","Type",...(ct?["Cap hit","Yrs"]:[]),"Was with"];
+ const row=(p,extra)=>{const nm=el("button","pl",p.name);nm.onclick=()=>{try{showCard(findPlayer(q=>q===p))}catch(e){}};const f=findPlayer(q=>q===p),was=f?(f.level==="players")!==!!league.flipped?f.t.name:f.t.farm:"";
+  return el("tr","",el("td","fd-act",extra||""),el("td","",nm),cell("td",p.pos),el("td","t-"+tier(p.ovr),String(p.ovr)),cell("td",String(p.pot??"")),cell("td",String(p.age)),cell("td",p.type||""),...(ct?[cell("td",p.k?money(capHit(p)):"—"),cell("td",p.k?String(p.k.yrs):"—")]:[]),cell("td",was))};
+ const thead=el("tr","",...cols.map(c=>cell("th",c)));let tbl;
+ if(FDV.tab==="avail"){const A=fdAllowed(me),mine=fdMyTurn();const list=F.pool.filter(id=>!taken.has(id)).map(id=>P.get(id)).filter(Boolean).sort((a,b)=>b.ovr-a.ovr);
+  tbl=el("table","fd-tbl",thead,...list.map(p=>{const g=grp(p),b=el("button",mine&&A.ok[g]?"primary fd-pick":"fd-pick","Draft");b.disabled=!mine||!A.ok[g]||F.ready;if(mine&&!A.ok[g])b.title=A.have[g]>=F.max[g]?"You have all the "+g+" you can take":"Fill your lineup first";
+   b.onclick=()=>{fdTake(p.id);fdSim(false);fdRender()};return row(p,b)}))}
+ else if(FDV.tab==="mine"){const mine=F.picks.map((x,i)=>({x,i})).filter(o=>o.x.ti===me);tbl=el("table","fd-tbl",thead,...mine.map(o=>row(P.get(o.x.id),`Rd ${o.x.r} · #${o.i+1}`)))}
+ else{const L=F.picks.map((x,i)=>({x,i})).reverse().slice(0,200);tbl=el("table","fd-tbl fd-log",el("tr","",cell("th","#"),cell("th","Team"),cell("th","Player"),cell("th","Pos"),cell("th","OVR"),cell("th","Age")),
+  ...L.map(o=>{const p=P.get(o.x.id);return el("tr",o.x.ti===me?"fd-me":"",cell("td",String(o.i+1)),cell("td",tn(o.x.ti)),cell("td",p?p.name:"?"),cell("td",p?p.pos:""),cell("td",p?String(p.ovr):""),cell("td",p?String(p.age):""))}))}
+ d.replaceChildren(head,...body,tabs,el("div","wrap fd-wrap",tbl))}
+// Reopen an unfinished draft (page reloaded or a save loaded mid-draft).
+{const s=show;show=function(){const r=s.apply(this,arguments);try{if(fdOn()&&!(fdDlg().open)){if(fdAutoMe()&&!league.fd.ready){fdSim(true)}fdOpen()}}catch(e){console.warn(e)}return r}}
+// League creation: run it when the setting is on.
+{const nl=newLeague;newLeague=function(){const r=nl.apply(this,arguments);try{if(league&&+league.set.fantasy){fdStart(true);setTimeout(()=>{if(!fdOn())return;if(isCareer()){fdAuto();try{show()}catch(e){}}else fdOpen()},0)}}catch(e){console.warn(e)}return r}}
+// Settings > League & your team: redraft before the first game of a season.
+function fdRedraftRow(){const sec=$("sec-team");if(!sec||$("fdRedraft"))return;const b=el("button","","🎲 Redraft the league");b.id="fdRedraft";
+ b.onclick=()=>{if(!fdCanRedraft())return alert("You can redraft the league before the first game of a season (not during the offseason or the playoffs).");
+  if(!confirm("Start a fantasy draft? Every player in the league, big club and farm, goes back into one pool and all clubs draft again. Contracts go with the players."))return;fdStart(false);fdOpen()};
+ const note=el("small","","Every player goes back into one pool and the clubs draft again, from scratch. Only before the first game of a season.");note.id="fdRedraftNote";
+ sec.append(el("div","set-row",el("div","",el("b","","Fantasy draft"),note),el("div","set-ctl",b)))}
+fdRedraftRow();
+{const sh=show;show=function(){const r=sh.apply(this,arguments);try{const b=$("fdRedraft");if(b)b.disabled=!fdCanRedraft()}catch(e){}return r}}
+// Offseason screen: a reminder that a redraft is possible once the offseason is done.
+{const so=showOff;showOff=function(){const r=so.apply(this,arguments);try{const v=$("offView");if(v&&league.off&&!$("fdOffNote")){const n=el("p","aw-line","🎲 Want a fresh start? Once the offseason is finished you can redraft the whole league (Settings › League & your team) before the first game.");n.id="fdOffNote";v.append(n)}}catch(e){}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v59 (95d3ffe4a5)";
+window.GAME_BUILD="v61 (5c98ee8b43)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
