@@ -875,6 +875,21 @@ body{touch-action:manipulation;-webkit-tap-highlight-color:rgba(43,108,196,.15)}
 #lvSide .lv-tbl td:first-child,#lvSide .lv-tbl th:first-child{text-align:right;color:var(--muted);width:26px;padding-right:2px}
 #lvSide .lv-tbl td:nth-child(2),#lvSide .lv-tbl th:nth-child(2){text-align:left}
 #lvSide .lv-tbl tr.lv-on td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+/* v48: sortable tables + filter bar */
+table.gs-on .gs-th{cursor:pointer;user-select:none;-webkit-user-select:none}
+table.gs-on .gs-th:hover{color:var(--blue)}
+.gs-ar{font-size:10px;color:var(--blue)}
+.gs-bar[hidden]{display:none!important}
+.gs-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.gs-bar select,.gs-bar input{margin:0;max-width:200px}
+.gs-bar input[type=search]{width:170px}
+.gs-count{color:var(--muted);font-size:12.5px;margin-left:4px}
+@media (max-width:700px){.gs-bar select{flex:1 1 30%;width:auto!important;min-width:0}.gs-bar input[type=search]{flex:1 1 55%;width:auto;min-width:0;max-width:none}}
+/* team card tiles: even grid */
+.tm-tiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm-tiles>*{min-width:0!important;margin:0!important}
+.tm-tiles .pc-tile b,.tm-tiles b{font-size:22px;line-height:1.15}
+@media (max-width:700px){.tm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1780,7 +1795,7 @@ function showBoxes(){const s=league.season,list=[...(s.boxes||[]),...(s.mine||[]
   const card=(title,lines,empty)=>el("section","bx-card",el("h4","",title),...(lines&&lines.length?lines.map(t=>{const m=/^(\S+ \d+:\d+) · (.*)$/.exec(t);return m?el("p","bx-line",el("span","bx-t",m[1]),el("div","",m[2])):el("p","bx-line",el("div","",t))}):[el("p","aw-line",empty)]));
   let head;if(b.ti&&league.teams[b.ti[0]]&&league.teams[b.ti[1]]){const T=b.ti.map(i=>league.teams[i]),side=k=>el("span","bx-team"+(b.sc[k]>b.sc[1-k]?" win":""),logoTag(T[k]),el("span","bx-tn",T[k].name),el("b","bx-sc",String(b.sc[k])));
    head=el("section","bx-head",el("small","",b.title.split(":")[0]),el("span","bx-row",side(1),el("span","bx-fin","Final"+(b.fin?" ("+b.fin+")":"")),side(0)))}else head=el("section","bx-head",el("b","",b.title));
-  $("box").replaceChildren(head,el("section","bx-grid",card("Goals",b.goals,"No goals"),card("Penalties",b.pens,"No penalties"),...(b.so?[card("Shootout",b.so)]:[]),card("Goalies",b.goalies),...(b.calls&&b.calls.length?[card("Bench calls",b.calls)]:[])))};
+  $("box").replaceChildren(head,el("section","bx-grid",card("Goals",b.goals,"No goals"),card("Penalties",b.pens,"No penalties"),...(b.so?[card("Shootout",b.so)]:[]),card("Goalies",b.goalies),...(b.hits&&b.ti&&league.teams[b.ti[0]]&&league.teams[b.ti[1]]?[card("Team stats",[`Hits: ${league.teams[b.ti[1]].name} ${b.hits[1]}, ${league.teams[b.ti[0]].name} ${b.hits[0]}`,`Penalties: ${(b.pens||[]).length}`+(b.fights?` · Fights: ${b.fights}`:"")])]:[]),...(b.calls&&b.calls.length?[card("Bench calls",b.calls)]:[])))};
  sel.onchange=draw;draw()}
 let statSort="PTS";
 const pmf=x=>(x>0?"+":"")+x;
@@ -3622,7 +3637,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal"},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -3649,6 +3664,8 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["olySize","Nations",[[8,"8"],[12,"12"],[16,"16"]],"How many countries play.",{8:"Two groups of four, then the knockout rounds.",12:"Like the real Games: three groups, a qualification round, then the quarterfinals.",16:"Four groups of four, then a qualification round."}],
  ["olyManage","Coach your country",SW,"Coach your nation at the Games, but only when you're named its head coach (in a coach career, the best coach from each country gets the job).",{1:"On: if you're picked as your country's head coach, you run the team at the Games: lines, in-game calls, and the games stop for you.",0:"Off: the Games play out without you; you can still watch any game."}],
  ["olyStop","When the Games come",[["watch","Stop for the Games"],["sim","Sim them automatically"]],"",{watch:"The sim stops at the break: go to the Games to watch any game live or sim them day by day, or sim them all at once.",sim:"The Games are played automatically and the results show up in the news."}],
+ ["diffCt","Contract talks",[["easy","Easy"],["normal","Normal"],["hard","Hard"]],"How tough players and agents are when you negotiate (re-signing and free agency). Only your own talks change.",{easy:"Players ask about 6% less, are more patient, and lowball offers cost less goodwill.",normal:"Fair market asks and normal patience.",hard:"Players ask about 7% more, run out of patience sooner, and lowballing hurts more."}],
+ ["diffTr","CPU trades",[["easy","Easy"],["normal","Normal"],["hard","Hard"]],"How much CPU general managers want back in trades with you.",{easy:"They take deals that are close to even, even slightly in your favor.",normal:"They want a little more value than they give (about 5%).",hard:"They want clearly more than they give (about 20%) before saying yes."}],
  ["idCpu","CPU rebrands & relocations",SW,"Now and then a CPU club changes its name and look, or moves to a new city.",{1:"On: every so often a CPU club unveils a new name or look (about one every couple of seasons), and once in a long while one relocates. Each makes the news.",0:"Off: CPU clubs keep their names, looks and cities. You can still edit any club yourself."}],
  ["home","Home-ice advantage",[[0,"Off"],[1,"Normal"],[1.6,"Strong"]],"How much playing at home helps.",{0:"No home edge: both teams are treated the same.",1:"Like the NHL: last line change (better matchups), a small faceoff edge, slightly kinder officiating and a crowd boost. Home teams win about 53–54% of games.","1.6":"Everything in Normal, turned up: home teams win noticeably more often."}],
  ["fights","Fighting",[[0,"Off"],[.4,"Rare"],[1,"Modern"],[2.6,"Old-time"]],"Fights draw 5-minute majors (no power play). The winner's team gets a short boost, and a tough guy in your lineup protects your stars. Fights are likelier after big hits, in rivalry and revenge games and in lopsided games.",
@@ -3685,7 +3702,7 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["fog","Prospect fog",SW,"How much you know about draft prospects.",{1:"On: you see only what your scouts report (overall, archetype and letter grades, which can be a little off). Potential stays hidden.",0:"Off: prospects show full ratings and potential, like players already in the league."}],
  ["str","Starting team strength",LEVELS,"How good every team's players are when the league is created. Stronger leagues score a bit more.",{"-8":"Much weaker players than normal.","-4":"Somewhat weaker players.",0:"Normal strength.",4:"Somewhat stronger players.",8:"Much stronger players."}]];
 const SECTIONS=[["Season & playoffs","How long the season runs and how the playoffs work.",["games","po","series"]],["Game play","How games are played, in both the fast sim and live games.",["plen","shotK","home","fights","injuries","simple"]],["Standings points","What each result is worth in the standings. The points percentage and every race use it.",["ptsPreset","ptsW","ptsOTW","ptsSOW","ptsOTL","ptsSOL","ptsL","ptsT"]],["Overtime","How tied games are settled, in both sims.",["otLen","otSk","otAfter","poOT"]],
- ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
+ ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
  ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
  ["Live games","Watching games on the rink.",["speed","banners","sfx"]],["New league","Only used when a league is created.",["str"]]];
@@ -3812,7 +3829,7 @@ const worth=list=>list.map(a=>a.val).sort((a,b)=>b-a).reduce((sum,v,i)=>sum+v*Ma
 function evalLists(pr,give,get){const why=new Set();
  const adj=(list,inc)=>list.map(a=>{const f=fit(a,pr,inc);f.why.forEach(w=>why.add(w));return{...a,val:a.val*f.m}});
  const g=adj(give,true),r=adj(get,false);
- return{n:get.length?Math.min(100,Math.floor(100*worth(g)/(worth(r)*1.05))):0,why:[...why].slice(0,4)}}
+ return{n:get.length?Math.min(100,Math.floor(100*worth(g)/(worth(r)*dfTr().trade))):0,why:[...why].slice(0,4)}}
 function interest(){const other=+$("partner").value,give=chosen(league.me,"give"),get=chosen(other,"get"),ev=evalLists(profile(other),give,get);$("interest").value=ev.n;
  $("interestBar").style.width=ev.n+"%";$("pct").textContent=ev.n+"%"+(ev.n===100?" · they’ll accept":"");$("why").textContent=ev.why.length?"What they think: "+ev.why.join("; ")+".":"";
  const side=(label,list)=>el("div","",el("h4","",label),...(list.length?[el("div","",...list.map(a=>el("span","tr-pill",a.p?`${a.p.name} (${a.p.pos}, ${a.p.ovr})`:a.name+" "+a.info.match(/\(([^)]*)\)/)?.[0]||a.name))),el("div","aw-line",`Total value ${Math.round(worth(list))}`)]:[el("div","aw-line","Nothing yet")]));
@@ -4643,7 +4660,7 @@ function commitLive(L){if(L.committed)return;if(isOly()){L.committed=true;return
  const box=tallyGame({fights:L.fights||[],sides:L.sides,ev:L.ev,pens:L.pens,so:L.so,x:L.x,y:L.y,ot:L.ot,P:L.P,reg:L.reg,po:L.po,toi:LV.sit,otSet:LV.otSet,hits:L.hitL||[]},L.po?"po":true,L.label);
  commitResult(league.pending||{h:L.h,a:L.a,po:L.po},box,L.x,L.y,L.ot);if(f)flip(true);save()}
 function liveStats(){const L=LV.L,map=new Map(),done=L.ev;
- L.sides.forEach(sd=>sd.sk.forEach(p=>map.set(p,{g:0,a:0,sog:0,pm:0,toi:LV.toi.get(p)||0,pim:0})));
+ L.sides.forEach(sd=>sd.sk.forEach(p=>map.set(p,{g:0,a:0,sog:0,pm:0,toi:LV.toi.get(p)||0,pim:0,hit:0})));(L.hitL||[]).forEach(([p])=>{const r=map.get(p);if(r)r.hit++});
  done.forEach(e=>{map.get(e.shooter).sog++;if(e.type==="goal"){map.get(e.shooter).g++;e.helpers.forEach(p=>map.get(p).a++);if(!e.pp){e.on[e.side].forEach(p=>map.get(p).pm++);e.on[1-e.side].forEach(p=>map.get(p).pm--)}}});
  L.pens.forEach(q=>{if(q.t<=LV.t)map.get(q.p).pim+=2});
  return{map,done,sc:[L.x,L.y],sog:[0,1].map(si=>done.filter(e=>e.side===si).length)}}
@@ -4722,7 +4739,7 @@ function renderSide(){if($("lvSide").hidden)return;const L=LV.L,st=liveStats(),s
  const tabs=el("div","lv-tabs",...[1,0].map(i=>{const b=el("button",i===si?"on":"",L.sides[i].name);b.onclick=()=>{LV.tab=i;renderSide()};return b}));
  const row=(cells,tag="td")=>el("tr","",...cells.map(c=>cell(tag,String(c))));
  const sk=[...sd.sk].sort((a,b)=>{const x=st.map.get(a),y=st.map.get(b);return(y.g+y.a)-(x.g+x.a)||y.g-x.g||y.toi-x.toi});
- const t1=el("table","lv-tbl",row(["#","Skater","Pos","G","A","P","SOG","+/-","PIM","TOI","⚡"],"th"),...sk.map(p=>{const r=st.map.get(p),tr=row([p.num??"",shortName(p),p.pos,r.g,r.a,r.g+r.a,r.sog,(r.pm>0?"+":"")+r.pm,r.pim,mmss(r.toi),Math.round(enOf(p))]);
+ const t1=el("table","lv-tbl",row(["#","Skater","Pos","G","A","P","SOG","+/-","PIM","HIT","TOI","⚡"],"th"),...sk.map(p=>{const r=st.map.get(p),tr=row([p.num??"",shortName(p),p.pos,r.g,r.a,r.g+r.a,r.sog,(r.pm>0?"+":"")+r.pm,r.pim,r.hit,mmss(r.toi),Math.round(enOf(p))]);
    if(LV.dots[si].some(d=>d.p===p))tr.className="lv-on";return tr}));
  const sa=st.done.filter(e=>e.side!==si&&!e.en).length,ga=st.done.filter(e=>e.type==="goal"&&e.side!==si&&!e.en).length;
  const t2=el("table","lv-tbl",row(["#","Goalie","SA","SV","GA","SV%","⚡"],"th"),row([sd.g.num??"",shortName(sd.g),sa,sa-ga,ga,sa?(1-ga/sa).toFixed(3):"—",Math.round(enOf(sd.g))]));
@@ -6180,10 +6197,69 @@ function olyNums(){if(!isOly())return;league.teams.forEach(t=>{const taken=new S
 {const so=showOly;showOly=function(){try{olyNums()}catch(e){}return so()}}
 {const ow=olyWatch;olyWatch=function(x){try{olyNums()}catch(e){}return ow(x)}}
 
+// ================= v48: sorting and filters on every table, difficulty, polish =================
+// ---------- Tap any column heading to sort (again to flip); player tables get position / type filters and a name search ----------
+const GS={sort:new Map(),filt:new Map()};
+function gsVal(s){s=(s||"").replace(/\s+/g," ").trim();if(!s||s==="—"||s==="-"||s==="–")return null;
+ let m;if((m=/^(\d+):(\d{2}):(\d{2})$/.exec(s)))return +m[1]*3600+ +m[2]*60+ +m[3];if((m=/^(\d+):(\d{2})$/.exec(s)))return +m[1]*60+ +m[2];
+ if((m=/^(\d+)'\s?(\d+)"?$/.exec(s)))return +m[1]*12+ +m[2];
+ const t=s.replace(/[−–]/g,"-").replace(/[$,%★☆]/g,"").replace(/\s*(lb|lbs|in|cm|kg|M|K|GP|G|yrs?|years?)$/i,"");
+ if((m=/^([+-]?\d*\.?\d+)(?:\s|$)/.exec(t))&&/^[+-]?\d*\.?\d+([\s-].*)?$/.test(t)){let v=parseFloat(m[1]);if(/K$/i.test(s.trim()))v/=1000;return v}
+ return s.toLowerCase()}
+function gsKey(tb){const v=tb.closest(".view,dialog,#oly,#lvSide");return(v&&(v.id||v.className)||"x")+"/"+(tb.id||tb.className||"t")+"/"+[...(tb.rows[0]||{cells:[]}).cells].map(c=>c.textContent.trim()).join("|").slice(0,60)}
+function gsHeadRow(tb){const r=tb.rows[0];if(!r||r.cells.length<2)return null;if(r.cells[0].tagName==="TH")return r;
+ // tables whose heading row is made of plain cells (e.g. standings): all words, no numbers
+ return[...r.cells].every(c=>!/\d/.test(c.textContent)&&c.textContent.trim().length<16)&&tb.rows.length>3?r:null}
+const gsSkip=tb=>tb.closest(".pc-tiles,.sc-rep,.ig-ask,.aw-tbl")||tb.classList.contains("aw-tbl")||tb.rows.length<3;
+function gsSegments(tb,head){const segs=[];let cur=[];[...tb.rows].forEach(r=>{if(r===head)return;const single=r.cells.length===1&&(r.cells[0].colSpan||1)>1;if(single||r.classList.contains("grp-row")){if(cur.length)segs.push(cur);cur=[];return}cur.push(r)});if(cur.length)segs.push(cur);return segs}
+function gsApply(tb,head,st){if(!st)return;const segs=gsSegments(tb,head),col=st.col;
+ head.querySelectorAll(".gs-ar").forEach(x=>x.remove());const hc=head.cells[col];if(hc)hc.append(el("span","gs-ar",st.dir>0?" ▲":" ▼"));
+ segs.forEach(rows=>{const vals=rows.map(r=>({r,v:gsVal(r.cells[col]?r.cells[col].textContent:"")}));
+  vals.sort((a,b)=>{if(a.v==null&&b.v==null)return 0;if(a.v==null)return 1;if(b.v==null)return-1;const n=typeof a.v==="number"&&typeof b.v==="number";return(n?a.v-b.v:String(a.v).localeCompare(String(b.v)))*st.dir});
+  const anchor=rows[rows.length-1].nextSibling,parent=rows[0].parentNode;vals.forEach(x=>parent.insertBefore(x.r,anchor))})}
+function gsColNum(tb,head,col){let n=0,s=0;[...tb.rows].slice(1,12).forEach(r=>{if(r===head||!r.cells[col])return;const v=gsVal(r.cells[col].textContent);if(v==null)return;s++;if(typeof v==="number")n++});return n>=s/2&&s>0}
+function gsEnhance(tb){const r0=tb.rows[0];if(!r0||r0.dataset.gs||gsSkip(tb))return;const head=gsHeadRow(tb);if(!head){r0.dataset.gs="no";return}
+ const builtin=[...head.cells].some(c=>c.onclick||getComputedStyle(c).cursor==="pointer");head.dataset.gs=builtin?"builtin":"1";const key=gsKey(tb);
+ if(!builtin){tb.classList.add("gs-on");[...head.cells].forEach((c,i)=>{if(!c.textContent.trim()||c.colSpan>1)return;c.classList.add("gs-th");c.setAttribute("role","button");c.title="Sort by "+c.textContent.trim();
+   c.addEventListener("click",()=>{const cur=GS.sort.get(key),num=gsColNum(tb,head,i),dir=cur&&cur.col===i?-cur.dir:(num?-1:1);const st={col:i,dir};GS.sort.set(key,st);gsApply(tb,head,st);gsFilter(tb,head,key)})});
+  const st=GS.sort.get(key);if(st)gsApply(tb,head,st)}
+ gsTools(tb,head,key)}
+// Filters for tables of players: position, type, name.
+const GS_POS={all:"All positions",F:"Forwards",C:"Centers",LW:"Left wings",RW:"Right wings",D:"Defense",G:"Goalies"};
+function gsCols(head){const names=[...head.cells].map(c=>c.textContent.replace(/[▲▼]/g,"").trim().toLowerCase());
+ return{pos:names.findIndex(n=>n==="pos"||n==="position"),type:names.findIndex(n=>n==="archetype"||n==="type"),name:names.findIndex(n=>["name","player","prospect","skater","goalie"].includes(n)),team:names.findIndex(n=>n==="team")}}
+function gsTools(tb,head,key){const C=gsCols(head),dataRows=tb.rows.length-1;if(C.pos<0||dataRows<8||tb.closest("#lvSide,.lv-tbl")||tb.classList.contains("lv-tbl"))return;
+ const host=tb.closest(".wrap")||tb;let bar=host.previousElementSibling;if(!bar||!bar.classList||!bar.classList.contains("gs-bar")){bar=el("div","gs-bar");host.before(bar)}
+ const f=GS.filt.get(key)||{pos:"all",type:"",q:""};GS.filt.set(key,f);
+ const pos=document.createElement("select");pos.setAttribute("aria-label","Position");Object.entries(GS_POS).forEach(([k,l])=>pos.append(new Option(l,k)));pos.value=f.pos;pos.onchange=()=>{f.pos=pos.value;gsFilter(tb,head,key)};
+ const parts=[pos];
+ if(C.type>=0){const types=[...new Set([...tb.rows].slice(1).map(r=>r.cells[C.type]?r.cells[C.type].textContent.trim():"").filter(Boolean))].sort();
+  const ty=document.createElement("select");ty.setAttribute("aria-label","Type");ty.append(new Option("All types",""),...types.map(x=>new Option(x,x)));ty.value=types.includes(f.type)?f.type:"";ty.onchange=()=>{f.type=ty.value;gsFilter(tb,head,key)};parts.push(ty)}
+ if(C.name>=0&&tb.id!=="stats"){const q=document.createElement("input");q.type="search";q.placeholder="Find a name";q.value=f.q;q.oninput=()=>{f.q=q.value;gsFilter(tb,head,key)};parts.push(q)}
+ const count=el("small","gs-count","");parts.push(count);bar.replaceChildren(...parts);gsFilter(tb,head,key)}
+function gsFilter(tb,head,key){const f=GS.filt.get(key);if(!f)return;const C=gsCols(head);let shown=0,total=0;
+ const okPos=p=>{p=(p||"").trim();if(f.pos==="all")return true;if(f.pos==="F")return["C","LW","RW","F"].includes(p);return p===f.pos};
+ [...tb.rows].forEach(r=>{if(r===head||r.cells.length===1)return;total++;const p=C.pos>=0&&r.cells[C.pos]?r.cells[C.pos].textContent:"",t=C.type>=0&&r.cells[C.type]?r.cells[C.type].textContent.trim():"",n=C.name>=0&&r.cells[C.name]?r.cells[C.name].textContent.toLowerCase():"";
+  const ok=okPos(p)&&(!f.type||t===f.type)&&(!f.q||n.includes(f.q.toLowerCase()));r.hidden=!ok;if(ok)shown++});
+ const host=tb.closest(".wrap")||tb,bar=host.previousElementSibling,cnt=bar&&bar.querySelector&&bar.querySelector(".gs-count");if(cnt)cnt.textContent=shown===total?`${total} shown`:`${shown} of ${total}`}
+{let q=0;const run=()=>{q=0;document.querySelectorAll("main table,dialog[open] table,#oly table,#lvSide table").forEach(tb=>{try{gsEnhance(tb)}catch(e){}})};
+ const kick=()=>{if(!q)q=requestAnimationFrame(run)};new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});kick()}
+// ---------- Difficulty: contract talks and CPU trades (your team only) ----------
+const DIFF={easy:{ask:.94,pat:15,drop:.75,trade:.92},normal:{ask:1,pat:0,drop:1,trade:1.05},hard:{ask:1.07,pat:-12,drop:1.3,trade:1.2}};
+const dfCt=()=>DIFF[cfg().diffCt]||DIFF.normal,dfTr=()=>DIFF[cfg().diffTr]||DIFF.normal;
+const isMine=t=>!!(league&&t&&league.teams[league.me]===t);
+{const rf=reqFor;reqFor=function(p,t,y,cl,two){const v=rf(p,t,y,cl,two);return isMine(t)?salClamp(v*dfCt().ask):v}}
+{const ns=ngState;ngState=function(p,t){const had=p.ng&&p.ng.sy===seasonYear()&&p.ng.ti===league.teams.indexOf(t),ng=ns(p,t);if(!had&&isMine(t)){ng.pat=Math.max(8,ng.pat+dfCt().pat)}return ng}}
+{const no=ngOffer;ngOffer=function(p,t,o){const before=p.ng&&p.ng.pat,r=no(p,t,o);if(isMine(t)&&!r.ok&&!r.done&&before!=null&&p.ng){const lost=before-p.ng.pat;p.ng.pat=Math.round(before-lost*dfCt().drop);if(p.ng.pat<=0){p.ng.done=1;p.ng.last="done";r.done=true}}return r}}
+// A filter bar shows only while its table does (some tables sit outside their view's box).
+function gsSyncBars(){document.querySelectorAll(".gs-bar").forEach(b=>{const h=b.nextElementSibling;b.hidden=!h||h.hidden||!!h.closest("[hidden]")||getComputedStyle(h).display==="none"})}
+{const g=go;go=function(v){const r=g(v);try{gsSyncBars()}catch(e){}return r}}
+{let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;try{gsSyncBars()}catch(e){}})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]})}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v47 (2d16477598)";
+window.GAME_BUILD="v48 (007cbd7d13)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
