@@ -1066,6 +1066,7 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 @media (max-height:500px) and (orientation:landscape){.sp-card{top:6px;bottom:auto}.sp-play{flex:0 0 150px}}
 .sp-play.locked{opacity:.55;cursor:not-allowed}
 .sp-chips{display:flex;flex-wrap:wrap;gap:6px}
+#roster tr.ir-row td{color:var(--muted)}#roster tr.ir-row{background:rgba(210,59,74,.05)}
 </style>
 </head>
 <body>
@@ -1549,7 +1550,7 @@ function assignNumbers(){league.teams.forEach(t=>["players","minors"].forEach(k=
 // Best healthy lineup. If a position group is short because of injuries, the injured go to the farm club and the best healthy farm player comes up.
 function autoLines(t){const need={F:12,D:6,G:2};let sw=0;
  if(!league.flipped)for(const g in need){let healthy=t.players.filter(p=>grp(p)===g&&!p.inj);while(healthy.length<need[g]){const up=t.minors.filter(p=>grp(p)===g&&!p.inj).sort((a,b)=>b.ovr-a.ovr)[0],down=t.players.find(p=>grp(p)===g&&p.inj);if(!up||!down)break;
-  t.players[t.players.indexOf(down)]=up;t.minors[t.minors.indexOf(up)]=down;sw=1;if(t.lines2){const k=t.lines2.indexOf(up.id);if(k>=0)t.lines2[k]=down.id}healthy=t.players.filter(p=>grp(p)===g&&!p.inj)}}
+  t.players[t.players.indexOf(down)]=up;t.minors[t.minors.indexOf(up)]=down;down.irFrom=1;sw=1;if(t.lines2){const k=t.lines2.indexOf(up.id);if(k>=0)t.lines2[k]=down.id}healthy=t.players.filter(p=>grp(p)===g&&!p.inj)}}
  const by=g=>t.players.filter(p=>grp(p)===g).sort((a,b)=>(!!a.inj-!!b.inj)||b.ovr-a.ovr);
  const f=by("F"),lines=[];for(let i=0;i<4;i++)["LW","C","RW"].forEach(pos=>{let j=f.findIndex(p=>p.pos===pos);lines.push(f.splice(Math.max(j,0),1)[0].id)});
  // Dressed: 12 forwards, 6 defensemen, 2 goalies (slots 0-19). Anyone else is listed after them as a scratch.
@@ -7069,10 +7070,18 @@ function spFam(ti,id){const F=league.spF&&league.spF[ti];return Math.min(1,((F&&
   box.append(el("h4","","Familiarity & unlocks"),el("p","aw-line",tac>=99?"Coaching is off: every play is open.":`Your head coach's tactics: ${Math.round(tac)}. Advanced plays need a stronger tactician. Plays get sharper the more you run them in live games (full at about 150 reps, roughly 10 games of leaning on it); some of it fades each offseason.`),el("div","sp-chips",...chips))}catch(e){console.warn(e)}return box}}
 {const f=newSeason;newSeason=function(){const r=f.apply(this,arguments);try{if(league&&league.spF)Object.values(league.spF).forEach(F=>Object.keys(F).forEach(k=>F[k]=Math.floor(F[k]*.6)))}catch(e){}return r}}
 
+// ===== v58 fix: injured players moved to the farm list still show on the roster (IR), and come back up when healed =====
+{const sh=show;show=function(){let t=null,orig=null;try{if(league&&!league.flipped){t=league.teams[$("team").value];const ir=(t.minors||[]).filter(p=>p.inj&&p.irFrom);if(ir.length){orig=t.players;t.players=[...orig,...ir];window._irR=()=>{t.players=orig;window._irR=null}}}}catch(e){}
+ try{return sh.apply(this,arguments)}finally{if(window._irR)window._irR();try{if(t&&orig){const names=new Set((t.minors||[]).filter(p=>p.inj&&p.irFrom).map(p=>p.name));document.querySelectorAll("#roster tr").forEach(tr=>{const td=[...tr.cells].find(c=>names.has(c.textContent));if(td){tr.classList.add("ir-row");const st=[...tr.cells].find(c=>/^Out \(/.test(c.textContent));if(st)st.textContent+=" · IR"}})}}catch(e){}}}}
+{const ex=extra;extra=function(){if(window._irR)window._irR();return ex.apply(this,arguments)}}
+// Healed: back up to the big club in place of the weakest healthy player at his position group.
+{const hd=healDay;healDay=function(){hd.apply(this,arguments);try{if(league.flipped)return;league.teams.forEach(t=>{(t.minors||[]).filter(p=>p.irFrom&&!p.inj).forEach(p=>{delete p.irFrom;const g=grp(p),w=t.players.filter(x=>grp(x)===g&&!x.inj).sort((a,b)=>a.ovr-b.ovr)[0];if(!w||w.ovr>=p.ovr)return;
+  t.players[t.players.indexOf(w)]=p;t.minors[t.minors.indexOf(p)]=w;if(t.lines){const k=t.lines.indexOf(w.id);if(k>=0)t.lines[k]=p.id}if(t.lines2){const k=t.lines2.indexOf(p.id);if(k>=0)t.lines2[k]=w.id}})})}catch(e){console.warn(e)}}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v57 (1b0127058c)";
+window.GAME_BUILD="v58 (3c11cc9b84)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
