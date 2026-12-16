@@ -1113,6 +1113,8 @@ table.gs-on .gs-th:hover{color:var(--blue)}
  #idDlg .id-prow figcaption{font-size:10px}
  #bcIntro{max-width:60%;right:auto}
 }
+/* v63: touch screens of any size (iPad too) get the bigger storylines close button */
+@media (pointer:coarse){.bc-x{min-width:40px;min-height:40px!important;font-size:18px}}
 /* v61: fantasy draft room */
 .fd-dlg{width:min(1100px,96vw);max-width:none;padding:0}
 .fd-head{display:flex;justify-content:space-between;gap:12px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
@@ -7457,7 +7459,7 @@ function prPOview(){const box=$("playoffs");if(!box||!prOn()||league.flipped)ret
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v62 (593546e139)";
+window.GAME_BUILD="v63 (a41b0d7150)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
