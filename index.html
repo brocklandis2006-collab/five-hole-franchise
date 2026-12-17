@@ -1234,6 +1234,7 @@ body.so-open{overflow:hidden}
 /* ---- v66: coaching report card in the box score ---- */
 .cx-box{margin:10px 0}.cx-box h5{margin:10px 0 4px;font-size:13px}.cx-box .cx-top{display:flex;gap:14px;align-items:center}
 .cx-unit{margin:6px 0;font-weight:600}
+.lv-toast{top:auto;bottom:10px;transform:translateX(-50%) translateY(8px)}.lv-toast.on{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -8138,13 +8139,13 @@ function mcRun(){const t0=performance.now();let n=0;
  while(performance.now()-t0<14&&n++<400){if(mcWaiting())return mcStop();
   if(LV.goal){endGoal();continue}if(LV.injc){endInj();continue}if(LV.fight){endFight();continue}if(LV.hold>0)LV.hold=0;
   if(LV.L.done){mcStop();return}if(!LV.run)return mcStop();tick(.25)}}
-function mcBtn(){const b=$("lvMyCall");if(!b||!LV)return;const can=mcCan(),txt=LV.ffc?"■ Stop":mPhone()?"⏭ My call":"⏭ My next call";
+function mcBtn(){const b=$("lvMyCall");if(!b||!LV)return;const can=mcCan(),txt=LV.ffc?"■ Stop":"⏭ My call";
  if(b.hidden!==!can)b.hidden=!can;if(b.textContent!==txt)b.textContent=txt;b.classList.toggle("mc-on",!!LV.ffc)}
 {const ll=liveLoop;liveLoop=function(now,me){if(LV&&LV===me){if(LV.ffc&&!LV.final)mcRun();if(!me.mcT||now-me.mcT>300){me.mcT=now;mcBtn()}}return ll(now,me)}}
 {const p0=play;play=function(n){if(LV&&LV.ffc)return;return p0(n)}}
 // Skipping ahead with the other buttons ends this too.
 {const ru=runUntil;runUntil=function(stop){if(LV)LV.ffc=false;return ru(stop)}}
-{const c=document.querySelector("#live .lv-ctrl"),k=$("lvKeyMo");if(c&&!$("lvMyCall")){const b=el("button","mc-btn","⏭ My next call");b.id="lvMyCall";b.hidden=true;
+{const c=document.querySelector("#live .lv-ctrl"),k=$("lvKeyMo");if(c&&!$("lvMyCall")){const b=el("button","mc-btn","⏭ My call");b.id="lvMyCall";b.hidden=true;
  b.title="Play on at top speed until the next decision that's yours to make: a set play, a penalty, a key moment, an intermission or a goal you could challenge";b.onclick=mcGo;
  if(k)k.before(b);else c.prepend(b)}}
 
@@ -8208,7 +8209,7 @@ const cxOnSkip=()=>!!(LV&&LV.ig&&LV.ig.me>=0&&!LV.L.allstar&&!LV.ig.auto&&(!isCa
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v69 (b9e5608536)";
+window.GAME_BUILD="v69 (cbb6c4aa74)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
