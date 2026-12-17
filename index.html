@@ -1157,6 +1157,61 @@ table.gs-on .gs-th:hover{color:var(--blue)}
 .pr-ln{font-size:13px;margin-top:3px}
 .pr-card{margin-top:4px}
 .pr-hist td,.pr-hist th{white-space:nowrap}
+
+/* ---- v65: shootout mode ---- */
+.so-mode{position:fixed;inset:0;z-index:300;background:#0c141c;color:#e8eef4;overflow:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body.so-open{overflow:hidden}
+.so-setup{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.so-hd{display:flex;gap:14px;align-items:flex-start}.so-hd h2{margin:0 0 4px}.so-ic{font-size:34px;line-height:1}
+.so-row{display:flex;flex-direction:column;gap:6px;font-weight:600}.so-row small{font-weight:400;opacity:.7}
+.so-row select{font-size:16px;padding:10px;border-radius:10px;background:#16222e;color:#e8eef4;border:1px solid rgba(255,255,255,.18)}
+.so-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.so-seg{display:flex;gap:6px;flex-wrap:wrap}.so-seg button{flex:1;min-height:42px;border-radius:10px;background:#16222e;color:#e8eef4;border:1px solid rgba(255,255,255,.18);margin:0}
+.so-seg button.on{background:#2f6fd8;border-color:#2f6fd8}
+.so-help{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 14px}.so-help summary{cursor:pointer;font-weight:600;min-height:28px}.so-help p{margin:8px 0;line-height:1.45}
+.so-big{min-height:46px;font-size:16px;padding:0 22px}
+.so-mode .pe-buttons{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.so-mode .tlogo{display:inline-flex;width:28px;height:28px}.so-mode .tlogo svg,.so-mode .tlogo img{width:100%;height:100%}
+.so-cv{position:fixed;inset:0;display:block;touch-action:none}
+.so-hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2;pointer-events:none;max-width:calc(100vw - 120px)}
+.so-side{display:flex;align-items:center;gap:8px;background:rgba(12,20,28,.85);border-radius:12px;padding:6px 10px;border:2px solid transparent;white-space:nowrap}
+.so-side.up{border-color:#ffcf33}.so-side b{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.so-dots{display:flex;gap:3px;font-style:normal}.so-dots i{font-style:normal;opacity:.6}.so-dots i.g{color:#4fd18b;opacity:1}.so-dots i.m{color:#e0533f;opacity:1}
+.so-sc{font-size:20px;font-weight:800;min-width:16px;text-align:center}
+.so-net{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(60px,calc(env(safe-area-inset-top) + 52px));width:200px;height:auto;border-radius:10px;z-index:2;pointer-events:none}
+.so-x{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:4;width:44px;height:44px;border-radius:22px;background:rgba(12,20,28,.85);color:#fff;border:1px solid rgba(255,255,255,.2);margin:0;font-size:18px}
+.so-tip{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(12,20,28,.8);padding:6px 12px;border-radius:10px;font-size:13px;opacity:.85;pointer-events:none;white-space:nowrap;z-index:2}
+.so-tip:empty{display:none}
+.so-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:#121d28;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px 20px;width:min(420px,92vw);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.so-card[hidden]{display:none}
+.so-card select{font-size:16px;padding:10px;border-radius:10px;background:#16222e;color:#e8eef4;border:1px solid rgba(255,255,255,.18)}
+.so-ch{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#ffcf33;font-weight:700}
+.so-who{display:flex;align-items:center;gap:10px;font-size:18px}.so-lab{font-size:12px;opacity:.7;margin-top:4px}.so-name{font-size:20px;font-weight:700}
+.so-rt{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;opacity:.9}
+.so-final{display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:800;margin:6px 0}.so-final .tlogo{width:44px;height:44px}
+.so-tbl{max-height:30vh;overflow:auto}.so-tbl table{width:100%;border-collapse:collapse;font-size:13px}.so-tbl td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.08)}.so-tbl td.so-g{color:#4fd18b;font-weight:700}
+.so-ban{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:4;background:rgba(12,20,28,.9);border-radius:14px;padding:12px 22px;text-align:center;border-top:5px solid #888;pointer-events:none;min-width:220px}
+.so-ban.good{border-top-color:#4fd18b}.so-ban.bad{border-top-color:#e0533f}.so-bh{font-size:30px;font-weight:900;letter-spacing:.04em}
+.so-btn,.so-joy{display:none}
+@media (pointer:coarse){
+ body.so-ctl .so-btn{display:flex;align-items:center;justify-content:center;position:fixed;z-index:3;border-radius:50%;font-weight:800;font-size:13px;color:#fff;margin:0;border:2px solid rgba(255,255,255,.35);touch-action:none}
+ .so-a{width:92px;height:92px;right:max(18px,env(safe-area-inset-right));bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));background:rgba(47,111,216,.75)}
+ .so-b{width:70px;height:70px;right:max(124px,calc(env(safe-area-inset-right) + 106px));bottom:max(30px,calc(env(safe-area-inset-bottom) + 18px));background:rgba(224,123,38,.75)}
+ .so-btn.on{filter:brightness(1.35);transform:scale(.94)}
+ .so-joy{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);pointer-events:none;z-index:3}
+ .so-joy.on{display:block}.so-knob{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.5)}
+}
+@media (max-width:700px),(max-height:500px){
+ .so-net{width:150px}.so-side{padding:4px 8px;gap:6px}.so-side b{display:none}.so-sc{font-size:18px}
+ .so-teams{grid-template-columns:1fr}.so-ban{top:16%}.so-bh{font-size:24px}
+}
+@media (max-height:500px) and (orientation:landscape){.so-net{top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:auto;width:140px}
+ body.so-ctl .so-net{left:50%;transform:translateX(-50%)}.so-card{max-height:92vh;padding:12px 16px}}
+.so-mode .so-seg button:hover{background:#1f3042;color:#e8eef4}.so-mode .so-seg button.on,.so-mode .so-seg button.on:hover{background:#2f6fd8;color:#fff}
+.so-mode button:not(.primary):not(.so-btn):not(.so-x){background:#16222e;color:#e8eef4;border:1px solid rgba(255,255,255,.18)}.so-mode button:not(.primary):not(.so-btn):not(.so-x):hover{background:#1f3042}
+
+/* ---- v65: sim to my next call ---- */
+#lvMyCall.mc-on{background:#e07b26;color:#fff;border-color:#e07b26}
 </style>
 </head>
 <body>
@@ -1568,6 +1623,7 @@ function showMenu(){const cur=localStorage.getItem("hockey.cur"),slots=slotList(
   opt("📋","New coach career","Start as an assistant, a farm coach, a head coach or a GM. Build a reputation, field job offers, survive the owner and chase the Hall of Fame.",()=>openSetup("coach")),
   opt("⛸️","New player career","Create a player and live his career, from draft day to retirement.",null,"Later"),
   opt("🏆","Custom tournament","Your own tournament: clubs, countries or a mix, in groups, knockouts, a round robin or double elimination.",()=>tnSetup()),opt("🏅","Olympic tournament","Nations, a group stage, knockouts and medal games, using players from one of your leagues or a new world.",()=>olySetup()),
+  opt("🥅","Shootout","Take the shots yourself: skate in, deke, pick your spot. Play goal against their shooters too. Clubs or countries, 3 or 5 rounds.",()=>soOpen(),"New"),
   opt("📂","Import a save","Load a game exported from this or another browser.",()=>$("mnImp").click())));
  if(DB.ok){const rows=slots.map(m=>{const load=el("button","primary","Load"),ren=el("button","","Rename"),ex=el("button","","Export"),del=el("button","mn-del","Delete");
    load.onclick=()=>loadSlot(m.id);ren.onclick=()=>{const n=prompt("Name this save:",m.name||m.team);if(n==null)return;const l=slotList(),x=l.find(y=>y.id===m.id);if(x){x.name=n.trim();setSlots(l)}showMenu()};
@@ -3574,7 +3630,7 @@ function navState(){const s=league.flipped?league.season2:league.season,d=league
 go("rosterView");
 // Simulating stops whenever your team has an injury or a player returns, so you can decide what to do with the lines.
 const myT=()=>league.teams[league.me],myMajor=()=>league.flipped?myT().minors:myT().players;
-const injuredInLineup=()=>{let bad=[];onMajor(()=>{const t=myT();bad=(t.lines||[]).slice(0,20).map(id=>byId(t,id)).filter(p=>p&&p.inj)});return bad};
+let injuredInLineup=()=>{let bad=[];onMajor(()=>{const t=myT();bad=(t.lines||[]).slice(0,20).map(id=>byId(t,id)).filter(p=>p&&p.inj)});return bad};
 function runSim(more,done){const go=()=>{
   if(injuredInLineup().length)return askInjury(true,go,done);
   while(more()){if(iloDue()){save();extra();return iloDialog(go)}if(asDue()){save();extra();return asDialog(go)}simBoth();if((league.alerts||[]).length||injuredInLineup().length){save();extra();return askInjury(true,go,done)}}
@@ -3586,7 +3642,7 @@ function askInjury(fromSim,resume,done){const al=league.alerts||[],bad=injuredIn
  $("alertTitle").textContent=al.some(a=>a.type==="inj")||bad.length?"Injury update":al.some(a=>a.type==="fired")?"Coaching change":al.some(a=>a.type==="deal")?"Trade deadline":"Player returning";$("alertList").replaceChildren(...items);
  $("alertNote").textContent=fromSim?"Simulation is paused.":"";
  const auto=el("button","primary",fromSim?"Auto-set best lines & keep simming":"Auto-set best lines"),stop=el("button","",fromSim?"Stop to adjust lines":"Adjust lines myself");
- auto.onclick=()=>{league.alerts=[];onMajor(()=>autoLines(myT()));dlg.close();save();extra();if(fromSim&&resume)resume();else if(done)done()};
+ auto.onclick=()=>{league.alerts=[];onMajor(()=>autoLines(myT()));league.injOk=injRaw().map(p=>p.id);dlg.close();save();extra();if(fromSim&&resume)resume();else if(done)done()};
  stop.onclick=()=>{league.alerts=[];dlg.close();save();extra();go("linesView")};
  $("alertBtns").replaceChildren(auto,stop);if(!dlg.open)dlg.showModal()}
 document.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>{let n=+b.dataset.sim;runSim(()=>n-->0&&unfinished())});
@@ -5423,8 +5479,8 @@ function igPanel(){const I=LV.ig,L=LV.L,me=I.me,sd=L.sides[me],side=$("lvSide");
  const calls=igCanCall(),sp=k=>!isCareer()||canSp(k),out=[tabs,el("div","ig-read",legs,mom)];
  const sec=(title,...kids)=>el("div","ig-sec",el("h4","",title),...kids);
  const auto=document.createElement("input");auto.type="checkbox";auto.checked=I.auto;auto.onchange=()=>{I.auto=auto.checked;I.panelDirty=true;renderSide()};
- if(calls)out.push(el("label","ig-auto",auto,el("span","","Let my staff make the calls")));
- if(!calls||I.auto){out.push(el("p","aw-line",!calls?"Your head coach makes the calls in games. You'll see them in the play-by-play.":"Your staff is making the calls. Untick the box to take over."));
+ if(calls||spAsst())out.push(el("label","ig-auto",auto,el("span","","Let my staff make the calls")));
+ if(!calls||I.auto){out.push(el("p","aw-line",!calls?(spAsst()?(I.auto?"Your staff is calling your unit's plays. Untick the box to take over. ":"")+`Your head coach runs the bench. You call the ${canSp("pp")?"power play, offensive-zone faceoff plays and the 6-on-5 setup":"penalty kill and defensive-zone faceoff plays"} when they come up${spMode()>0?"":" (turn on set plays in Settings to get the play cards)"}.`:"Your head coach makes the calls in games. You'll see them in the play-by-play."):"Your staff is making the calls. Untick the box to take over."));
   if(!calls&&(sp("pp")||sp("pk")))out.push(igSTsec(me,sp));out.push(igLog());side.replaceChildren(el("div","ig-panel",...out));return}
  // Timeout and goalie
  const to=el("button","",I.to[me]?"Timeout used":I.toQ[me]?"Timeout at the next stoppage":"Call timeout");to.disabled=!!(I.to[me]||I.toQ[me]);to.onclick=()=>{igTimeout(me,false);renderSide()};
@@ -7145,9 +7201,9 @@ try{OLY_CFG["In-game coaching"].push("setPlays");OLY_KEYS.push("setPlays");DEPS.
      :[["Go for the win","Push the pace",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:1,fc:1}))],["Play for overtime","Sit back, no chances",()=>igSetTac(me,Object.assign({},I.tac[me],{pace:-1,fc:-1})),true],["Stay the course","No change",null]])}}}catch(e){console.warn(e)}}
  const b=$("lvKeyMo");if(b)b.onclick=()=>bcSkip()}
 {const eg=endGoal;endGoal=function(){if(LV&&LV.goal&&LV.goal.replay){$("lvGoal").hidden=true;LV.goal=null;return}return eg()}}
-function spPenCard(q){if(!q)return;const L=LV.L,I=LV.ig,me=I&&I.me>=0&&igManual(I.me)?I.me:-1,S=spS(),box=$("lvAsk"),wasRun=LV.run;LV.run=false;$("lvPlay").textContent="Play";
+function spPenCard(q){if(!q)return;const L=LV.L,I=LV.ig,me=I&&I.me>=0&&(igManual(I.me)||spMine()===I.me)?I.me:-1,S=spS(),box=$("lvAsk"),wasRun=LV.run;LV.run=false;$("lvPlay").textContent="Play";
  const close=()=>{box.hidden=true;LV.run=true;$("lvPlay").textContent="Pause";if(I)I.panelDirty=true;renderSide()};
- const pp=1-q.side,k=me<0?null:me===pp?"pp":"pk",opts=k&&S?Object.keys(SP[k]).map(id=>{const f=spFit(me,k,id),[gl]=spGrade(f.v),b=el("button",S.form[me][k]===id?"primary":"",el("b","",spName(k,id)),el("small","",`${gl} · ${SP[k][id].d}`));b.onclick=()=>{S.form[me][k]=id;spCx(`${SP_KIND[k]}: ${spName(k,id)}`,null,"form");close()};return b}):[];
+ const pp=1-q.side,k=me<0?null:me===pp?"pp":"pk",opts=k&&S&&spRoleCovers(k)?Object.keys(SP[k]).map(id=>{const f=spFit(me,k,id),[gl]=spGrade(f.v),b=el("button",S.form[me][k]===id?"primary":"",el("b","",spName(k,id)),el("small","",`${gl} · ${SP[k][id].d}`));b.onclick=()=>{S.form[me][k]=id;spCx(`${SP_KIND[k]}: ${spName(k,id)}`,null,"form");close()};return b}):[];
  const go=el("button",opts.length?"":"primary","Continue");go.onclick=close;
  box.replaceChildren(el("div","lv-goal ig-ask kp-ask",el("div","lv-goal-info",el("small","kp-tag","PENALTY"),el("div","lv-goal-h",`${q.p.name}, ${q.name.toLowerCase()}`),el("div","",`${elapsed(q.t,L.P)} · ${L.sides[q.side].name} shorthanded. ${L.sides[pp].name} on the power play.`),
   ...(opts.length?[el("div","",k==="pp"?"How do you set up the power play?":"How do you kill it?")]:[]),el("div","pe-buttons kp-opts",...opts,go))));box.hidden=false}
@@ -7480,10 +7536,376 @@ function prMyMbGame(){const mb=prMyMb(),me=league.me;if(!mb)return false;if(!mb.
    liveWant=true;liveData=null;both(()=>poDay());liveWant=false;save();return liveData?openLive(liveData):extra()}}}catch(e){console.warn(e)}
  return w.apply(this,arguments)}}
 
+// ================= v65: Shootout mode (playable feel test) =================
+// A side mode from the main menu, separate from leagues: pick two teams, then take every shot for your side yourself
+// (skate, deke, wind up and aim) and, if you like, play goal against their shooters. Ratings drive everything:
+// speed and acceleration, hands (dekes, fumbles), shot power and accuracy, and the goalie's reflexes and positioning.
+// World units are feet: center ice x=0, goal line x=89, net mouth y=-3..3, crossbar 4 ft. Attacks always go to +x.
+const SO={on:false,cfg:{src:"nat",rounds:3,goalie:"you",diff:"normal",first:"flip",mine:null,theirs:null},teams:null,cache:{},key:{},touch:{mx:0,my:0,a:false,b:false},ctl:null,raf:0,last:0};
+const SO_GL=89,SO_NW=3,SO_NH=4;
+const soR=(p,k)=>(p&&p.r&&p.r[k]!=null?p.r[k]:65)/100;          // skater rating 0..1
+const soGA=(g,i)=>(g&&g.attrs&&g.attrs[i]!=null?g.attrs[i]:70)/100; // goalie: 0 reflexes, 1 positioning, 3 puck handling
+const soDiff=()=>({easy:{cpu:.8,slow:.3,assist:true},normal:{cpu:1,slow:.45,assist:false},hard:{cpu:1.15,slow:.7,assist:false}})[SO.cfg.diff];
+const soGauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const soLen=(x,y)=>Math.hypot(x,y);
+
+// ---------- teams ----------
+function soNatTeam(code){if(SO.cache["n"+code])return SO.cache["n"+code];const q=NAT[code][1],P=[];
+ for(let i=0;i<10;i++)P.push(genNatPlayer(code,pick(["C","LW","RW"]),q));for(let i=0;i<4;i++)P.push(genNatPlayer(code,"D",q));for(let i=0;i<2;i++)P.push(genNatPlayer(code,"G",q));
+ const[c1,c2]=NATKIT[code]||["#333","#fff"];return SO.cache["n"+code]={name:NAT[code][0],short:code,players:P,col:c1,col2:c2,nat:code}}
+function soClubTeam(i){if(SO.cache["c"+i])return SO.cache["c"+i];const t=ID.T[i],P=[];
+ for(let k=0;k<10;k++)P.push(makePlayer(pick(["C","LW","RW"])));for(let k=0;k<4;k++)P.push(makePlayer("D"));for(let k=0;k<2;k++)P.push(makePlayer("G"));
+ return SO.cache["c"+i]={name:t.c+" "+t.n,short:t.n,players:P,col:t.p,col2:t.s,tid:i}}
+function soSavedTeam(d,i){const t=d.teams[i],e=idEff(t),pl=(d.flipped?t.minors:t.players)||[];
+ return{name:d.flipped?t.farm:t.name,short:e.n||t.name,players:pl.map(p=>JSON.parse(JSON.stringify(p))),col:e.p||"#333",col2:e.s||"#fff",tid:t.tid,idv:t}}
+function soShooters(T){return T.players.filter(p=>p.pos!=="G"&&!p.inj).sort((a,b)=>soSkill(b)-soSkill(a)).slice(0,12)}
+function soGoalie(T){return T.players.filter(p=>p.pos==="G").sort((a,b)=>b.ovr-a.ovr)[0]||T.players[0]}
+function soTag(T){if(T.nat)return flagTag(T.nat);const s=el("span","tlogo");s.innerHTML=ID.logo(T.idv?idEff(T.idv):ID.T[T.tid]||ID.T[0]);return s}
+
+// ---------- setup screen ----------
+async function soOpen(){let box=$("soMode");if(!box){box=el("div","so-mode");box.id="soMode";document.body.append(box)}
+ box.hidden=false;document.body.classList.add("so-open");SO.on=true;SO.phase="setup";soStopLoop();await soSetup()}
+function soClose(){SO.on=false;soStopLoop();const b=$("soMode");if(b){b.hidden=true;b.replaceChildren()}document.body.classList.remove("so-open");if(typeof showMenu==="function"&&!league)showMenu()}
+async function soSetup(){const box=$("soMode"),C=SO.cfg,slots=slotList().filter(m=>m.mode!=="olympic"&&m.mode!=="tourney");let d=null;
+ const sel=(opts,val,f)=>{const s=document.createElement("select");opts.forEach(([v,t])=>s.append(new Option(t,v)));s.value=val;s.onchange=()=>f(s.value);return s};
+ const row=(label,ctl,hint)=>el("label","so-row",el("span","",label),ctl,...(hint?[el("small","",hint)]:[]));
+ const seg=(opts,val,f)=>{const w=el("div","so-seg");opts.forEach(([v,t])=>{const b=el("button",v===val?"on":"",t);b.type="button";b.onclick=()=>{f(v);w.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};w.append(b)});return w};
+ const teamBox=el("div","so-teams"),msg=el("p","aw-line","");
+ const list=()=>C.src==="nat"?Object.keys(NAT).map(c=>[c,NAT[c][0]]):C.src==="club"?ID.T.map((t,i)=>[String(i),t.c+" "+t.n]):d?d.teams.map((t,i)=>[String(i),d.flipped?t.farm:t.name]):[];
+ async function loadSrc(){d=null;if(C.src!=="nat"&&C.src!=="club"){msg.textContent="Loading that league…";try{const js=await idbGet(C.src);d=JSON.parse(js)}catch(e){msg.textContent="That save couldn't be loaded.";C.src="nat"}msg.textContent=""}
+  const L=list();if(!L.find(x=>x[0]===C.mine))C.mine=L[0][0];if(!L.find(x=>x[0]===C.theirs)||C.theirs===C.mine)C.theirs=L[1][0];drawTeams()}
+ function drawTeams(){const L=list();teamBox.replaceChildren(row("Your team",sel(L,C.mine,v=>{C.mine=v;if(C.theirs===v)C.theirs=L.find(x=>x[0]!==v)[0];drawTeams()})),row("Opponent",sel(L.filter(x=>x[0]!==C.mine),C.theirs,v=>C.theirs=v)))}
+ const src=sel([["nat","National teams"],["club","Clubs (a new world of players)"],...slots.map(m=>[m.id,`From a saved league: ${m.name||m.team} (${m.season})`])],C.src,v=>{C.src=v;loadSrc()});
+ const go=el("button","primary so-big","Start the shootout");
+ go.onclick=()=>{const mk=k=>C.src==="nat"?soNatTeam(k):C.src==="club"?soClubTeam(+k):soSavedTeam(d,+k);SO.teams=[mk(C.mine),mk(C.theirs)];if(SO.teams[0]===SO.teams[1])return;soStart()};
+ const back=el("button","","Main menu");back.onclick=soClose;
+ box.replaceChildren(el("div","so-setup",el("div","so-hd",el("span","so-ic","🥅"),el("div","",el("h2","","Shootout"),el("p","aw-line","Take every shot yourself: skate in, deke, wind up and pick your spot. Play goal against their shooters too, or leave it to your goalie."))),
+  row("Teams from",src),teamBox,msg,
+  row("Rounds",seg([[3,"3 rounds"],[5,"5 rounds"]],+C.rounds,v=>C.rounds=v),"Then sudden death until one side scores and the other doesn't."),
+  row("In goal",seg([["you","You play goal"],["cpu","Your goalie (CPU)"]],C.goalie,v=>C.goalie=v)),
+  row("Difficulty",seg([["easy","Easy"],["normal","Normal"],["hard","Hard"]],C.diff,v=>C.diff=v),"How sharp their goalie and shooters are, and how much the game slows down when a shot comes at you."),
+  row("Shoots first",seg([["flip","Coin flip"],["you","You"],["them","They do"]],C.first,v=>C.first=v)),
+  soHelp(),el("div","pe-buttons",back,go)));
+ await loadSrc()}
+function soHelp(){const touch=matchMedia("(pointer:coarse)").matches;
+ return el("details","so-help",el("summary","","How to play"),
+  el("p","",el("b","","Shooting: "),touch?"Left thumb: skate (drag anywhere on the left half). Hold SHOOT to wind up, steer the aim dot on the net with your left thumb, let go to shoot. DEKE pulls the puck to your other side; tap it during a wind-up to fake the shot."
+   :"Arrows or WASD skate. Hold Space (or J) to wind up; while it's held the arrows move the aim dot on the net view, and letting go shoots. K or Shift dekes the puck to your other side; press it during a wind-up to fake the shot. A gamepad works too (left stick, A shoot, X deke)."),
+  el("p","",el("b","","In goal: "),touch?"Left thumb moves your goalie (out to cut the angle, side to side). Hold BUTTERFLY to drop and cover the ice. POKE stabs at the puck when he's close. The game slows down when the shot comes, so you can react."
+   :"Arrows/WASD move your goalie. Hold Space (or J) for the butterfly (covers the ice, opens the top). K or Shift poke checks. The game slows down when the shot comes, so you can react."),
+  el("p","aw-line","Tips: a wind-up gets more power but less accuracy, and backhands are weaker. Goalies come out to cut the angle and drop when you get close: get them moving, then shoot where they aren't. A standing goalie leaves the five-hole open."))}
+
+// ---------- the shootout ----------
+function soStart(){const C=SO.cfg;const first=C.first==="you"?0:C.first==="them"?1:Math.random()<.5?0:1;
+ SO.st={first,rounds:+C.rounds,att:[],sc:[0,0],n:[0,0],used:[new Set(),new Set()],next:first,over:false,winner:-1,ord:SO.teams.map(soShooters),gl:SO.teams.map(soGoalie)};
+ SO.phase="pre";soBuildPlay();soPre()}
+function soDone(){const S=SO.st,R=S.rounds,[a,b]=S.n,[x,y]=S.sc;
+ if(a<R||b<R){const leftA=R-a,leftB=R-b;if(x>y+leftB||y>x+leftA)return true;return false}
+ return a===b&&x!==y}
+function soPickNext(side){const S=SO.st,ord=S.ord[side];if(S.used[side].size>=ord.length)S.used[side].clear();return ord.find(p=>!S.used[side].has(p))}
+function soPre(){const S=SO.st;if(soDone()){return soEnd()}
+ const side=S.next,round=Math.floor(Math.min(S.n[0],S.n[1]))+1,sd=round>S.rounds;S.cur={side,p:soPickNext(side),round,sd};soHud();
+ const T=SO.teams[side],p=S.cur.p,mine=side===0,card=$("soCard");
+ const stats=q=>el("div","so-rt",...[["Hands",soR(q,"ph")],["Accuracy",soR(q,"wsa")],["Power",soR(q,"wsp")],["Speed",soR(q,"spd")]].map(([n,v])=>el("span","",n+" ",el("b","",String(Math.round(v*100))))));
+ const kids=[el("div","so-ch",sd?"Sudden death · round "+round:"Round "+round+" of "+S.rounds),el("div","so-who",soTag(T),el("b","",T.name))];
+ if(mine){const s=document.createElement("select");s.setAttribute("aria-label","Shooter");S.ord[0].forEach(q=>{const o=new Option(`${q.name} · ${Math.round(soSkill(q))}${S.used[0].has(q)?" (shot)":""}`,q.id);o.disabled=S.used[0].has(q);s.append(o)});s.value=p.id;
+   const st=stats(p);s.onchange=()=>{S.cur.p=S.ord[0].find(q=>q.id==s.value);st.replaceWith(stats(S.cur.p))};
+   kids.push(el("div","so-lab","Your shooter"),s,st,el("div","so-lab","Against "+S.gl[1].name+" ("+S.gl[1].ovr+")"))}
+ else kids.push(el("div","so-lab","Their shooter"),el("div","so-name",p.name),stats(p),el("div","so-lab",SO.cfg.goalie==="you"?"You're in goal: "+S.gl[0].name:"In goal for you: "+S.gl[0].name));
+ const go=el("button","primary so-big",mine?"Skate in":SO.cfg.goalie==="you"?"Ready":"Watch");go.onclick=()=>soBegin();kids.push(go);
+ card.replaceChildren(...kids);card.hidden=false;SO.phase="pre";SO.goBtn=go;soStartLoop()}
+function soBegin(){const S=SO.st,c=S.cur;$("soCard").hidden=true;S.used[c.side].add(c.p);
+ const you=c.side===0?"shooter":SO.cfg.goalie==="you"?"goalie":null;SO.A=soNewAtt(c.p,S.gl[1-c.side],c.side,you);SO.phase="run";soHud()}
+function soNewAtt(p,g,side,you){const fh=p.hand==="R"?-1:1; // a left shot carries it on his left (+y when skating up ice)
+ return{p,g,side,you,t:0,sk:{x:-1,y:0,vx:12,vy:0},puck:{x:1,y:0,z:0,s:fh*.9,ts:fh*.9,fh},chg:0,winding:false,aim:{u:0,v:.45},shot:null,res:null,
+  gl:{x:SO_GL-3.5,y:0,bf:0,want:0,fy:0,react:-99,poke:-1,bite:0,dropT:0,vyS:0,err:0,errT:0,py:0},ai:you==="shooter"?null:soPlan(p,g),evt:[],dekes:0,fake:0}}
+function soBuildPlay(){const box=$("soMode");const cv=el("canvas","so-cv");cv.id="soCv";const inset=el("canvas","so-net");inset.id="soNet";inset.width=240;inset.height=170;
+ const hud=el("div","so-hud");hud.id="soHud";const card=el("div","so-card");card.id="soCard";card.hidden=true;const ban=el("div","so-ban");ban.id="soBan";ban.hidden=true;
+ const q=el("button","so-x","✕");q.title="Quit the shootout";q.onclick=()=>{if(confirm("Quit this shootout?"))soClose()};
+ const joy=el("div","so-joy",el("div","so-knob"));joy.id="soJoy";const bA=el("button","so-btn so-a","SHOOT");bA.id="soA";const bB=el("button","so-btn so-b","DEKE");bB.id="soB";
+ const tip=el("div","so-tip");tip.id="soTip";
+ box.replaceChildren(cv,hud,inset,q,joy,bA,bB,tip,card,ban);soTouch(cv,joy,bA,bB);soResize()}
+function soHud(){const S=SO.st,h=$("soHud");if(!h)return;const dots=side=>{const A=S.att.filter(a=>a.side===side),n=Math.max(S.rounds,Math.ceil(S.att.length/2)),out=[];
+  for(let i=0;i<n;i++){const a=A[i];out.push(el("i",a?(a.goal?"g":"m"):"",a?(a.goal?"●":"✕"):"○"))}return el("span","so-dots",...out)};
+ h.replaceChildren(...[0,1].map(s=>el("div","so-side"+(S.cur&&S.cur.side===s&&SO.phase!=="end"?" up":""),soTag(SO.teams[s]),el("b","",SO.teams[s].short||SO.teams[s].name),dots(s),el("span","so-sc",String(S.sc[s])))));
+ const A=SO.A,you=A&&SO.phase==="run"&&A.you;$("soA").textContent=you==="goalie"?"BUTTERFLY":"SHOOT";$("soB").textContent=you==="goalie"?"POKE":"DEKE";
+ document.body.classList.toggle("so-ctl",!!you);
+ $("soTip").textContent=!you?"":matchMedia("(pointer:coarse)").matches?"":you==="shooter"?"Arrows skate · hold Space to wind up and aim · K deke (fake during a wind-up)":"Arrows move · hold Space: butterfly · K: poke check"}
+
+// ---------- input ----------
+function soKeys(e,down){if(!SO.on)return;const k=e.key.toLowerCase();const map={arrowleft:"l",a:"l",arrowright:"r",d:"r",arrowup:"u",w:"u",arrowdown:"dn",s:"dn"," ":"A",j:"A",k:"B",shift:"B",enter:"go"};
+ const m=map[k];if(!m)return;if(e.target&&/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&SO.phase==="setup")return;e.preventDefault();e.stopPropagation();
+ if(down&&(m==="A"||m==="go")&&!e.repeat){if(SO.phase==="pre"&&SO.goBtn&&!$("soCard").hidden){SO.goBtn.click();SO.key.Ablock=true;return}if(SO.phase==="result"){SO.res=0;SO.key.Ablock=true;return}}
+ if(m==="go")return;if(m==="A"){if(!down)SO.key.Ablock=false;if(SO.key.Ablock)return}
+ if(m==="B"&&down&&!SO.key.B)SO.key.Bp=true;SO.key[m]=down}
+addEventListener("keydown",e=>soKeys(e,true),true);addEventListener("keyup",e=>soKeys(e,false),true);
+function soTouch(cv,joy,bA,bB){const T=SO.touch;let jid=null,ox=0,oy=0;const R=56;
+ const start=e=>{for(const t of e.changedTouches){if(jid==null&&t.clientX<innerWidth*.55){jid=t.identifier;ox=t.clientX;oy=t.clientY;joy.style.left=ox+"px";joy.style.top=oy+"px";joy.classList.add("on")}}};
+ const move=e=>{for(const t of e.changedTouches)if(t.identifier===jid){let dx=(t.clientX-ox)/R,dy=(t.clientY-oy)/R;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}T.mx=dx;T.my=-dy;joy.firstChild.style.transform=`translate(${dx*R*.6}px,${-T.my*R*.6}px)`;e.preventDefault()}};
+ const end=e=>{for(const t of e.changedTouches)if(t.identifier===jid){jid=null;T.mx=T.my=0;joy.classList.remove("on");joy.firstChild.style.transform=""}};
+ cv.addEventListener("touchstart",start,{passive:true});cv.addEventListener("touchmove",move,{passive:false});cv.addEventListener("touchend",end);cv.addEventListener("touchcancel",end);
+ const hold=(b,k)=>{b.addEventListener("pointerdown",e=>{e.preventDefault();if(k==="b")SO.key.Bp=true;T[k]=true;b.classList.add("on");if(k==="a"&&SO.phase==="result")SO.res=0});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>{T[k]=false;b.classList.remove("on")}))};hold(bA,"a");hold(bB,"b")}
+// The stick and buttons, in screen terms (x right, y up), from keys, touch and any gamepad.
+function soInput(){const K=SO.key,T=SO.touch;let x=(K.r?1:0)-(K.l?1:0)+T.mx,y=(K.u?1:0)-(K.dn?1:0)+T.my,a=!!(K.A||T.a),b=!!K.Bp;K.Bp=false;
+ try{for(const g of navigator.getGamepads?navigator.getGamepads():[]){if(!g)continue;const gx=g.axes[0]||0,gy=-(g.axes[1]||0);if(Math.hypot(gx,gy)>.18){x+=gx;y+=gy}
+  if(g.buttons[0]&&g.buttons[0].pressed)a=true;const bp=!!((g.buttons[2]&&g.buttons[2].pressed)||(g.buttons[1]&&g.buttons[1].pressed));if(bp&&!SO.gpB)b=true;SO.gpB=bp;
+  if(g.buttons[0]&&g.buttons[0].pressed&&!SO.gpA&&SO.phase==="pre"&&SO.goBtn&&!$("soCard").hidden){SO.goBtn.click();SO.gpA=true;return{x:0,y:0,a:false,b:false}}SO.gpA=!!(g.buttons[0]&&g.buttons[0].pressed)}}catch(e){}
+ const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y,a,b}}
+// Screen direction -> world direction for the current view (landscape: attack to the right; portrait: attack up).
+const soPortrait=()=>innerHeight>innerWidth*1.05;
+function soToWorld(x,y){return soPortrait()?{x:y,y:-x}:{x,y}}
+
+// ---------- goalie coverage ----------
+// Is a puck at (dy, z), relative to the goalie's center at his own depth, blocked? Returns the part that stops it.
+function soCover(dy,z,gl,g){const bf=gl.bf>.5,gs=(g&&g.hand==="R")?1:-1; // a regular goalie catches with his left hand: world -y side
+ const glv=dy*gs>0,ad=Math.abs(dy),size=.94+.12*soGA(g,1);
+ if(!bf){const fh=(.075+.38*Math.min(1,(gl.vyS||0)/5))*(gl.react<0&&gl.react>-9?.35:1);if(ad<fh&&z<.8)return null; // the five-hole: open when he's moving
+  const kick=Math.min(1,gl.bf*1.35);if(ad<(1.35+1.15*kick)*size&&z<1.7-.6*kick)return"pad";if(ad<.95*size&&z<4.6)return z<2.4?"body":"chest";
+  if(glv&&ad<2.45*size&&z>1.3&&z<4.3)return"glove";if(!glv&&ad<2.1*size&&z>1.1&&z<3.5)return"blocker";if(ad<1.7&&z<.3)return"stick";return null}
+ if(ad<2.45*size&&z<1.0)return"pad";if(ad<1.0*size&&z<3.3)return"chest";
+ if(glv&&ad<2.4*size&&z>.9&&z<3.6)return"glove";if(!glv&&ad<2.05*size&&z>.9&&z<3.0)return"blocker";return null}
+// Where the goalie wants to be: on the line from the puck to the middle of the net, out a few feet, backing in as the shooter closes.
+function soAngle(px,py,dist,out){const gx=SO_GL-out,f=(SO_GL-gx)/Math.max(1,SO_GL-px);return{x:gx,y:Math.max(-3.2,Math.min(3.2,py*f))}}
+
+// ---------- CPU shooter ----------
+function soPlan(p,g){const ph=soR(p,"ph"),sa=soR(p,"wsa"),w={snipe:.6+sa,deke:.5+ph*1.2,fake:.15+ph*.5,wide:.2+soR(p,"spd")*.4};
+ let r=Math.random()*(w.snipe+w.deke+w.fake+w.wide),plan="snipe";for(const k in w){if((r-=w[k])<0){plan=k;break}}
+ return{plan,want:1+(Math.random()<.45?1:0),lane:(Math.random()-.5)*16,rel:plan==="snipe"?14+Math.random()*12:plan==="fake"?18:13+Math.random()*4,dk:0,next:0,faked:false,wide:Math.random()<.5?1:-1}}
+// Best spot to shoot at right now (u -1..1 across the net from the shooter's view, v 0..1 up), by how open it is.
+function soBestSpot(A,noise){let best=null,bv=-1e9;const px=A.puck.x,py=A.puck.y,gl=A.gl,dist=soLen(SO_GL-px,py),down=Object.assign({},gl,{bf:1});
+ const openAt=(G,cy,cz)=>{let o=0;for(const d of[0,.35,.7,1.05,1.4])if(!soCover(cy-G.y-d,cz,G,A.g)&&!soCover(cy-G.y+d,cz,G,A.g))o=d;else break;return soCover(cy-G.y,cz,G,A.g)?-1:o+.5};
+ for(let i=0;i<=8;i++)for(const v of[.08,.3,.6,.85]){const tu=-.92+i*.23,ty=-tu*SO_NW,tz=v*SO_NH;
+  const f=(gl.x-px)/Math.max(.5,SO_GL-px),cy=py+(ty-py)*f,cz=.1+(tz-.1)*f,w=gl.bf<.5&&v<.4?Math.max(0,Math.min(.6,(24-dist)/20)):0;
+  const val=(1-w)*openAt(gl,cy,cz)+w*openAt(down,cy,cz)+(noise||0)*Math.random()-.15*Math.abs(tu)*(1-v)-.5*Math.max(0,Math.abs(tu)-.7);if(val>bv){bv=val;best={u:tu,v}}}
+ return best}
+function soAIShooter(A,dt){const qd=()=>Math.abs(A.puck.s-A.puck.ts)<.05;const P=A.ai,sk=A.sk,dx=SO_GL-sk.x,dist=soLen(dx,sk.y),k=SO.st&&A.side===1?soDiff().cpu:1;let mx=0,my=0,a=false,b=false;
+ const tx=dist>30?60:SO_GL,ty=dist>30?P.lane:(P.plan==="wide"&&dist<20?P.wide*4.5:sk.y*.6);mx=tx-sk.x;my=ty-sk.y;const l=Math.hypot(mx,my)||1;mx/=l;my/=l;
+ if(P.plan==="snipe"||P.plan==="wide"){if(dist<(P.plan==="wide"?10:P.rel)){a=true;if(A.chg>=.35+.25*Math.random()||dist<6){a=false;A.aim=soBestSpot(A,.6/k)}}}
+ else if(P.plan==="fake"&&!P.faked){if(dist<P.rel){a=true;if(A.chg>.3){b=true;P.faked=true;P.plan="deke";P.rel=8}}}
+ else if(P.plan==="deke"){if(dist<P.rel&&P.dk<P.want&&A.t>P.next&&qd()){b=true;P.dk++;P.next=A.t+.28+Math.random()*.25;my+=-Math.sign(A.gl.y-sk.y||1)*.8}
+  if(P.dk>0||dist<P.rel+3){mx*=.55;my*=.55}
+  if((P.dk>=P.want&&A.t>P.next-.08&&qd())||dist<7.5){a=!(A.winding&&A.chg>.1);if(A.winding)A.aim=soBestSpot(A,.4/k)}}
+ return{mx,my,a,b}}
+
+// ---------- CPU goalie ----------
+function soAIGoalie(A,dt,assistOnly){const gl=A.gl,g=A.g,pos=soGA(g,1),rf=soGA(g,0),k=A.side===0?soDiff().cpu:1,pk=A.puck,dist=soLen(SO_GL-pk.x,pk.y);
+ // tracking lags behind the puck; worse positioning lags more (and bites harder on dekes)
+ const tau=Math.max(.06,(.34-.24*pos)/k);if(gl.lag>0)gl.lag-=dt;else gl.fy+=(pk.y-gl.fy)*Math.min(1,dt/tau);
+ gl.errT-=dt;if(gl.errT<=0){gl.errT=.5+Math.random()*.6;gl.err=soGauss()*(1.05-pos)*1.1/k}
+ const out=dist>34?4.2:dist>12?1.6+2.6*(dist-12)/22:Math.max(.6,1.6*(dist-4)/8),tgt=soAngle(pk.x,gl.fy+gl.bite+gl.err,dist,out);gl.bite*=Math.exp(-dt*3);
+ if(assistOnly)return tgt;
+ const sp=(gl.bf>.5?4.2:7+6*pos)*k;gl.x+=Math.max(-sp*dt,Math.min(sp*dt,tgt.x-gl.x));gl.y+=Math.max(-sp*dt,Math.min(sp*dt,tgt.y-gl.y));
+ // drop into the butterfly in close; a fake or a wind-up in the slot can make him go down early
+ if(!A.shot){const want=dist<(9+5*(1-pos))||(A.winding&&dist<16&&A.chg>.2&&Math.random()<dt*(1.6-pos));if(want)gl.want=1;else if(dist>14)gl.want=0}
+ // poke check when the puck is right on top of him
+ if(!A.shot&&gl.poke<0&&dist<9){const d=soLen(pk.x-gl.x,pk.y-gl.y);if(d<4.2&&Math.random()<dt*(.9+soGA(g,3))*k)soPoke(A)}}
+function soPoke(A){const gl=A.gl,ph=soR(A.p,"ph"),gph=soGA(A.g,3),d=soLen(A.puck.x-gl.x,A.puck.y-gl.y);if(d>4.6||A.shot)return;gl.poke=.35;
+ const pr=Math.max(.08,Math.min(.75,.5+(gph-ph)*.9-(d-2.5)*.15-(Math.abs(A.puck.s-A.puck.ts)>.1?.1:0)));
+ if(Math.random()<pr){A.puck.vx=-8;A.puck.vy=(Math.random()-.5)*14;soEndAtt(A,{goal:false,how:"Poke-checked!",part:"poke"})}else{gl.want=1;gl.bf=1;gl.dropT=.4;A.evt.push("Poke check misses!")}}
+
+// ---------- one step of the attempt ----------
+function soxStep(A,dt,inp){if(A.res)return soAfter(A,dt);A.t+=dt;const p=A.p,sk=A.sk,pk=A.puck,gl=A.gl;
+ // controls: the human's stick in world terms, or the AI
+ let C;if(A.you==="shooter"&&inp){const w=soToWorld(inp.x,inp.y);C={mx:w.x,my:w.y,a:inp.a,b:inp.b,ax:inp.x,ay:inp.y}}else C=A.ai?soAIShooter(A,dt):{mx:1,my:0};
+ if(!A.shot){
+  // skating: acceleration, top speed, and you must keep the puck moving forward
+  const vmax=21+13*soR(p,"spd"),acc=13+12*soR(p,"acc")+4*soR(p,"agi");
+  if(A.winding){sk.vx*=Math.exp(-dt*.5);sk.vy*=Math.exp(-dt*.9)}
+  else if(Math.hypot(C.mx,C.my)>.12){const dvx=C.mx*vmax-sk.vx,dvy=C.my*vmax-sk.vy,l=Math.hypot(dvx,dvy),m=Math.min(l,acc*dt);if(l>1e-6){sk.vx+=dvx/l*m;sk.vy+=dvy/l*m}}
+  else{sk.vx*=Math.exp(-dt*.15);sk.vy*=Math.exp(-dt*.6)}
+  const minV=sk.x<60?6:2;if(sk.vx<minV)sk.vx=Math.min(minV,sk.vx+acc*dt*1.5);
+  sk.x+=sk.vx*dt;sk.y+=sk.vy*dt;sk.y=Math.max(-38,Math.min(38,sk.y));
+  // the puck on his stick, forehand or backhand; dekes move it across
+  if(C.b&&!A.winding&&Math.abs(pk.s-pk.ts)<.3){const wide=Math.abs(C.my)>.5||Math.abs(C.ay||0)>.5;pk.ts=pk.ts>0?-(wide?1.5:1):(wide?1.5:1);A.dekes++;soDekeTell(A);
+   const spF=Math.hypot(sk.vx,sk.vy)/vmax,fum=Math.max(0,.13*spF*spF*(1.15-soR(p,"ph"))*(wide?1.6:1)*(A.dekes>2?1.5:1));if(Math.random()<fum){A.fumble=.25}}
+  const rate=5+7*soR(p,"ph");pk.s+=Math.max(-rate*dt,Math.min(rate*dt,pk.ts-pk.s));
+  const h=Math.atan2(sk.vy,sk.vx),fx=Math.cos(h),fy=Math.sin(h);pk.x=sk.x+fx*1.9-fy*pk.s*1.6;pk.y=sk.y+fy*1.9+fx*pk.s*1.6;pk.z=0;
+  if(A.fumble!=null){A.fumble-=dt;if(A.fumble<=0)return soEndAtt(A,{goal:false,how:"Loses the puck!",part:"fumble"})}
+  // winding up: power builds; the stick steers the aim dot instead of the skater (fake it with deke)
+  if(C.a&&!A.winding&&Math.abs(pk.s-pk.ts)<.35&&pk.x<SO_GL-.5){A.winding=true;A.chg=0;if(A.you==="shooter")A.aim={u:0,v:.45}}
+  if(A.winding){A.chg=Math.min(1,A.chg+dt*1.35);if(A.you==="shooter"&&inp){A.aim.u=Math.max(-1.3,Math.min(1.3,A.aim.u+inp.x*dt*2.6));A.aim.v=Math.max(0,Math.min(1.25,A.aim.v+inp.y*dt*2.2))}
+   if(C.b){A.winding=false;A.chg=0;A.fake++;soFakeTell(A)}else if(!C.a)soShoot(A)}
+  // goalie (yours, theirs, or the assist)
+  soGoalieStep(A,dt,inp);if(A.res)return;
+  // run out of room: past the goal line, or into the goalie
+  if(pk.x>SO_GL-.3&&!A.shot)return soEndAtt(A,{goal:false,how:"Runs out of room",part:"none"});
+  if(soLen(sk.x-gl.x,sk.y-gl.y)<2.6)return soEndAtt(A,{goal:false,how:"Runs into the goalie",part:"body"});
+  return}
+ // the shot in flight: blocked when it reaches the goalie's depth, otherwise in, wide or off the post
+ const S=A.shot;soGoalieStep(A,dt,inp);const ox=pk.x;pk.x+=S.vx*dt;pk.y+=S.vy*dt;pk.z=Math.max(0,S.z0+(pk.x-S.x0)*S.dz);
+ if(!S.past&&pk.x>=gl.x){S.past=true;const part=soCover(pk.y-gl.y,pk.z,gl,A.g);if(part){A.part=part;return soEndAtt(A,{goal:false,how:({pad:"Off the pad",glove:"Glove save",blocker:"Blocker save",chest:"Off the chest",body:"Square to it",stick:"Stick save"})[part],part})}}
+ if(pk.x>=SO_GL){const ay=Math.abs(pk.y);if(ay<SO_NW-.12&&pk.z<SO_NH-.12)return soEndAtt(A,{goal:true,how:soSpotName(A,pk.y,pk.z),part:"goal"});
+  if(ay<SO_NW+.15&&pk.z<SO_NH+.15){soSound("post");return soEndAtt(A,{goal:false,how:pk.z>SO_NH-.3?"Off the crossbar!":"Off the post!",part:"post"})}
+  return soEndAtt(A,{goal:false,how:pk.z>SO_NH?"Over the net":"Wide of the net",part:"miss"})}}
+function soSpotName(A,y,z){const gs=(A.g&&A.g.hand==="R")?1:-1,side=(y-A.gl.y)*gs>0?"glove side":"blocker side",d=Math.abs(y-A.gl.y);
+ if(d<.5&&z<.9&&A.gl.bf<=.5)return"Five-hole!";return(z>2.6?"Top shelf, ":z<1.1?"Low, ":"")+side+(d<1.1?" (squeaks through)":"")}
+function soShoot(A){const p=A.p,pk=A.puck,c=Math.max(.15,A.chg),back=pk.s*pk.fh<0;A.winding=false;
+ const mph=(44+40*soR(p,"wsp"))*(.62+.38*c)*(back?.78:1),sp=mph*1.467,spd=soLen(A.sk.vx,A.sk.vy)/34;
+ const err=(.14+.62*(1-soR(p,"wsa")))*(.55+.8*c)*(back?1.5:1)*(1+.35*spd)*(A.you==="shooter"?1:1/(A.side===1?soDiff().cpu:1));
+ const ty=-A.aim.u*SO_NW+soGauss()*err,tz=Math.max(0,A.aim.v*SO_NH+soGauss()*err*.8),dx=SO_GL-pk.x,dy=ty-pk.y,d=soLen(dx,dy);
+ A.shot={x0:pk.x,z0:.1,vx:sp*dx/d,vy:sp*dy/d,dz:(tz-.1)/dx,mph:Math.round(mph),back,ty,tz};A.chg=0;soSound("shot");
+ A.gl.react=Math.max(.06,(.24-.13*soGA(A.g,0))/(A.side===0?soDiff().cpu:1))} // CPU goalie reaction time
+function soDekeTell(A){const gl=A.gl,pos=soGA(A.g,1),dist=soLen(SO_GL-A.sk.x,A.sk.y);if(dist>22||A.you==="goalie")return;
+ // he reads a deke a beat late (longer for a weaker positional goalie and against better hands), more so in close
+ gl.lag=Math.max(gl.lag||0,(.1+.22*(1-pos)+.22*soR(A.p,"ph"))*(dist<14?1:.5)/(A.side===1?1:soDiff().cpu));
+ // a good deke in close can pull the goalie the wrong way
+ if(Math.random()<(.55-.4*pos+.35*soR(A.p,"ph"))*(dist<14?1:.5))gl.bite+=-(A.puck.ts-A.puck.s)*(1.2+1.6*soR(A.p,"ph"))*(1-pos*.5)}
+function soFakeTell(A){const gl=A.gl,dist=soLen(SO_GL-A.sk.x,A.sk.y);if(A.you==="goalie")return;if(dist<20&&Math.random()<.75-.5*soGA(A.g,1)+.3*soR(A.p,"ph")){gl.want=1;gl.bf=1;gl.dropT=.6;A.evt.push("He bites on the fake!")}}
+function soGoalieStep(A,dt,inp){const gl=A.gl,human=A.you==="goalie"&&inp;
+ if(human){const w=soToWorld(inp.x,inp.y),fly=!!A.shot,sp=(gl.bf>.5?4.6:8+5*soGA(A.g,1))*(fly?1.6:1),assist=soDiff().assist&&Math.hypot(w.x,w.y)<.15&&!fly;
+  if(assist){const t=soAIGoalie(A,dt,true);gl.x+=Math.max(-sp*dt,Math.min(sp*dt,t.x-gl.x));gl.y+=Math.max(-sp*dt,Math.min(sp*dt,t.y-gl.y))}
+  else{gl.x+=w.x*sp*dt;gl.y+=w.y*sp*dt}gl.want=inp.a?1:0;if(inp.b)soPoke(A)}
+ else if(A.shot){gl.react-=dt;if(gl.react<0){const S=A.shot,tt=Math.max(.001,(gl.x-A.puck.x)/Math.max(1,S.vx)),cy=A.puck.y+S.vy*tt,cz=A.puck.z+S.dz*S.vx*tt;
+  const sp=(3+5*soGA(A.g,0))*(A.side===0?soDiff().cpu:1)*(cz<1.3?1.4:1);gl.y+=Math.max(-sp*dt,Math.min(sp*dt,cy-gl.y));if(cz<1.3)gl.want=1}}
+ else soAIGoalie(A,dt);
+ gl.x=Math.max(SO_GL-7,Math.min(SO_GL-.4,gl.x));gl.y=Math.max(-5.5,Math.min(5.5,gl.y));gl.vyS+=(Math.abs(gl.y-gl.py)/dt-gl.vyS)*Math.min(1,dt*8);gl.py=gl.y;
+ if(gl.dropT>0)gl.dropT-=dt;const want=gl.dropT>0?1:gl.want;gl.bf+=Math.max(-dt*3.5,Math.min(dt*4.6,want-gl.bf));if(gl.poke>0)gl.poke-=dt}
+function soEndAtt(A,res){if(A.res)return;A.res=res;A.resT=0;const S=SO.st;if(!S)return;
+ S.att.push({side:A.side,p:A.p,goal:res.goal,how:res.how,mph:A.shot&&A.shot.mph});S.n[A.side]++;if(res.goal)S.sc[A.side]++;
+ soSound(res.goal?"goal":"save");SO.phase="result";SO.res=1.8;soBanner(A);soHud()}
+function soAfter(A,dt){const pk=A.puck;A.resT+=dt;if(A.shot&&A.res&&!A.res.goal&&A.res.part!=="miss"&&A.res.part!=="post"&&A.resT<.05){A.shot.vx*=-.25;A.shot.vy=(Math.random()-.5)*20;A.shot.dz=0}
+ if(A.shot){pk.x=Math.min(SO_GL+2.6,pk.x+A.shot.vx*dt*Math.exp(-A.resT*3));pk.y+=A.shot.vy*dt*Math.exp(-A.resT*3);if(A.res.goal)pk.z=Math.max(0,pk.z-dt*3)}
+ else if(pk.vx!=null){pk.x+=pk.vx*dt*Math.exp(-A.resT*2);pk.y+=pk.vy*dt*Math.exp(-A.resT*2)}
+ A.sk.x+=A.sk.vx*dt*.5;A.sk.y+=A.sk.vy*dt*.5;A.sk.vx*=Math.exp(-dt*2);A.sk.vy*=Math.exp(-dt*2);A.sk.x=Math.min(A.sk.x,SO_GL+8)}
+function soBanner(A){const b=$("soBan"),r=A.res,mine=A.side===0;b.className="so-ban "+(r.goal?(mine?"good":"bad"):(mine?"bad":"good"));
+ b.replaceChildren(el("div","so-bh",r.goal?"GOAL!":r.part==="miss"||r.part==="post"?"NO GOAL":r.part==="poke"||r.part==="fumble"||r.part==="none"||r.part==="body"?"NO GOAL":"SAVE!"),
+  el("div","",`${A.p.name}: ${r.how}`),...(A.shot?[el("div","aw-line",`${A.shot.back?"Backhand":"Wrist shot"} · ${A.shot.mph} mph`)]:[]),...(A.evt.length?[el("div","aw-line",A.evt[A.evt.length-1])]:[]));b.hidden=false}
+function soNextAfterResult(){const S=SO.st;$("soBan").hidden=true;SO.A=null;S.next=1-S.cur.side;
+ // the second shooter of a round always follows the first; a new round starts with the side that shot first
+ if(S.n[0]===S.n[1])S.next=S.first;soPre()}
+function soEnd(){const S=SO.st;SO.phase="end";S.winner=S.sc[0]>S.sc[1]?0:1;soHud();const card=$("soCard"),won=S.winner===0;
+ const rows=S.att.map((a,i)=>el("tr","",el("td","",String(Math.floor(i/2)+1)),el("td","",SO.teams[a.side].short||SO.teams[a.side].name),el("td","",a.p.name),el("td",a.goal?"so-g":"",a.goal?"Goal":"No"),el("td","aw-line",a.how)));
+ const again=el("button","primary","Rematch"),setup=el("button","","New shootout"),menu=el("button","","Main menu");
+ again.onclick=()=>{$("soCard").hidden=true;soStart()};setup.onclick=()=>{soStopLoop();soSetup()};menu.onclick=soClose;
+ const mine=S.att.filter(a=>a.side===0),saves=S.att.filter(a=>a.side===1&&!a.goal).length;
+ card.replaceChildren(el("div","so-ch",won?"You win the shootout!":"They win the shootout"),el("div","so-final",soTag(SO.teams[0]),el("b","",`${S.sc[0]} – ${S.sc[1]}`),soTag(SO.teams[1])),
+  el("div","aw-line",`Your shooters: ${mine.filter(a=>a.goal).length} for ${mine.length}`+(SO.cfg.goalie==="you"?` · You stopped ${saves} of ${S.att.length-mine.length}`:"")),
+  el("div","so-tbl",el("table","",el("tbody","",...rows))),el("div","pe-buttons",menu,setup,again));card.hidden=false;soSound("horn")}
+
+// ---------- loop ----------
+function soStartLoop(){if(SO.raf)return;SO.last=performance.now();const f=now=>{SO.raf=requestAnimationFrame(f);let real=Math.min(.05,(now-SO.last)/1000);SO.last=now;soFrame(real)};SO.raf=requestAnimationFrame(f)}
+function soStopLoop(){if(SO.raf)cancelAnimationFrame(SO.raf);SO.raf=0}
+function soFrame(real){if(!SO.on)return;const inp=soInput(),A=SO.A;
+ if(A&&(SO.phase==="run"||SO.phase==="result")){let sc=1;if(A.shot&&!A.res&&A.you==="goalie")sc=soDiff().slow;if(A.res)sc=.7;
+  let t=real*sc;while(t>1e-6){const dt=Math.min(1/120,t);t-=dt;soxStep(A,dt,inp)}
+  if(SO.phase==="result"){SO.res-=real;if(SO.res<=0){SO.phase="pre";soNextAfterResult()}}}
+ soDraw()}
+function soResize(){const cv=$("soCv");if(!cv)return;const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";SO.dpr=d}
+addEventListener("resize",()=>{if(SO.on)soResize()});
+
+// ---------- drawing ----------
+function soDraw(){const cv=$("soCv");if(!cv)return;const g=cv.getContext("2d"),W=cv.width,H=cv.height,d=SO.dpr||1,A=SO.A,por=soPortrait();
+ const long=por?H:W,short=por?W:H,k=Math.min(short/(short<520?50:60),long/(short<520?96:104));
+ const fx=A?(A.res?Math.max(A.sk.x,A.puck.x):A.sk.x):0,fy=A?A.sk.y*.5:0,half=long/2/k,cx=Math.max(half-12,Math.min(103-half,fx+half*.55)),hs=short/2/k,cy=Math.max(-42.5+hs-2,Math.min(42.5-hs+2,fy));
+ g.setTransform(1,0,0,1,0,0);g.fillStyle="#0c141c";g.fillRect(0,0,W,H);
+ if(por)g.setTransform(0,-k,-k,0,W/2+cy*k,H/2+cx*k);else g.setTransform(k,0,0,-k,W/2-cx*k,H/2+cy*k);
+ // ice, boards and markings
+ g.fillStyle="#eef4f8";g.beginPath();g.moveTo(-60,-42.5);g.lineTo(72,-42.5);g.arcTo(100,-42.5,100,0,28);g.arcTo(100,42.5,72,42.5,28);g.lineTo(-60,42.5);g.closePath();g.fill();
+ g.lineWidth=.8;g.strokeStyle="#9fb0bf";g.stroke();
+ const line=(x,w,c)=>{g.fillStyle=c;g.fillRect(x-w/2,-42.5,w,85)};line(0,1,"#d0303f");line(25,1,"#2a5bd7");line(-25,1,"#2a5bd7");
+ g.save();g.beginPath();g.moveTo(-60,-42.5);g.lineTo(72,-42.5);g.arcTo(100,-42.5,100,0,28);g.arcTo(100,42.5,72,42.5,28);g.lineTo(-60,42.5);g.closePath();g.clip();line(SO_GL,.17,"#d0303f");g.restore();
+ g.strokeStyle="#2a5bd7";g.lineWidth=.17;g.beginPath();g.arc(0,0,15,0,7);g.stroke();g.fillStyle="#2a5bd7";g.beginPath();g.arc(0,0,.5,0,7);g.fill();
+ g.strokeStyle="#d0303f";[[69,22],[69,-22]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,15,0,7);g.stroke();g.fillStyle="#d0303f";g.beginPath();g.arc(x,y,1,0,7);g.fill()});
+ g.fillStyle="#d0303f";[[20,22],[20,-22]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,1,0,7);g.fill()});
+ g.fillStyle="rgba(80,150,230,.35)";g.beginPath();g.moveTo(SO_GL,-4);g.lineTo(SO_GL-4.5,-4);g.arc(SO_GL-4.5,0,4,-Math.PI/2,Math.PI/2,true);g.lineTo(SO_GL,4);g.closePath();g.fill();g.strokeStyle="#d0303f";g.lineWidth=.17;g.stroke();
+ // net
+ g.fillStyle="rgba(255,255,255,.9)";g.fillRect(SO_GL,-3,3.3,6);g.strokeStyle="#bcc6cf";g.lineWidth=.08;for(let i=1;i<6;i++){g.beginPath();g.moveTo(SO_GL,-3+i);g.lineTo(SO_GL+3.3,-3+i);g.stroke()}
+ g.strokeStyle="#d0303f";g.lineWidth=.3;g.beginPath();g.moveTo(SO_GL,-3);g.lineTo(SO_GL+3.3,-3);g.lineTo(SO_GL+3.3,3);g.lineTo(SO_GL,3);g.stroke();
+ if(A){const T=SO.teams,sc=T[A.side].col,gc=T[1-A.side].col,gl=A.gl;
+  // goalie: wider and lower in the butterfly
+  g.save();g.translate(gl.x,gl.y);const bw=1.5+1.3*gl.bf;g.fillStyle="rgba(0,0,0,.15)";g.beginPath();g.ellipse(.2,0,1.3,bw+.3,0,0,7);g.fill();
+  g.fillStyle="#f4f4f4";g.strokeStyle="#333";g.lineWidth=.12;g.fillRect(-.6,-bw,1.1,.75);g.strokeRect(-.6,-bw,1.1,.75);g.fillRect(-.6,bw-.75,1.1,.75);g.strokeRect(-.6,bw-.75,1.1,.75);
+  g.fillStyle=gc;g.beginPath();g.ellipse(0,0,1,1.15,0,0,7);g.fill();g.stroke();const gs=(A.g&&A.g.hand==="R")?1:-1;
+  g.fillStyle="#7a5b2e";g.beginPath();g.arc(-.4,gs*1.55,.55,0,7);g.fill();g.fillStyle="#fff";g.fillRect(-.7,-gs*1.9,.5,.8);
+  if(gl.poke>0){g.strokeStyle="#5a3b18";g.lineWidth=.25;g.beginPath();g.moveTo(-.3,-gs*1.2);g.lineTo(-4.2,-gs*.6);g.stroke()}
+  g.restore();
+  // shooter
+  const sk=A.sk,h=Math.atan2(sk.vy,sk.vx);g.save();g.translate(sk.x,sk.y);g.rotate(h);g.fillStyle="rgba(0,0,0,.15)";g.beginPath();g.ellipse(-.3,0,1.3,1.6,0,0,7);g.fill();
+  g.strokeStyle="#5a3b18";g.lineWidth=.22;g.beginPath();g.moveTo(.2,A.puck.fh*.6);const pl=A.res?{x:1.9,y:A.puck.s*1.6}:{x:1.9,y:A.puck.s*1.6};g.lineTo(pl.x-.3,pl.y);g.stroke();
+  g.fillStyle=sc;g.strokeStyle=T[A.side].col2||"#fff";g.lineWidth=.22;g.beginPath();g.ellipse(0,0,1.05,1.35,0,0,7);g.fill();g.stroke();g.fillStyle="#222";g.beginPath();g.arc(.15,0,.55,0,7);g.fill();g.restore();
+  // puck (with a shadow when it's in the air)
+  const pk=A.puck;if(pk.z>.05){g.fillStyle="rgba(0,0,0,.25)";g.beginPath();g.arc(pk.x,pk.y,.45,0,7);g.fill()}
+  g.fillStyle="#111";g.beginPath();g.arc(pk.x-pk.z*.25,pk.y+pk.z*.15,.42+pk.z*.06,0,7);g.fill();
+  // labels in screen space
+  g.setTransform(1,0,0,1,0,0);const scr=(x,y)=>por?[W/2-(y-cy)*k,H/2-(x-cx)*k]:[W/2+(x-cx)*k,H/2-(y-cy)*k];
+  g.font=`600 ${12*d}px system-ui`;g.textAlign="center";const[sx,sy]=scr(sk.x,sk.y);g.fillStyle="rgba(10,20,30,.75)";const nm=A.p.name.split(" ").slice(-1)[0];const tw=g.measureText(nm).width+10*d;g.fillRect(sx-tw/2,sy-34*d,tw,17*d);g.fillStyle="#fff";g.fillText(nm,sx,sy-21*d);
+  if(A.winding&&A.you!=="goalie"){g.fillStyle="rgba(255,255,255,.85)";g.fillRect(sx-22*d,sy+18*d,44*d,6*d);g.fillStyle=A.chg>.75?"#e0533f":"#2f9e6e";g.fillRect(sx-22*d,sy+18*d,44*d*A.chg,6*d)}}
+ soNetView()}
+// The net from the shooter's eyes: the goalie's shape where he blocks it (projected from the puck), and the aim dot while winding up.
+function soNetView(){const c=$("soNet"),A=SO.A;if(!c)return;const show=A&&A.you==="shooter"&&!A.res&&!A.shot;c.hidden=!show;if(!show)return;
+ const g=c.getContext("2d"),W=c.width,H=c.height,mx=24,mw=W-2*mx,top=18,mh=mw*SO_NH/(2*SO_NW),bot=top+mh;g.clearRect(0,0,W,H);
+ g.fillStyle="rgba(12,20,28,.8)";g.fillRect(0,0,W,H);g.fillStyle="#eef4f8";g.fillRect(mx,top,mw,mh);
+ const px=A.puck.x,py=A.puck.y,gl=A.gl,f=(gl.x-px)/Math.max(.5,SO_GL-px);
+ // sample the coverage at the goal line: for each spot, would a puck aimed there be blocked?
+ const N=36,M=24;g.fillStyle=SO.teams[1-A.side].col;g.globalAlpha=.85;
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const u=-1+(i+.5)/N*2,v=(j+.5)/M,ty=-u*SO_NW,tz=v*SO_NH,cy=py+(ty-py)*f,cz=.1+(tz-.1)*f;
+  if(soCover(cy-gl.y,cz,gl,A.g))g.fillRect(mx+(i/N)*mw,bot-((j+1)/M)*mh,mw/N+.5,mh/M+.5)}
+ g.globalAlpha=1;g.strokeStyle="#d0303f";g.lineWidth=5;g.beginPath();g.moveTo(mx,bot);g.lineTo(mx,top);g.lineTo(mx+mw,top);g.lineTo(mx+mw,bot);g.stroke();
+ g.fillStyle="#9fb0bf";g.fillRect(0,bot,W,3);g.font="600 11px system-ui";g.fillStyle="#cfd8e0";g.textAlign="left";g.fillText("NET VIEW",6,12);
+ if(A.winding){const x=mx+(A.aim.u+1)/2*mw,y=bot-A.aim.v*mh,r=6+A.chg*10*(1.2-soR(A.p,"wsa"));g.strokeStyle="#ffcf33";g.lineWidth=2.5;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.beginPath();g.arc(x,y,2.5,0,7);g.fillStyle="#ffcf33";g.fill()}
+ else{g.textAlign="center";g.fillStyle="#cfd8e0";g.fillText("hold "+(matchMedia("(pointer:coarse)").matches?"SHOOT":"Space")+" to aim",W/2,H-8)}}
+
+// ---------- sound ----------
+function soSound(n){try{if(typeof cfg==="function"&&league&&!cfg().sfx)return;const C=SO.ac||(SO.ac=new(window.AudioContext||window.webkitAudioContext)()),t=C.currentTime,o=C.createOscillator(),v=C.createGain();o.connect(v);v.connect(C.destination);
+ const S={shot:[180,.12,"triangle",.25],post:[1650,.35,"sine",.2],save:[140,.1,"square",.08],goal:[220,.9,"sawtooth",.12],horn:[180,1.2,"sawtooth",.1]}[n];if(!S)return;
+ o.type=S[2];o.frequency.setValueAtTime(S[0],t);if(n==="shot")o.frequency.exponentialRampToValueAtTime(60,t+S[1]);v.gain.setValueAtTime(S[3],t);v.gain.exponentialRampToValueAtTime(.001,t+S[1]);o.start(t);o.stop(t+S[1]+.02)}catch(e){}}
+
+// ---------- headless sampling (tests and tuning) ----------
+// Plays n attempts with CPU shooters against a CPU goalie, or with a scripted "you" (bot(A,inp) fills inp each step).
+function soSample(n,opt){opt=opt||{};const T=SO.teams||[soNatTeam("CAN"),soNatTeam("USA")],out={n:0,g:0,how:{}};
+ for(let i=0;i<n;i++){const p=opt.p||pick(soShooters(T[0]).slice(0,6)),g=opt.g||soGoalie(T[1]);const A=soNewAtt(p,g,opt.side??1,opt.bot?"shooter":null);
+  const st=SO.st;SO.st=null;let k=0;while(!A.res&&k++<4000){const inp={x:0,y:0,a:false,b:false};if(opt.bot)opt.bot(A,inp);soxStep(A,1/120,opt.bot?inp:null)}SO.st=st;
+  out.n++;if(A.res&&A.res.goal)out.g++;const h=A.res?A.res.part:"timeout";out.how[h]=(out.how[h]||0)+1}
+ out.pct=out.g/out.n;return out}
+
+// ================= v65: role-based play calls + sim to my next call =================
+// Career assistants call the plays their job covers while live coaching: the offensive assistant gets the power play,
+// offensive-zone faceoff plays and the 6-on-5 setup; the defensive assistant gets the penalty kill and defensive-zone
+// faceoff plays. Everything else stays with the head coach (the staff, in the game). Head coaches and owner mode are unchanged.
+const SP_OFF={oz:1,pp:1,ea:1},SP_DEF={dz:1,pk:1};
+function spRoleCovers(k){if(!isCareer())return true;if(igCanCall())return true;return SP_OFF[k]?canSp("pp"):SP_DEF[k]?canSp("pk"):false}
+const spAsst=()=>isCareer()&&!igCanCall()&&(canSp("pp")||canSp("pk"));
+{const sm=spMine;spMine=function(){const r=sm();if(r>=0)return r;const I=LV&&LV.ig;return I&&I.me>=0&&!I.auto&&!LV.headless&&spMode()>0&&spAsst()?I.me:-1}}
+// A play outside your role: the staff calls it, exactly as it would have.
+{const so=spOpen;spOpen=function(si,k,extra){if(spRoleCovers(k))return so(si,k,extra);const S=spS();if(!S)return;const id=spPick(si,k);
+ if(k==="oz"||k==="dz")S.cur[si]={id,k,staff:true,mine:true};else{S.form[si][k]=id;spFeedForm(si,k,id,true)}}}
+
+// ---- Sim to my next call ----
+// Plays on at top speed (drawn, not headless, so every prompt still fires) until something needs your decision:
+// a key-moment or intermission prompt, a set-play card, a penalty card, a goal you can challenge, or the final.
+function mcCan(){const I=LV&&LV.ig;if(!I||I.me<0||LV.final||LV.so||(LV.L&&LV.L.allstar))return false;try{return igManual(I.me)||spMine()>=0}catch(e){return false}}
+function mcWaiting(){const S=typeof spS==="function"?spS():null,I=LV.ig;return!$("lvAsk").hidden||!!(S&&S.card)||!!(LV.goal&&LV.goal.left>60)||!!(I&&I.chal)||LV.final||!!LV.so}
+function mcStop(){if(!LV)return;LV.ffc=false;mcBtn()}
+function mcGo(){if(!LV||LV.final)return;if(LV.ffc)return mcStop();if(!mcCan())return;LV.ffc=true;LV.ffc0=LV.t;
+ if(!LV.run&&$("lvAsk").hidden){LV.run=true;$("lvPlay").textContent="Pause"}mcBtn()}
+function mcRun(){const t0=performance.now();let n=0;
+ while(performance.now()-t0<14&&n++<400){if(mcWaiting())return mcStop();
+  if(LV.goal){endGoal();continue}if(LV.injc){endInj();continue}if(LV.fight){endFight();continue}if(LV.hold>0)LV.hold=0;
+  if(LV.L.done){mcStop();return}if(!LV.run)return mcStop();tick(.25)}}
+function mcBtn(){const b=$("lvMyCall");if(!b||!LV)return;const can=mcCan(),txt=LV.ffc?"■ Stop":mPhone()?"⏭ My call":"⏭ My next call";
+ if(b.hidden!==!can)b.hidden=!can;if(b.textContent!==txt)b.textContent=txt;b.classList.toggle("mc-on",!!LV.ffc)}
+{const ll=liveLoop;liveLoop=function(now,me){if(LV&&LV===me){if(LV.ffc&&!LV.final)mcRun();if(!me.mcT||now-me.mcT>300){me.mcT=now;mcBtn()}}return ll(now,me)}}
+{const p0=play;play=function(n){if(LV&&LV.ffc)return;return p0(n)}}
+// Skipping ahead with the other buttons ends this too.
+{const ru=runUntil;runUntil=function(stop){if(LV)LV.ffc=false;return ru(stop)}}
+{const c=document.querySelector("#live .lv-ctrl"),k=$("lvKeyMo");if(c&&!$("lvMyCall")){const b=el("button","mc-btn","⏭ My next call");b.id="lvMyCall";b.hidden=true;
+ b.title="Play on at top speed until the next decision that's yours to make: a set play, a penalty, a key moment, an intermission or a goal you could challenge";b.onclick=mcGo;
+ if(k)k.before(b);else c.prepend(b)}}
+
+// ---- Injured players in your lineup: never a dead end ----
+// Simming (and "Watch my next game") stops while an injured player is in your lineup. If you don't set the lines
+// (an assistant in a coach career), the head coach handles it and the sim goes on. And for anyone: after "Auto-set
+// best lines", a player the auto lines couldn't replace (no healthy player for his spot) no longer blocks the sim.
+const injRaw=injuredInLineup;
+injuredInLineup=function(){if(!league||!league.teams[league.me])return[];let bad=injRaw();if(!bad.length){if(league.injOk)delete league.injOk;return bad}
+ if(isCareer()&&!canLinesNow()){onMajor(()=>autoLines(myT()));return[]}
+ const ok=league.injOk||[];return bad.filter(p=>!ok.includes(p.id))};
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v64 (d87de2b994)";
+window.GAME_BUILD="v65 (abf24ae610)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
