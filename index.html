@@ -6788,7 +6788,7 @@ try{OLY_CFG["In-game coaching"].push("keyPrompts");OLY_KEYS.push("keyPrompts");D
 // Your own record as a coach lives in league.cx: XP, level, perks, and stats by season.
 const CX=()=>{const c=league.cx=league.cx||{xp:0,lvl:1,pts:0,perks:[],seasons:{}};return c};
 const cxSeason=()=>{const c=CX(),y=seasonYear(),s=c.seasons[y]=c.seasons[y]||{gp:0,w:0,l:0,calls:0,good:0,bad:0,grades:[],to:[0,0],pull:[0,0,0],chal:[0,0],chg:[0,0],sub:[0,0],tac:[0,0]};return s};
-const cxOn=()=>!!(LV&&LV.ig&&LV.ig.me>=0&&igManual(LV.ig.me)&&!LV.L.allstar);
+const cxOn=()=>!!(LV&&LV.ig&&LV.ig.me>=0&&(igManual(LV.ig.me)||(typeof spAsst==="function"&&spAsst()&&!LV.ig.auto&&!LV.headless))&&!LV.L.allstar);
 const PERKS={tm:["⏱️ Timeout master","Your timeouts give 15 more energy and the boost lasts 30 seconds longer."],bb:["🔁 Bench boss","A called line change comes off faster, and the new group jumps on with 5 extra energy."],
  mot:["🔥 Motivator","Trailing in the 3rd, your team plays 2% better."],st:["🎯 Special teams guru","Your power play and penalty kill play 2% better."],
  cls:["🧊 Closer","Protecting a lead in the last 3 minutes, your team plays 2% better."],fs:["⚡ Fast starts","Your team plays 2% better in the first 5 minutes of every period."]};
@@ -6846,7 +6846,7 @@ function cxShow(R){const box=$("lvAsk");if(!box)return;{const bi=$("bcIntro");if
   ...(R.star?[el("p","cx-star",`⭐ Coaching star: ${R.star.label} (${R.star.res.txt})`)]:[]),
   ...(R.good.length?[el("h4","","Best calls"),el("ul","cx-list cx-good",...R.good.slice(0,3).map(item))]:[]),
   ...(R.bad.length?[el("h4","","Calls that backfired"),el("ul","cx-list cx-bad",...R.bad.slice(0,3).map(item))]:[]),
-  ...(!R.C.length?[el("p","aw-line","No calls of yours were judged this game. Timeouts, line changes, substitutions, tactics, goalie moves and challenges all count.")]:[]),
+  ...(!R.C.length?[el("p","aw-line",(typeof spAsst==="function"&&spAsst()?"No calls of yours were judged this game. As an assistant, your set plays and your unit's setups count (turn on set plays in Settings to call them).":"No calls of yours were judged this game. Timeouts, line changes, substitutions, tactics, goalie moves and challenges all count."))]:[]),
   el("div","cx-xp",el("b","",`+${R.xp} XP`),` · Coaching level ${c.lvl}`+(c.lvl<10?` · ${c.xp}/${cxNeed(c.lvl)} to next`:" (max)")+(R.lvlUp?" · 🎉 Level up! Pick a perk in the Coaching tab.":"")),
   el("div","pe-buttons",close))));box.hidden=false}
 {const f=finish;finish=function(){const was=LV&&LV.final;f();try{if(!was&&LV&&LV.final&&LV.ig)cxFinish()}catch(e){console.warn(e)}}}
@@ -8137,7 +8137,7 @@ function cxBoxCard(b){const c=b&&b.coach;if(!c)return null;const item=x=>el("li"
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v67 (2be7cccbf5)";
+window.GAME_BUILD="v67 (7e702ff1eb)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
