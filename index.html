@@ -1233,6 +1233,7 @@ body.so-open{overflow:hidden}
 
 /* ---- v66: coaching report card in the box score ---- */
 .cx-box{margin:10px 0}.cx-box h5{margin:10px 0 4px;font-size:13px}.cx-box .cx-top{display:flex;gap:14px;align-items:center}
+.cx-unit{margin:6px 0;font-weight:600}
 </style>
 </head>
 <body>
@@ -6824,14 +6825,14 @@ function cxPerks(){if(!cxOn()||!league.cx||!league.cx.perks.length)return;const 
 // Bench boss: the new group comes on with a bit more energy.
 {const al=applyLine;applyLine=function(si,from){const st=LV.line&&LV.line[si],before=st?new Set([...st.f,...st.d]):null;const r=al(si,from);try{if(LV.chgF&&LV.chgF[si]&&LV.chgF[si].bb&&st)[...st.f,...st.d].forEach(p=>{if(p&&!before.has(p))LV.en.set(p,Math.min(100,enOf(p)+5))})}catch(e){}return r}}
 // ---------- The report card ----------
-function cxReport(){const L=LV.L,me=LV.ig.me,won=(me===0?L.x>L.y:L.y>L.x),C=(LV.cx||[]).filter(c=>c.res);
- const good=C.filter(c=>c.res.good>0),bad=C.filter(c=>c.res.good<0),diff=me===0?L.x-L.y:L.y-L.x;
+function cxReport(){const L=LV.L,me=LV.ig.me,won=(me===0?L.x>L.y:L.y>L.x),C=(LV.cx||[]).filter(c=>c.res&&c.kind!=="form"&&cxMine(c));
+ const good=C.filter(c=>c.res.good>0).sort((a,b)=>cxVal(b)-cxVal(a)),bad=C.filter(c=>c.res.good<0).sort((a,b)=>cxVal(a)-cxVal(b)),diff=me===0?L.x-L.y:L.y-L.x,asst=typeof spAsst==="function"&&spAsst();
  const evs=L.ev.filter(e=>e.type==="goal"),trailed=(()=>{let a=0,b=0,m=0;evs.forEach(e=>{if(e.side===me)a++;else b++;m=Math.max(m,b-a)});return m})();
- let score=70+7*good.length-7*bad.length+(won?8:L.ot||L.so?-1:-5)+(won&&trailed>=2?8:won&&trailed===1?3:0);score=Math.max(35,Math.min(100,score));
+ let score=Math.round(70+7*C.reduce((a,c)=>a+cxVal(c),0)+(asst?(won?3:L.ot||L.so?0:-2):(won?8:L.ot||L.so?-1:-5)+(won&&trailed>=2?8:won&&trailed===1?3:0)));score=Math.max(35,Math.min(100,score));
  const grade=score>=93?"A+":score>=88?"A":score>=82?"B+":score>=76?"B":score>=70?"C+":score>=64?"C":score>=56?"D":"F";
- const star=good.find(c=>c.res.gf>0&&(c.kind==="pull"||c.kind==="to"||c.kind==="chg"||c.kind==="tac"));
+ const star=good.find(c=>c.res.gf>0&&(c.kind==="pull"||c.kind==="to"||c.kind==="chg"||c.kind==="tac"))||(good[0]&&cxVal(good[0])>=1?good[0]:null);
  const xp=({"A+":45,A:40,"B+":34,B:30,"C+":24,C:20,D:12,F:6}[grade])+5*good.length+(won?10:0);
- return{grade,score,good,bad,C,won,trailed,star,xp}}
+ return{grade,score,good,bad,C,won,trailed,star,xp,unit:cxUnit(C),asst}}
 function cxFinish(){if(!cxOn())return;try{cxWatch()}catch(e){}const R=cxReport(),S=cxSeason(),c=CX();
  S.gp++;R.won?S.w++:S.l++;S.calls+=R.C.length;S.good+=R.good.length;S.bad+=R.bad.length;S.grades.push(R.score);
  R.C.forEach(x=>{const k={to:"to",pull:null,chal:"chal",chg:"chg",sub:"sub",tac:"tac",swap:null}[x.kind];if(k&&S[k])S[k][x.res.good>0?0:1]+=x.res.good!==0?1:0});
@@ -6843,7 +6844,7 @@ function cxShow(R){const box=$("lvAsk");if(!box)return;{const bi=$("bcIntro");if
  const close=el("button","primary","Done");close.onclick=()=>{box.hidden=true};
  box.replaceChildren(el("div","lv-goal ig-ask cx-card",el("div","lv-goal-info",el("small","kp-tag","COACH'S REPORT CARD"),
   el("div","cx-top",el("div","cx-grade g-"+R.grade[0],R.grade),el("div","",el("b","",R.won?"Win":"Loss"),el("div","aw-line",`${R.C.length} call${R.C.length===1?"":"s"} judged · ${R.good.length} paid off · ${R.bad.length} backfired${R.trailed>=2&&R.won?` · came back from ${R.trailed} down`:""}`))),
-  ...(R.star?[el("p","cx-star",`⭐ Coaching star: ${R.star.label} (${R.star.res.txt})`)]:[]),
+  ...(R.unit?[el("p","cx-unit",(R.asst?"Your unit: ":"")+R.unit)]:[]),...(R.star?[el("p","cx-star",`⭐ Coaching star: ${R.star.label} (${R.star.res.txt})`)]:[]),
   ...(R.good.length?[el("h4","","Best calls"),el("ul","cx-list cx-good",...R.good.slice(0,3).map(item))]:[]),
   ...(R.bad.length?[el("h4","","Calls that backfired"),el("ul","cx-list cx-bad",...R.bad.slice(0,3).map(item))]:[]),
   ...(!R.C.length?[el("p","aw-line",(typeof spAsst==="function"&&spAsst()?"No calls of yours were judged this game. As an assistant, your set plays and your unit's setups count (turn on set plays in Settings to call them).":"No calls of yours were judged this game. Timeouts, line changes, substitutions, tactics, goalie moves and challenges all count."))]:[]),
@@ -7108,8 +7109,8 @@ const spEA=si=>!!(LV.pulled&&LV.pulled[si]);
  [0,1].forEach(j=>{const P=pl[j];if(!P)return;S.used[j][P.id]=(S.used[j][P.id]||0)+1;spStat(j,P.id,"n");if(j===si)spStat(j,P.id,"w")});
  // a tie-up: their center loses it but nobody gets it clean
  if(pl[lo]&&pl[lo].id==="tie"&&Math.random()<.5){LV.face=null;LV.poss=lo;Object.assign(LV.pk,{x:ctr.x,y:ctr.y,vx:(Math.random()-.5)*10,vy:(Math.random()-.5)*10,owner:null,pass:null});
-  spResult(lo,pl[lo],{good:1,txt:"Tied it up, their play never started"});if(pl[si])spResult(si,pl[si],{good:-1,txt:"Draw tied up"});return}
- if(pl[lo])spResult(lo,pl[lo],{good:pl[lo].id==="tie"?0:-1,txt:"Lost the draw"});
+  spResult(lo,pl[lo],{good:1,txt:"Tied it up, their play never started"});if(pl[si])spResult(si,pl[si],{good:0,txt:"Won the draw, but they tied it up"});return}
+ if(pl[lo])spLost(lo,pl[lo]);
  const P=pl[si];if(!P)return spDefaultWin(si,ctr);
  const read=Math.random()<spReadP(si,P.id);LV.face=null;LV.poss=si;touch(ctr);Object.assign(LV.pk,{x:ctr.x,y:ctr.y});
  const R={si,id:P.id,k:P.k,P,t0:LV.t,age:0,ev0:LV.L.ev.length,read,mul:spMul(spFit(si,P.k,P.id).v),routes:new Map(),done:false};S.run=R;
@@ -7161,21 +7162,21 @@ function spDefaultWin(si,ctr){LV.face=null;LV.poss=si;touch(ctr);Object.assign(L
    const shape=f==="umb"?(q.r>40?1.25:1):f==="o131"?(LV.t-(d.recvT??-9)<.8?1.2:q.r<25?1.1:1):(q.r<20?1.2:1);q.rate*=m*shape;q.xg*=Math.sqrt(m)}
   if(spEA(si)&&fx>BLUE){const f=S.form[si].ea,m=spMul(spFit(si,"ea",f).v),shape=f==="crash6"?(q.r<22?1.3:.85):f==="point6"?(q.r>40?1.3:.95):(q.r<25?1.15:1);q.rate*=m*shape}}catch(e){}return q}}
 // ---- results ----
-function spResult(si,P,res){const S=spS();if(!S)return;if(P&&P.mine&&!P.staff)spCx(`Play: ${spName(P.k,P.id)}`,res,"play");if(P&&P.mine&&!LV.headless&&P.staff&&res&&res.good)try{igToast(`${res.good>0?"✅":"❌"} ${spName(P.k,P.id)}: ${res.txt}`)}catch(e){}
+function spResult(si,P,res){const S=spS();if(!S)return;if(P&&P.mine&&!P.staff)spCx(`Play: ${spName(P.k,P.id)}`,res,"play",P.k);if(P&&P.mine&&!LV.headless&&P.staff&&res&&res.good)try{igToast(`${res.good>0?"✅":"❌"} ${spName(P.k,P.id)}: ${res.txt}`)}catch(e){}
  (S.log=S.log||[]).push({si,id:P&&P.id,k:P&&P.k,res,t:LV.t})}
-function spCx(label,res,kind){try{if(!cxOn())return;const c={kind:kind||"play",label,t:LV.t,win:1e9,ev0:LV.L.ev.length,res:res||null};if(!res)c.res={good:0,txt:"Set"};(LV.cx=LV.cx||[]).push(c);if(res)cxVerdictToast(c)}catch(e){}}
+function spCx(label,res,kind,z){try{if(!cxOn()&&!cxOnSkip())return;const c={kind:kind||"play",z,label,t:LV.t,win:1e9,ev0:LV.L.ev.length,res:res||null};if(!res)c.res={good:0,txt:"Set"};(LV.cx=LV.cx||[]).push(c);if(res)cxVerdictToast(c)}catch(e){}}
 function spEval(){const S=spS();if(!S)return;const L=LV.L,R=S.run;
  if(R&&!R.done){const evs=L.ev.slice(R.ev0),mine=evs.filter(e=>e.side===R.si),theirs=evs.filter(e=>e.side!==R.si),pk=LV.pk,[pfx]=Fr(R.si,pk.x,pk.y);let res=null;
-  if(R.k==="oz"){if(mine.some(e=>e.type==="goal"))res={good:1,txt:"Goal!"};else if(mine.length)res={good:1,txt:"Shot on goal"};else if(theirs.length)res={good:-1,txt:"Turned it over, shot against"};
-   else if(R.age>6||LV.face||LV.goal)res=R.shot?{good:0,txt:"Shot didn't get through"}:{good:0,txt:"No shot"};else if(LV.poss!=null&&LV.poss!==R.si&&R.age<2.5)res={good:-1,txt:"Turned it over"};else if(LV.poss!==R.si&&R.age>=2.5)res={good:0,txt:"No shot"}}
-  else{if(theirs.some(e=>e.type==="goal"))res={good:-1,txt:"Goal against"};else if(theirs.length)res={good:-1,txt:"Shot against"};else if(pfx>-BLUE+2)res={good:1,txt:R.id==="change"?"Cleared, change on":"Out of the zone"};else if(LV.face)res={good:0,txt:"Whistle"};else if(R.age>7)res={good:0,txt:"Still pinned in"}}
-  if(R.read&&res&&res.good>=0)res={good:0,txt:"They read it"};
-  if(res){R.done=true;if(mine.length)spStat(R.si,R.id,"sog",mine.length);if(mine.some(e=>e.type==="goal"))spStat(R.si,R.id,"g");spResult(R.si,R.P,res)}}
+  if(R.k==="oz"){if(mine.some(e=>e.type==="goal"))res={good:1.5,txt:"Goal off the draw!"};else if(mine.length)res={good:1,txt:"Shot on goal"};else if(theirs.length)res={good:-1,txt:"Turned it over, shot against"};
+   else if(R.age>6||LV.face||LV.goal)res=R.shot?{good:0,txt:"Shot didn't get through"}:{good:0,txt:"No shot"};else if(LV.poss!=null&&LV.poss!==R.si&&R.age<2.5)res={good:-.5,txt:"Turned it over"};else if(LV.poss!==R.si&&R.age>=2.5)res={good:0,txt:"No shot"}}
+  else{if(theirs.some(e=>e.type==="goal"))res={good:-1.5,txt:"Goal against"};else if(theirs.length)res={good:-.75,txt:"Shot against"};else if(pfx>-BLUE+2)res={good:1,txt:R.id==="change"?"Cleared, change on":"Out of the zone"};else if(LV.face)res={good:0,txt:"Whistle"};else if(R.age>7)res={good:-.25,txt:"Still pinned in"}}
+  if(R.read&&res&&res.good>=0)res={good:-.5,txt:"They read it (used too often)"};
+  if(res){R.done=true;if(mine.length)spStat(R.si,R.id,"sog",mine.length);if(mine.some(e=>e.type==="goal"))spStat(R.si,R.id,"g");spResult(R.si,R.P,spFitAdj(R.si,R.P,res))}}
  // power play over: judge the setup
  const pp=S.ppRun;if(pp){const q=pp.q,scored=L.ev.slice(pp.ev0).some(e=>e.side===pp.si&&e.type==="goal"&&e.pp);if(LV.t>=q.end||scored||LV.L.done){S.ppRun=null;
   const sh=L.ev.slice(pp.ev0).filter(e=>e.side===pp.si).length,me=LV.ig?LV.ig.me:-1;spStat(pp.si,pp.form,"n");spStat(1-pp.si,pp.pk,"n");if(sh){spStat(pp.si,pp.form,"sog",sh);spStat(1-pp.si,pp.pk,"sa",sh)}if(scored){spStat(pp.si,pp.form,"g");spStat(1-pp.si,pp.pk,"ga")}
-  if(me===pp.si)spCx(`Power play: ${spName("pp",S.form[me].pp)}`,{good:scored?1:sh>=3?0:-1,txt:scored?`Scored (${sh} shots)`:`${sh} shot${sh===1?"":"s"}, no goal`},"ppf");
-  if(me===1-pp.si)spCx(`Penalty kill: ${spName("pk",S.form[me].pk)}`,{good:scored?-1:sh<=2?1:0,txt:scored?"Gave one up":`Killed it (${sh} shot${sh===1?"":"s"} against)`},"pkf")}}
+  if(me===pp.si)spCx(`Power play: ${spName("pp",S.form[me].pp)}`,{good:scored?1.2:sh>=3?0:-.4,txt:scored?`Scored (${sh} shots)`:`${sh} shot${sh===1?"":"s"}, no goal`},"ppf");
+  if(me===1-pp.si)spCx(`Penalty kill: ${spName("pk",S.form[me].pk)}`,{good:scored?-1.2:sh<=2?.7:.4,txt:scored?"Gave one up":`Killed it (${sh} shot${sh===1?"":"s"} against)`},"pkf")}}
  [0,1].forEach(si=>{const e=S.eaRun[si];if(e&&!spEA(si)){S.eaRun[si]=null;const g=L.ev.slice(e.ev0).filter(x=>x.side===si&&x.type==="goal").length,sh=L.ev.slice(e.ev0).filter(x=>x.side===si).length;spStat(si,e.form,"n");if(sh)spStat(si,e.form,"sog",sh);if(g)spStat(si,e.form,"g");
   if(LV.ig&&LV.ig.me===si)spCx(`6-on-5: ${spName("ea",e.form)}`,{good:g?1:sh>=2?0:-1,txt:g?"Scored with the extra man":`${sh} shot${sh===1?"":"s"}, no goal`},"eaf")}})}
 // aggressive penalty kill burns the legs
@@ -8162,12 +8163,12 @@ injuredInLineup=function(){if(!league||!league.teams[league.me])return[];let bad
 {const cl=commitLive;commitLive=function(L){const tg=tallyGame;let bx=null;tallyGame=function(){bx=tg.apply(this,arguments);return bx};try{return cl(L)}finally{tallyGame=tg;if(LV)LV.cxBox=bx}}}
 {const cf=cxFinish;cxFinish=function(){const r=cf.apply(this,arguments);try{const R=LV&&LV.cxR,b=LV&&LV.cxBox,L=LV&&LV.L;if(R&&b&&L&&!b.coach){
   const it=x=>({l:x.label,t:elapsed(x.t,L.P),r:x.res.txt});
-  b.coach={g:R.grade,s:R.score,w:R.won?1:0,n:R.C.length,good:R.good.slice(0,4).map(it),bad:R.bad.slice(0,4).map(it),star:R.star?`${R.star.label} (${R.star.res.txt})`:"",tr:R.won?R.trailed:0,xp:R.xp,me:LV.ig.me};save()}}catch(e){console.warn(e)}return r}}
+  b.coach={g:R.grade,s:R.score,w:R.won?1:0,n:R.C.length,good:R.good.slice(0,4).map(it),bad:R.bad.slice(0,4).map(it),star:R.star?`${R.star.label} (${R.star.res.txt})`:"",tr:R.won?R.trailed:0,xp:R.xp,me:LV.ig.me,u:R.unit||"",as:R.asst?1:0};save()}}catch(e){console.warn(e)}return r}}
 function cxBoxCard(b){const c=b&&b.coach;if(!c)return null;const item=x=>el("li","",el("b","",x.l),` · ${x.t} · ${x.r}`);
  const blurb=c.s>=88?"An excellent night behind the bench.":c.s>=76?"Good game management.":c.s>=64?"A mixed bag.":"A tough night with your calls.";
  return el("section","bx-card cx-box",el("h4","","Your coaching"),
   el("div","cx-top",el("div","cx-grade g-"+c.g[0],c.g),el("div","",el("b","",(c.w?"Win":"Loss")+" · "+blurb),el("div","aw-line",`${c.n} call${c.n===1?"":"s"} judged · ${c.good.length} paid off · ${c.bad.length} backfired${c.tr>=2?` · came back from ${c.tr} down`:""} · +${c.xp} XP`))),
-  ...(c.star?[el("p","cx-star",`⭐ Coaching star: ${c.star}`)]:[]),
+  ...(c.u?[el("p","cx-unit",(c.as?"Your unit: ":"")+c.u)]:[]),...(c.star?[el("p","cx-star",`⭐ Coaching star: ${c.star}`)]:[]),
   ...(c.good.length?[el("h5","","Best calls"),el("ul","cx-list cx-good",...c.good.map(item))]:[]),
   ...(c.bad.length?[el("h5","","Calls that backfired"),el("ul","cx-list cx-bad",...c.bad.map(item))]:[]),
   ...(!c.n?[el("p","aw-line","No calls of yours were judged this game.")]:[]))}
@@ -8176,10 +8177,38 @@ function cxBoxCard(b){const c=b&&b.coach;if(!c)return null;const item=x=>el("li"
    const head=box.querySelector(".bx-head");if(head)head.after(card);else box.prepend(card)};
   sel.onchange=()=>{d0&&d0();add()};add()}catch(e){console.warn(e)}return r}}
 
+// ================= v69: fairer coach's report cards =================
+// Calls are weighted by how much they matter: a penalty kill, power play or 6-on-5 setup counts several times a faceoff play.
+// Faceoff plays are judged by what happens after the draw, won or lost (a lost D-zone draw you still clear is fine), plus a small
+// credit for picking a play that fits the players on the ice and a cost when the opponent reads an overused play.
+// Assistants are graded mostly on their unit, not the final score, and get a "Your unit" summary.
+const CXW={play:.2,form:0,ppf:1,pkf:1,eaf:1,to:1,pull:1.2,chal:1,chg:.6,sub:.6,tac:.8,swap:1};
+// An assistant's report only counts calls in his job (his unit's setups and its faceoff plays), not the staff's bench calls.
+function cxMine(c){if(!(typeof spAsst==="function"&&spAsst()))return true;const k=c.kind==="pkf"?"pk":c.kind==="ppf"?"pp":c.kind==="eaf"?"ea":c.kind==="play"?c.z:c.kind==="form"?(/^Penalty kill/.test(c.label)?"pk":/^Power play/.test(c.label)?"pp":/^6-on-5/.test(c.label)?"ea":null):null;return!!k&&spRoleCovers(k)}
+const cxVal=c=>(CXW[c.kind]??1)*((c.res&&c.res.good)||0);
+function spFitAdj(si,P,res){try{if(!P||!P.mine||P.staff||!res)return res;const f=spFit(si,P.k,P.id).v;
+ if(f>=80)return{good:res.good+.25,txt:res.txt+" · great fit for the line"};if(f<55)return{good:res.good-.25,txt:res.txt+" · poor fit for the line"}}catch(e){}return res}
+function spLost(si,P){const S=spS();if(!S||!P)return;(S.lrun=S.lrun||[null,null])[si]={P,k:P.k,t0:LV.t,ev0:LV.L.ev.length}}
+{const se=spEval;spEval=function(){se();try{const S=spS();if(!S||!S.lrun)return;const L=LV.L;
+ [0,1].forEach(si=>{const R=S.lrun[si];if(!R)return;const age=LV.t-R.t0,evs=L.ev.slice(R.ev0),mine=evs.filter(e=>e.side===si),th=evs.filter(e=>e.side!==si),[pfx]=Fr(si,LV.pk.x,LV.pk.y);let res=null;
+  if(R.k==="dz"){if(th.some(e=>e.type==="goal"))res={good:-1.25,txt:"Lost the draw, goal against"};else if(th.length)res={good:-.6,txt:"Lost the draw, shot against"};
+   else if(LV.poss===si&&pfx>-BLUE+2)res={good:.4,txt:"Lost the draw but cleared the zone"};else if(age>8||LV.face||LV.goal)res={good:0,txt:"Lost the draw, no damage"}}
+  else{if(mine.some(e=>e.type==="goal"))res={good:1,txt:"Lost the draw, scored anyway"};else if(mine.length)res={good:.5,txt:"Lost the draw, won it back for a shot"};
+   else if(th.some(e=>e.type==="goal"))res={good:-1,txt:"Lost the draw, goal against the other way"};else if(th.length)res={good:-.4,txt:"Lost the draw, rush against"};else if(age>7||LV.face||LV.goal)res={good:0,txt:"Lost the draw, no harm done"}}
+  if(res){S.lrun[si]=null;spResult(si,R.P,spFitAdj(si,R.P,res))}})}catch(e){}}}
+// What your unit did this game (assistants see this on the report card and in the box score).
+function cxUnit(C){const pk=C.filter(c=>c.kind==="pkf"),pp=C.filter(c=>c.kind==="ppf"),ea=C.filter(c=>c.kind==="eaf"),pl=C.filter(c=>c.kind==="play"),out=[];
+ if(pk.length)out.push(`Penalty kill: ${pk.filter(c=>c.res.good>0).length} of ${pk.length} killed`);
+ if(pp.length)out.push(`Power play: ${pp.filter(c=>/^Scored/.test(c.res.txt)).length} goal${pp.filter(c=>/^Scored/.test(c.res.txt)).length===1?"":"s"} on ${pp.length}`);
+ if(ea.length)out.push(`6-on-5: ${ea.filter(c=>c.res.good>0).length} of ${ea.length} scored`);
+ if(pl.length)out.push(`Faceoff plays: ${pl.length} called · ${pl.filter(c=>c.res.good>0).length} worked · ${pl.filter(c=>c.res.good<0).length} backfired`);
+ return out.join(" · ")}
+const cxOnSkip=()=>!!(LV&&LV.ig&&LV.ig.me>=0&&!LV.L.allstar&&!LV.ig.auto&&(!isCareer()||igCanCall()||(typeof spAsst==="function"&&spAsst())));
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v68 (031a0c4e25)";
+window.GAME_BUILD="v69 (b9e5608536)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
