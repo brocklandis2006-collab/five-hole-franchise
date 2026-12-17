@@ -2267,12 +2267,12 @@ function placeMidseason(s){const c=cfg(),L=s.sched.length;
  if(c.asg){const k=Math.max(1,Math.min(L-1,Math.round(L*c.asgAt)));s.sched.splice(k,0,[],[],[]);s.asDay=k}
  if(c.tdl)s.tdDay=Math.max(1,Math.min(s.sched.length-1,Math.round(s.sched.length*c.tdlAt)))}
 // All-Star picks: this season's play plus overall talent, with at least one player from every team (as in the NHL).
-function asScore(p){const st=p[sk_()]||{},gp=st.gp||0;let v=p.ovr+Math.random()*3;
+function asPickScore(p){const st=p[sk_()]||{},gp=st.gp||0;let v=p.ovr+Math.random()*3;
  if(gp>=5)v+=p.pos==="G"?(st.sa?(1-(st.ga||0)/st.sa-.9)*150:0)+(st.w||0)/gp*6:((st.g||0)*1.2+(st.a||0))/gp*22;return v}
 function pickAllStars(fmt){const st=lgStruct(curLg()),divs=st?st.confs.flatMap(c=>c.divs.map(d=>d.t)):[],byDiv=fmt==="3on3"&&divs.length===4;
  // 3-on-3 with four divisions: each division picks its own team (6 F, 3 D, 2 G); otherwise one league-wide pool.
  const groups=byDiv?divs:[[...league.teams.keys()]],Q=byDiv?{F:6,D:3,G:2}:fmt==="3on3"?{F:24,D:12,G:8}:{F:24,D:12,G:4},chosen=new Map();
- groups.forEach(ids=>{const pool=ids.flatMap(ti=>league.teams[ti].players.filter(p=>!p.inj).map(p=>({p,ti,v:asScore(p)}))),mine=new Map();
+ groups.forEach(ids=>{const pool=ids.flatMap(ti=>league.teams[ti].players.filter(p=>!p.inj).map(p=>({p,ti,v:asPickScore(p)}))),mine=new Map();
   ids.forEach(ti=>{const b=pool.filter(x=>x.ti===ti).sort((a,b)=>b.v-a.v)[0];if(b)mine.set(b.p,b)});
   for(const g of["F","D","G"]){const have=[...mine.values()].filter(x=>grp(x.p)===g).length;pool.filter(x=>grp(x.p)===g&&!mine.has(x.p)).sort((a,b)=>b.v-a.v).slice(0,Math.max(0,Q[g]-have)).forEach(x=>mine.set(x.p,x))}
   mine.forEach((v,k)=>chosen.set(k,v))});
@@ -7368,28 +7368,42 @@ function prWithTier1(fn){const S=league.struct,old=S.major,set=league.set,po0=se
  else prWithTier1(ip);prPOinit(s)}}
 // A small bracket engine for the lower tiers and the promotion playoffs.
 function mbNew(list,kind,k){const seeds=[...list],alive=brOrder(seeds.length).map(m=>seeds[m-1]);return{kind,k,alive,seed:seeds,cur:null,log:[],champ:null,need:(cfg().series+1)/2}}
-function mbDay(mb,play,label){if(mb.champ!=null)return;const s=league.season,need=mb.need;
+const mbId=mb=>mb.id||(mb.id=(mb.kind==="tier"?"t":"p")+mb.k);
+// One day of a mini bracket. Your club's game opens live when you watch your games (league.pending.mb = which bracket).
+function mbDay(mb,play,label){if(mb.champ!=null)return;const s=league.season,need=mb.need,id=mbId(mb),me=league.me;
  if(!mb.cur){mb.cur=[];for(let i=0;i<mb.alive.length;i+=2){let[a,b]=[mb.alive[i],mb.alive[i+1]];if(mb.seed.indexOf(a)>mb.seed.indexOf(b))[a,b]=[b,a];mb.cur.push({a,b,wa:0,wb:0,g:0})}}
- mb.cur.forEach(sr=>{if(sr.wa>=need||sr.wb>=need)return;const home=[0,1,4,6].includes(sr.g++),h=home?sr.a:sr.b,a=home?sr.b:sr.a;const res=play(h,a),[x,y]=res;
-  const box=record(h,a,res,"po",`${label}, game ${sr.g}`);delete box.pp;(s.boxes=s.boxes||[]).push(box);if(h===league.me||a===league.me)(s.mine=s.mine||[]).push(box);(x>y)===(h===sr.a)?sr.wa++:sr.wb++});
- if(mb.cur.every(sr=>sr.wa>=need||sr.wb>=need)){const next=mb.cur.map(sr=>sr.wa>=need?sr.a:sr.b);mb.log.push(mb.cur.map(sr=>{const w=sr.wa>=need?sr.a:sr.b;return`${league.teams[w].name} beat ${league.teams[w===sr.a?sr.b:sr.a].name} ${need}-${Math.min(sr.wa,sr.wb)}`}));
-  mb.alive=next;mb.cur=null;if(next.length===1){mb.champ=next[0];prMbDone(mb)}}}
+ mb.cur.forEach((sr,si)=>{if(sr.wa>=need||sr.wb>=need)return;const pend=league.pending;if(pend&&pend.mb===id&&pend.si===si)return;
+  const home=[0,1,4,6].includes(sr.g++),h=home?sr.a:sr.b,a=home?sr.b:sr.a,lab=`${label}, game ${sr.g}`;
+  if(liveWant&&!liveData&&!pend&&!league.flipped&&(h===me||a===me)){liveData=buildLive(h,a,lab,true);league.pending={h,a,po:true,mb:id,si,flipped:league.flipped,label:lab};return}
+  const res=play(h,a),[x,y]=res;
+  const box=record(h,a,res,"po",lab);delete box.pp;(s.boxes=s.boxes||[]).push(box);if(h===me||a===me)(s.mine=s.mine||[]).push(box);(x>y)===(h===sr.a)?sr.wa++:sr.wb++});
+ mbCheck(mb)}
+function mbCheck(mb){const need=mb.need;if(!mb.cur||!mb.cur.every(sr=>sr.wa>=need||sr.wb>=need))return;const next=mb.cur.map(sr=>sr.wa>=need?sr.a:sr.b);
+ mb.log.push(mb.cur.map(sr=>{const w=sr.wa>=need?sr.a:sr.b;return`${league.teams[w].name} beat ${league.teams[w===sr.a?sr.b:sr.a].name} ${need}-${Math.min(sr.wa,sr.wb)}`}));
+ mb.alive=next;mb.cur=null;if(next.length===1){mb.champ=next[0];prMbDone(mb)}}
+// The league's champion is only announced as final once every lower-tier and promotion series is over (po.champWait holds it until then).
+function prMaybeEnd(s){const po=s.po;if(!po||po.champWait==null||prMbs(s).some(mb=>mb.champ==null))return;po.champ=po.champWait;delete po.champWait;
+ if(po.table){try{newsChamp(po.champ)}catch(e){}league.teams[po.champ].players.forEach(p=>{p.rings=(p.rings||0)+1});const t=league.teams[po.champ];t.titles=t.titles||{major:[],minor:[]};t.titles.major.push(seasonYear())}}
+{const cr=commitResult;commitResult=function(pd,box,x,y,ot){if(!pd||!pd.mb)return cr.apply(this,arguments);const s=league.season,mb=prMbs(s).find(m=>mbId(m)===pd.mb);
+ if(mb&&mb.cur&&mb.cur[pd.si]){delete box.pp;(s.boxes=s.boxes||[]).push(box);(s.mine=s.mine||[]).push(box);const sr=mb.cur[pd.si];(x>y)===(pd.h===sr.a)?sr.wa++:sr.wb++;mbCheck(mb);prMaybeEnd(s)}
+ delete league.pending}}
 function prMbDone(mb){const t=league.teams[mb.champ];if(mb.kind==="tier"){try{newsAdd("playoffs",2,`${t.name} win the ${prName(mb.k)} title`,`The ${t.name} are ${prName(mb.k)} playoff champions.`,{ti:[mb.champ]})}catch(e){}}
  else{const up=mb.champ===mb.lo;try{newsAdd("playoffs",2,up?`${t.name} win the promotion playoff`:`${t.name} survive the relegation playoff`,up?`The ${t.name} beat the ${league.teams[mb.hi].name} and move up to ${prName(mb.k)}.`:`The ${t.name} beat the ${league.teams[mb.lo].name} and stay in ${prName(mb.k)}.`,{ti:[mb.hi,mb.lo]})}catch(e){}}}
 function prPOinit(s){if(s.tpo)return;const K=prT().length,m=prMoveN(),T={tiers:{},promo:[]};
  if(!prTable())for(let k=1;k<K;k++){const o=prOrder(k,s).slice(0,prPOsize(k));T.tiers[k]=mbNew(o,"tier",k)}
  if(prPOon())for(let k=0;k<K-1;k++){const top=prOrder(k,s),low=prOrder(k+1,s);if(top.length>m+1&&low.length>m+1){const mb=mbNew([top[top.length-1-m],low[m]],"promo",k);mb.hi=top[top.length-1-m];mb.lo=low[m];T.promo.push(mb)}}
  s.tpo=T}
-const prMbs=s=>s&&s.tpo?[...Object.values(s.tpo.tiers),...s.tpo.promo]:[];
+const prMbs=s=>s&&s.tpo?[...s.tpo.promo,...Object.values(s.tpo.tiers)]:[]; // promotion series first: if your club is in both, that one is offered live
 {const pd=poDay;poDay=function(keep){const s=league.season;if(!prOn()||league.flipped||s.day<totalDays())return pd.apply(this,arguments);
  initPO();const po=s.po;if(po.champ!==null)return;
- if(po.table){// first place is champion: play out any promotion series at once
-  const play=makeGame(true);s.boxes=[];prMbs(s).forEach(mb=>{let n=0;while(mb.champ==null&&n++<50)mbDay(mb,play,mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`)});
-  po.champ=po.alive[0];try{newsChamp(po.champ)}catch(e){}league.teams[po.champ].players.forEach(p=>{p.rings=(p.rings||0)+1});const t=league.teams[po.champ];t.titles=t.titles||{major:[],minor:[]};t.titles.major.push(seasonYear());return}
- const r=pd.apply(this,arguments);if(league.pending)return r; // your live playoff game comes first
- const play=makeGame(true);prMbs(s).forEach(mb=>mbDay(mb,play,mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`));
- if(po.champ!==null)prMbs(s).forEach(mb=>{let n=0;while(mb.champ==null&&n++<50)mbDay(mb,play,mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`)}); // the season can't end with a series still going
- return r}}
+ if(league.pending&&league.pending.mb&&!(LV&&$("live").open))resolvePending();/* a lower-tier game you didn't watch after all: the fast sim plays it */const label=mb=>mb.kind==="promo"?"Promotion playoff":`${prName(mb.k)} playoffs`;
+ if(po.table&&po.champWait==null){po.champWait=po.alive[0];s.boxes=[]}
+ else if(po.champWait==null){const r=pd.apply(this,arguments);
+  if(po.champ!==null){po.champWait=po.champ;po.champ=null} // Tier 1 is decided: hold the final word until the other series are done
+  if(league.pending)return r} // your live Tier 1 playoff game comes first
+ else if(!keep)s.boxes=[];
+ if(!league.pending){const play=makeGame(true);prMbs(s).forEach(mb=>mbDay(mb,play,label(mb)))}
+ prMaybeEnd(s)}}
 // ----- Draft order: lowest tier, worst record picks first -----
 {const lo=lottery;lottery=function(){if(!prOn())return lo();const rk=ranked;ranked=function(){const r=rk(),tier=new Map(r.map(x=>[x.i,prTierOf(x.i)]));return[...r].sort((a,b)=>tier.get(a.i)-tier.get(b.i))};try{return lo()}finally{ranked=rk}}}
 // ----- Free agents prefer higher tiers -----
@@ -7455,11 +7469,21 @@ function prPOview(){const box=$("playoffs");if(!box||!prOn()||league.flipped)ret
   const bits=[prName(prTierOf(ti))];if(t.para)bits.push("relegated last season");if((t.ttl||[]).length)bits.push(t.ttl.map(x=>`${prName(x.k)} champions ${yrLabel(x.yr)}`).join(", "));
   const y=t.tyrs||[];if(y[0])bits.push(`${y[0]} season${y[0]===1?"":"s"} in ${prName(0)}`);const p=el("div","pr-card aw-line",bits.join(" · "));
   const head=dlg&&dlg.firstElementChild;if(head)head.append(p)}}catch(e){console.warn(e)}return r}}
+// ----- "Watch my next game" in the playoffs: your lower-tier or promotion-playoff series -----
+function prMyMb(){const s=league.season,me=league.me;return prMbs(s).find(mb=>mb.champ==null&&(mb.cur?mb.cur.some(sr=>(sr.a===me||sr.b===me)):mb.alive.includes(me)))}
+function prMyMbGame(){const mb=prMyMb(),me=league.me;if(!mb)return false;if(!mb.cur)return true;const sr=mb.cur.find(sr=>sr.a===me||sr.b===me);return !!sr&&sr.wa<mb.need&&sr.wb<mb.need}
+{const w=$("watch").onclick;$("watch").onclick=function(){try{if(prOn()&&!league.flipped&&league.season.day>=totalDays()){if(unfinished()){while(unfinished())simBoth()}
+  initPO();const po=league.season.po,inMain=po.champWait==null&&po.champ===null&&po.alive.includes(league.me)&&!po.table;
+  if(!inMain&&po.champ===null&&prMyMb()){if(injuredInLineup().length)return askInjury(true,()=>$("watch").onclick());
+   for(let n=0;n<40&&!prMyMbGame()&&po.champ===null;n++)both(()=>poDay());
+   if(!prMyMbGame()){save();extra();return alert("Your team's playoff run is over.")}
+   liveWant=true;liveData=null;both(()=>poDay());liveWant=false;save();return liveData?openLive(liveData):extra()}}}catch(e){console.warn(e)}
+ return w.apply(this,arguments)}}
 
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v63 (a41b0d7150)";
+window.GAME_BUILD="v64 (d87de2b994)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
