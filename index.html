@@ -1212,6 +1212,9 @@ body.so-open{overflow:hidden}
 @media (max-height:500px) and (orientation:landscape){.so-ban{top:auto;bottom:max(14px,env(safe-area-inset-bottom));padding:8px 18px}.so-bh{font-size:20px}}
 .so-ban:not([hidden]){animation:soPop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes soPop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 .so-side{border-left:4px solid var(--tc,#888)}.so-dots i.g{color:var(--tc,#4fd18b);text-shadow:0 0 6px rgba(255,255,255,.5)}
+.so-err{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;background:#7a1f1f;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px}
+.so-mode button{cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.15)}
+.so-mode .so-seg button.on,.so-mode .so-seg button.on:hover{background:#2f6fd8!important;border-color:#2f6fd8!important;color:#fff!important;font-weight:700}
 
 /* ---- v65: sim to my next call ---- */
 #lvMyCall.mc-on{background:#e07b26;color:#fff;border-color:#e07b26}
@@ -7574,7 +7577,7 @@ async function soOpen(){let box=$("soMode");if(!box){box=el("div","so-mode");box
 function soClose(){SO.on=false;soStopLoop();const b=$("soMode");if(b){b.hidden=true;b.replaceChildren()}document.body.classList.remove("so-open");if(typeof showMenu==="function"&&!league)showMenu()}
 async function soSetup(){const box=$("soMode"),C=SO.cfg,slots=slotList().filter(m=>m.mode!=="olympic"&&m.mode!=="tourney");let d=null;
  const sel=(opts,val,f)=>{const s=document.createElement("select");opts.forEach(([v,t])=>s.append(new Option(t,v)));s.value=val;s.onchange=()=>f(s.value);return s};
- const row=(label,ctl,hint)=>el("label","so-row",el("span","",label),ctl,...(hint?[el("small","",hint)]:[]));
+ const row=(label,ctl,hint)=>{const r=el("div","so-row",el("span","so-lbl",label),ctl,...(hint?[el("small","",hint)]:[]));r.setAttribute("role","group");r.setAttribute("aria-label",label);if(ctl.tagName==="SELECT")ctl.setAttribute("aria-label",label);return r};
  const seg=(opts,val,f)=>{const w=el("div","so-seg");opts.forEach(([v,t])=>{const b=el("button",v===val?"on":"",t);b.type="button";b.onclick=()=>{f(v);w.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};w.append(b)});return w};
  const teamBox=el("div","so-teams"),msg=el("p","aw-line","");
  const list=()=>C.src==="nat"?Object.keys(NAT).map(c=>[c,NAT[c][0]]):C.src==="club"?ID.T.map((t,i)=>[String(i),t.c+" "+t.n]):d?d.teams.map((t,i)=>[String(i),d.flipped?t.farm:t.name]):[];
@@ -7582,9 +7585,9 @@ async function soSetup(){const box=$("soMode"),C=SO.cfg,slots=slotList().filter(
   const L=list();if(!L.find(x=>x[0]===C.mine))C.mine=L[0][0];if(!L.find(x=>x[0]===C.theirs)||C.theirs===C.mine)C.theirs=L[1][0];drawTeams()}
  function drawTeams(){const L=list();teamBox.replaceChildren(row("Your team",sel(L,C.mine,v=>{C.mine=v;if(C.theirs===v)C.theirs=L.find(x=>x[0]!==v)[0];drawTeams()})),row("Opponent",sel(L.filter(x=>x[0]!==C.mine),C.theirs,v=>C.theirs=v)))}
  const src=sel([["nat","National teams"],["club","Clubs (a new world of players)"],...slots.map(m=>[m.id,`From a saved league: ${m.name||m.team} (${m.season})`])],C.src,v=>{C.src=v;loadSrc()});
- const go=el("button","primary so-big","Start the shootout");
- go.onclick=()=>{const mk=k=>C.src==="nat"?soNatTeam(k):C.src==="club"?soClubTeam(+k):soSavedTeam(d,+k);SO.teams=[mk(C.mine),mk(C.theirs)];if(SO.teams[0]===SO.teams[1])return;soStart()};
- const back=el("button","","Main menu");back.onclick=soClose;
+ const go=el("button","primary so-big","Start the shootout");go.type="button";
+ go.onclick=()=>{try{const mk=k=>C.src==="nat"?soNatTeam(k):C.src==="club"?soClubTeam(+k):soSavedTeam(d,+k);SO.teams=[mk(C.mine),mk(C.theirs)];if(SO.teams[0]===SO.teams[1])return;soStart()}catch(e){console.error(e);msg.textContent="Couldn't start the shootout: "+(e&&e.message||e)}};
+ const back=el("button","","Main menu");back.type="button";back.onclick=()=>{try{soClose()}catch(e){console.error(e);const b=$("soMode");if(b)b.hidden=true;document.body.classList.remove("so-open")}};
  box.replaceChildren(el("div","so-setup",el("div","so-hd",el("span","so-ic","🥅"),el("div","",el("h2","","Shootout"),el("p","aw-line","Take every shot yourself: skate in, deke, wind up and pick your spot. Play goal against their shooters too, or leave it to your goalie."))),
   row("Teams from",src),teamBox,msg,
   row("Rounds",seg([[3,"3 rounds"],[5,"5 rounds"]],+C.rounds,v=>C.rounds=v),"Then sudden death until one side scores and the other doesn't."),
@@ -7976,6 +7979,8 @@ function soSample(n,opt){opt=opt||{};const T=SO.teams||[soNatTeam("CAN"),soNatTe
   const st=SO.st;SO.st=null;let k=0;while(!A.res&&k++<4000){const inp={x:0,y:0,a:false,b:false};if(opt.bot)opt.bot(A,inp);if(opt.gbot)opt.gbot(A,inp);soxStep(A,1/120,you?inp:null)}SO.st=st;
   out.n++;const sty=A.ai?A.ai.style0:"you";if(A.res&&A.res.goal){out.g++;out.style[sty+"G"]=(out.style[sty+"G"]||0)+1}out.style[sty]=(out.style[sty]||0)+1;const h=A.res?A.res.part:"timeout";out.how[h]=(out.how[h]||0)+1}
  out.pct=out.g/out.n;return out}
+// If anything in the shootout fails on a device we couldn't test, say so on screen rather than leaving dead buttons.
+addEventListener("error",e=>{if(!SO.on)return;const b=$("soMode");if(!b)return;let m=b.querySelector(".so-err");if(!m){m=el("div","so-err");b.append(m)}m.textContent="Something went wrong in the shootout: "+(e.message||"unknown error")+". Tap ✕ or Main menu to leave.";});
 
 // ================= v65: role-based play calls + sim to my next call =================
 // Career assistants call the plays their job covers while live coaching: the offensive assistant gets the power play,
@@ -8043,7 +8048,7 @@ function cxBoxCard(b){const c=b&&b.coach;if(!c)return null;const item=x=>el("li"
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v66 (c10011e2dc)";
+window.GAME_BUILD="v66 (878ef2cf5d)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
