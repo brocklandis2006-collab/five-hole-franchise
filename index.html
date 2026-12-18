@@ -1267,6 +1267,12 @@ body.pc-on #live .lv-rinkwrap{touch-action:none}
 .pc-tr{display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 10px;text-align:left;font-size:14px;min-height:36px}
 .pc-tr small{color:var(--muted,#617384);font-size:11.5px;margin-left:8px}
 
+/* v73 player report card */
+.pr-why{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.pr-chip{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#eef3f8;color:#24384a}
+.pr-chip.ok{background:#e3f4ea;color:#1d6b3c}.pr-chip.bad{background:#fbe7e7;color:#8b2a2a}
+@media (pointer:coarse){body.pc-on.pc-car #live .lv-ctrl label:not(.lv-keyl){display:inline-flex!important}}
+
 </style>
 </head>
 <body>
@@ -8538,7 +8544,7 @@ function pcPick(L){const si=L.sides[0].ti===league.me?0:1,sd=L.sides[si];let dlg
 function pcStart(L,si,p,plen){pcPrep(L,plen);L.pc={pid:p.id,si,plen};PC.on=true;PC.pid=p.id;PC.si=si;PC.key={};PC.shoot=PC.pass=null;PC.auto=false;
  PC.stat={shots:0,goals:0,saves:0,miss:0,blk:0,pass:0,deke:0,hit:0,poke:0};LV.pzOn=true;
  feed(`🎮 You're playing as ${p.name} (#${p.num??""}). ${plen}-minute periods, real time.`,true);pcUI(true);if(LV&&LV.L===L)LV.run=true}
-{const F0=finish;finish=function(){const r=F0();try{if(LV&&LV.L&&LV.L.pc){pcUI(false);const S=PC.stat;if(S)feed(`🎮 Your game: ${S.goals} G on ${S.shots} shots (${S.saves} saved, ${S.miss} missed, ${S.blk} blocked), ${S.pass} passes, ${S.hit} hits, ${S.poke} poke checks`,true)}}catch(e){}return r}}
+{const F0=finish;finish=function(){const r=F0();try{if(LV&&LV.L&&LV.L.pc){pcUI(false)}}catch(e){}return r}}
 
 // ---------- on screen: your skater, aim, net view, touch controls ----------
 function pcUI(on){const wrap=document.querySelector("#live .lv-rinkwrap");if(!wrap)return;let U=PC.ui;
@@ -8642,7 +8648,7 @@ function pcarView(){const box=$("careerBox");if(!box||!league.pcar)return;const 
     el("div","aw-line",`${p.pos} · ${p.type} · age ${p.age} · shoots ${p.hand} · OVR ${p.ovr} (potential ${p.pot})`+(t?` · ${W.major?"":"farm team · "}${slot.txt}`:"")))),
    el("div","aw-line",k&&k.sal?`Contract: ${money(k.sal)} a season, ${k.yrs} season${k.yrs===1?"":"s"} left`:"")),
   el("div","cr-meters",meter("Coach's trust",C.trust,v=>trustW(v)+" ("+Math.round(v)+")"),meter("Experience to the next point",C.xp/60*100,()=>`${Math.round(C.xp)}/60 · ${C.pts} point${C.pts===1?"":"s"} to spend`)));
- const play=el("button","primary","▶ Play my next game");play.onclick=()=>{try{$("watch").onclick()}catch(e){console.warn(e)}};
+ const play=el("button","","📅 Play your games from the Calendar");play.onclick=()=>{try{document.querySelector('nav [data-g="cal"], nav [data-v="calView"]')?.click()}catch(e){}};
  const req=el("button","",C.req?"Trade request pending…":"Request a trade");req.disabled=!!C.req||!t;req.onclick=()=>{if(!confirm("Ask the front office to trade you? It can take a few weeks, and the coach won't love it."))return;C.req={day:league.season.day};C.trust=Math.max(0,C.trust-10);pcarLog("asked for a trade");save();pcarView()};
  const ret=el("button","mn-del","Retire…");ret.onclick=pcarRetire;ret.hidden=p.age<30;
  // training: spend points, one sub-rating at a time
@@ -8717,10 +8723,77 @@ function pcarStart(st){const L=PL_LEVEL[st.lvl]||PL_LEVEL.prospect,g=st.pos==="D
 // Keep the career page current after anything that redraws the team (trades, sims, the offseason).
 {const W0=show;show=function(){const r=W0.apply(this,arguments);try{const b=$("careerBox");if(isPC()&&b&&b.offsetParent)pcarView()}catch(e){}return r}}
 
+// ===== v73: player career games at full length, "Next shift", no Coaching tab, your report card =====
+const pcCareer=()=>!!(league&&league.mode==="player");
+// The My career page draws whenever the view is shown (it was left empty: show() only redrew coach careers).
+{const W1=show;show=function(){const r=W1.apply(this,arguments);try{if(pcCareer()&&league.pcar)pcarView();const w=$("watch");if(w){const t=pcCareer()?"▶ Play my next game":"▶ Watch next game live";if(w.textContent!==t)w.textContent=t}}catch(e){console.warn(e)}return r}}
+// Player career games: the league's own period length and pace, every stat counts, and the speed control is yours.
+{const P0=pcStart;pcStart=function(L,si,p,plen){if(!pcCareer())return P0(L,si,p,plen);
+ const keep=pcPrep;pcPrep=function(){};try{P0(L,si,p,Math.round(L.P/60))}finally{pcPrep=keep}L.pc.full=1;{const C=league.pcar;PC.spd0=league.set.speed;league.set.speed=C&&C.spd||1;try{$("lvSpeed").value=league.set.speed}catch(e){}}
+ const fb=LV.feed&&LV.feed[LV.feed.length-1];if(fb&&/real time/.test(fb.txt||fb.t||""))LV.feed.pop();feed(`🎮 You're ${p.name} (#${p.num??""}). Full-length game: set the speed in the controls; ⏭ Next shift skips to your next time on the ice.`,true)}}
+{const S1=bcSpeed;bcSpeed=function(){if(!(pcLive()&&LV.L.pc.full))return S1();if(pcPortrait())return 0;const sp=+cfg().speed||1,d=PC.me||pcDot(),pk=LV.pk;
+ return d&&pk.pass&&pk.pass.to===d?sp*.55:sp}}
+{const C2=commitLive;commitLive=function(L){if(!(L&&L.pc&&L.pc.full))return C2(L);const set=league.set,old=set.pcStats;set.pcStats="all";try{return C2(L)}finally{if(old===undefined)delete set.pcStats;else set.pcStats=old}}}
+// The bench belongs to the coaching staff when you're a player: no Coaching tab, no coach's report card (any playable game).
+function pcBenchOff(){const I=LV&&LV.ig;if(I){I.me=-1;I.panelDirty=true}if(LV&&(LV.tab==="bench"||LV.tab==null))LV.tab=PC.si}
+// ⏭ Next shift: sim ahead until you step onto the ice for your next shift (replaces "Key moment" in your games).
+function pcNextShift(){if(!pcLive()||LV.final)return;let off=!pcDot();LV.goal=null;
+ runUntil(()=>{const on=!!pcDot();if(!on)off=true;return off&&on&&!LV.face});LV.hold=Math.max(LV.hold,.4);renderTop();renderSide()}
+function pcCtrl(on){const c=document.querySelector("#live .lv-ctrl");if(!c)return;let b=$("lvShift");
+ if(on&&!b){b=el("button","","⏭ Next shift");b.id="lvShift";b.title="Sim ahead to your next time on the ice";b.onclick=pcNextShift;const k=$("lvKeyMo");if(k)k.before(b);else c.prepend(b)}
+ if(b)b.hidden=!on;["lvKeyMo","lvMyCall"].forEach(id=>{const x=$(id);if(x){if(on)x.dataset.pcHid="1";x.style.display=on?"none":""}});document.body.classList.toggle("pc-car",!!(on&&LV&&LV.L&&LV.L.pc&&LV.L.pc.full))}
+{const P1=pcStart;pcStart=function(L,si,p,plen){const r=P1(L,si,p,plen);try{pcBenchOff();pcCtrl(true);PC.stat=Object.assign(PC.stat||{},{pc:0,pi:0,tk:0,gv:0,bk:0,big:[],gvT:[]})}catch(e){console.warn(e)}return r}}
+{const U0=pcUI;pcUI=function(on){const full=LV&&LV.L&&LV.L.pc&&LV.L.pc.full;const r=U0(on);if(!on)try{pcCtrl(false);if(full&&PC.spd0!=null){if(league.pcar)league.pcar.spd=+league.set.speed||1;league.set.speed=PC.spd0;PC.spd0=null}}catch(e){}return r}}
+// What you did with the puck: passes completed / picked off, takeaways, giveaways (stripped), blocked shots.
+{const T0=take;take=function(d,recv){try{if(pcLive()&&PC.stat&&d){const pk=LV.pk,prev=pk.owner,ps=pk.pass,me=pcDot()||PC.me,mine=x=>x&&teamOf(x)===PC.si;
+  if(ps&&ps.pcMine){if(mine(d))PC.stat.pc++;else{PC.stat.pi++;PC.stat.gvT.push({t:LV.t,w:"Pass picked off by "+d.p.name})}}
+  else if(me&&prev===me&&d!==me&&!mine(d)){PC.stat.gv++;PC.stat.gvT.push({t:LV.t,w:"Lost the puck to "+d.p.name})}
+  else if(me&&d===me&&prev&&!mine(prev)){PC.stat.tk++;PC.stat.big.push({t:LV.t,w:"Took it away from "+prev.p.name})}}}catch(e){}return T0.apply(this,arguments)}}
+{const PP=pcPass;pcPass=function(d,dir,sau){const r=PP(d,dir,sau);try{if(LV.pk.pass)LV.pk.pass.pcMine=1}catch(e){}return r}}
+{const PK=pcPoke;pcPoke=function(d){const o=LV.pk.owner;PK(d);try{if(o&&!LV.pk.owner&&PC.stat){PC.stat.tk++;PC.stat.big.push({t:LV.t,w:"Poke check on "+o.p.name})}}catch(e){}}}
+{const H0=pcHit;pcHit=function(d){const n=PC.stat&&PC.stat.hit;H0(d);try{if(PC.stat&&PC.stat.hit>n){const c=[...LV.L.hitL].pop();PC.stat.big.push({t:LV.t,w:"Big hit"})}}catch(e){}}}
+{const L3=land;land=function(){const f=LV.fly;try{if(f&&f.kind==="block"&&PC.stat&&pcLive()&&f.o&&f.o===pcDot()){PC.stat.bk++;PC.stat.big.push({t:LV.t,w:"Blocked a shot"})}}catch(e){}return L3()}}
+
+// ---------- the player's report card ----------
+function pcGrade(sc){return sc>=93?"A+":sc>=88?"A":sc>=82?"B+":sc>=76?"B":sc>=70?"C+":sc>=64?"C":sc>=56?"D":"F"}
+function pcReport(){const L=LV.L,si=L.pc.si,p=L.sides[si].sk.find(x=>x.id===L.pc.pid);if(!p)return null;const S=PC.stat||{},st=liveStats(),r=st.map.get(p)||{g:0,a:0,sog:0,pm:0,toi:0,pim:0,hit:0},D=p.pos==="D";
+ const toi=r.toi||LV.toi.get(p)||0;if(toi<120)return null;
+ const evOn=L.ev.filter(e=>e.on&&e.on[si]&&e.on[si].includes(p)),sa=evOn.filter(e=>e.side!==si).length,ga=evOn.filter(e=>e.side!==si&&e.type==="goal").length,mins=toi/60;
+ const att=(S.shots||0),off=(S.miss||0)+(S.blk||0),pas=(S.pc||0)+(S.pi||0),pct=pas?(S.pc||0)/pas:null,won=(si===0?L.x>L.y:L.y>L.x);
+ const parts=[];const add=(v,txt,good)=>{if(Math.abs(v)>=.5)parts.push({v,txt,good:v>0})};
+ add(10*r.g,`${r.g} goal${r.g===1?"":"s"}`);add(6*r.a,`${r.a} assist${r.a===1?"":"s"}`);add(1.1*r.sog,`${r.sog} shot${r.sog===1?"":"s"} on goal`);add(-.45*off,`${off} shot${off===1?"":"s"} missed or blocked`);
+ add(4*r.pm,`${r.pm>=0?"+":""}${r.pm} at even strength`);add(.8*Math.min(6,r.hit),`${r.hit} hit${r.hit===1?"":"s"}`);add(2.5*(S.tk||0),`${S.tk||0} takeaway${S.tk===1?"":"s"}`);add(-2.5*(S.gv||0),`${S.gv||0} giveaway${S.gv===1?"":"s"}`);
+ add((D?3:2)*(S.bk||0),`${S.bk||0} blocked shot${S.bk===1?"":"s"}`);if(pas>=4)add(Math.max(-6,Math.min(6,(pct-.8)*25)),`${S.pc}/${pas} passes completed`);add(-3*(r.pim/2),`${r.pim} penalty minute${r.pim===1?"":"s"}`);
+ const expSA=mins*(D?.55:.45);add(Math.max(-5,Math.min(5,-(D?.6:.4)*(sa-expSA))),`${sa} shots against with you on the ice`);if(won)add(2,"team win");
+ const score=Math.round(Math.max(30,Math.min(100,70+parts.reduce((a,x)=>a+x.v,0)))),grade=pcGrade(score);
+ const mm=t=>elapsed(t,L.P);const hi=[...L.ev.filter(e=>e.type==="goal"&&e.shooter===p).map(e=>({t:e.t,w:`Goal${e.shot?` (${e.shot.type.toLowerCase()})`:""}`})),...L.ev.filter(e=>e.type==="goal"&&(e.helpers||[]).includes(p)).map(e=>({t:e.t,w:`Assist on ${e.shooter.name}'s goal`})),...(S.big||[])].sort((a,b)=>a.t-b.t).slice(0,6).map(x=>({t:mm(x.t),w:x.w}));
+ const lo=[...(S.gvT||[]),...L.pens.filter(q=>q.p===p).map(q=>({t:q.t,w:`Penalty: ${q.name||q.why||"minor"}`})),...evOn.filter(e=>e.side!==si&&e.type==="goal").map(e=>({t:e.t,w:`On the ice for ${e.shooter.name}'s goal`}))].sort((a,b)=>a.t-b.t).slice(0,5).map(x=>({t:mm(x.t),w:x.w}));
+ const tm=Math.floor(toi/60)+":"+String(Math.round(toi%60)).padStart(2,"0");
+ return{g:grade,s:score,name:p.name,num:p.num,pos:p.pos,line:`${r.g} G · ${r.a} A · ${r.sog} SOG · ${r.pm>=0?"+":""}${r.pm} · ${r.hit} hits · ${tm} TOI`,
+  why:parts.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,6).map(x=>({t:x.txt,good:x.good})),hi,lo,won:won?1:0,ga,sa}}
+function pcCard(R,inBox){const it=x=>el("li","",el("b","",x.t),` · ${x.w}`);
+ return[el("div","cx-top",el("div","cx-grade g-"+R.g[0],R.g),el("div","",el("b","",`${R.name}${R.num!=null?" #"+R.num:""} · ${R.won?"Win":"Loss"}`),el("div","aw-line",R.line))),
+  el("div","pr-why",...R.why.map(x=>el("span","pr-chip "+(x.good?"ok":"bad"),(x.good?"▲ ":"▼ ")+x.t))),
+  ...(R.hi.length?[el(inBox?"h5":"h4","","Your best moments"),el("ul","cx-list cx-good",...R.hi.map(it))]:[]),
+  ...(R.lo.length?[el(inBox?"h5":"h4","","To work on"),el("ul","cx-list cx-bad",...R.lo.map(it))]:[]),
+  ...(R.xp!=null?[el("div","cx-xp",el("b","",`+${R.xp} XP`),R.tr!=null?` · coach's trust ${R.tr>=0?"+":""}${R.tr}`:"")]:[])]}
+function pcShowCard(R){const box=$("lvAsk");if(!box)return;{const bi=$("bcIntro");if(bi)bi.remove()}const close=el("button","primary","Done");close.onclick=()=>{box.hidden=true};
+ box.replaceChildren(el("div","lv-goal ig-ask cx-card pr-card",el("div","lv-goal-info",el("small","kp-tag","PLAYER REPORT CARD"),...pcCard(R,false),el("div","pe-buttons",close))));box.hidden=false}
+{const F3=finish;finish=function(){const was=LV&&LV.final,pl=LV&&LV.L&&LV.L.pc,C=pl&&league.pcar,b0=C?{xp:C.xp+60*C.pts,tr:C.trust}:null;F3();
+ try{if(!was&&pl&&LV.final){const R=pcReport();if(!R)return;if(C){R.xp=Math.round(C.xp+60*C.pts-b0.xp);R.tr=Math.round(C.trust-b0.tr)}LV.pcR=R;const bx=LV.cxBox;if(bx&&!bx.pcard){bx.pcard=R;save()}
+  if(!LV.headless||$("live").open)setTimeout(()=>{if(LV&&LV.pcR===R)pcShowCard(R)},LV.headless?0:400)}}catch(e){console.warn(e)}}}
+// In Box scores (and a past game opened from the Calendar): "Your game".
+function pcBoxCard(b){const R=b&&b.pcard;if(!R)return null;return el("section","bx-card cx-box pr-box",el("h4","","Your game: player report card"),...pcCard(R,true))}
+{const sb=showBoxes;showBoxes=function(){const r=sb.apply(this,arguments);try{const sel=$("game"),d0=sel.onchange,s=league.season;
+ const add=()=>{const list=[...(s.boxes||[]),...(s.mine||[]).slice().reverse()],b=list[sel.value],card=pcBoxCard(b),box=$("box");if(!card||!box||box.querySelector(".pr-box"))return;
+  const head=box.querySelector(".cx-box")||box.querySelector(".bx-head");if(head)head.after(card);else box.prepend(card)};
+ sel.onchange=()=>{d0&&d0();add()};add()}catch(e){console.warn(e)}return r}}
+{const I0=igInit;igInit=function(){const r=I0.apply(this,arguments);try{if(LV&&LV.L&&LV.L.pc)pcBenchOff()}catch(e){}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v72 (3312f6b350)";
+window.GAME_BUILD="v73 (f14add1bfc)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
