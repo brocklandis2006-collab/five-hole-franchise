@@ -1235,6 +1235,32 @@ body.so-open{overflow:hidden}
 .cx-box{margin:10px 0}.cx-box h5{margin:10px 0 4px;font-size:13px}.cx-box .cx-top{display:flex;gap:14px;align-items:center}
 .cx-unit{margin:6px 0;font-weight:600}
 .lv-toast{top:auto;bottom:10px;transform:translateX(-50%) translateY(8px)}.lv-toast.on{transform:translateX(-50%) translateY(0)}
+/* v71 playable games */
+.pc-pick{max-width:440px;width:92vw;border:none;border-radius:14px;padding:16px 16px 12px}
+.pc-pick h3{margin:0 0 4px}.pc-sub{margin:0 0 10px;color:var(--muted,#617384);font-size:14px}
+.pc-plen{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px}.pc-plen select{width:auto}
+.pc-list{display:flex;flex-direction:column;gap:6px;max-height:min(56vh,440px);overflow:auto}
+.pc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;text-align:left;padding:9px 12px;min-height:44px}
+.pc-row span{color:var(--muted,#617384);font-size:13px;white-space:nowrap}
+.pc-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.pc-hud{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:3;background:rgba(15,25,35,.78);color:#fff;font-size:12.5px;padding:5px 10px;border-radius:8px;pointer-events:none;max-width:calc(100% - 36px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-net{position:absolute;right:18px;top:16px;z-index:3;width:180px;height:110px;border-radius:8px;display:none;pointer-events:none}
+.pc-pad{display:none;position:absolute;right:14px;bottom:44px;z-index:4;gap:10px;align-items:flex-end}
+.pc-btn{width:62px;height:62px;border-radius:50%;margin:0;padding:0;font-weight:800;font-size:12px;letter-spacing:.3px;background:rgba(20,32,44,.55);color:#fff;border:2px solid rgba(255,255,255,.7);touch-action:none;-webkit-user-select:none;user-select:none}
+.pc-btn.pc-a{width:78px;height:78px;background:rgba(200,40,50,.6)}.pc-btn.on{background:rgba(255,210,58,.85);color:#111}
+.pc-joy{display:none;position:fixed;z-index:5;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(20,32,44,.18);pointer-events:none}
+.pc-joy.on{display:block}.pc-joy i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75)}
+.pc-turn{display:none}
+@media (pointer:coarse){.pc-pad{display:flex}.pc-hud{bottom:auto;top:10px;font-size:11.5px}
+ .pc-turn:not([hidden]){display:flex;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;background:rgba(10,18,26,.92);color:#fff;font-size:18px;font-weight:700;text-align:center;padding:20px}}
+body.pc-on #live .lv-rinkwrap{touch-action:none}
+@media (pointer:coarse){body.pc-on #lvSide{display:none!important}.pc-net{width:126px;height:78px;right:10px;top:8px}
+ .pc-pad{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px))}
+ .pc-hud{top:6px;bottom:auto;max-width:60%}}
+@media (pointer:coarse){body.pc-on #live .lv-ctrl label,body.pc-on #lvStats,body.pc-on #lvKeyMo,body.pc-on #lvMyCall{display:none!important}}
+/* phone landscape: the rink fits the height it has (it overflowed by ~60px since the broadcast strip) */
+@media (max-height:500px) and (orientation:landscape){#live .lv-rinkwrap{align-self:stretch;min-height:0}#live #rink{height:100%;width:auto;max-height:100%;max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -3983,7 +4009,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random",prOn:0,prTiers:2,prT1:"auto",prT2:"auto",prSplit:"strength",prMove:2,prPlayoff:1,prChamp:"po",prCap:0,physPuck:0},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random",prOn:0,prTiers:2,prT1:"auto",prT2:"auto",prSplit:"strength",prMove:2,prPlayoff:1,prChamp:"po",prCap:0,physPuck:0,pcOn:0,pcPlen:3,pcStats:"result"},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -4025,6 +4051,9 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["keyPrompts","Key-moment prompts",SW,"In your live games, the game stops at turning points and asks what you want to do.",{1:"Going into the 3rd, protecting a late lead, when the other team takes over, your first power play, and overtime: pick a plan (each choice changes your tactics, bench or goalie).",0:"No key-moment stops. You can still make every call from the Coaching tab."}],
  ["highlights","Highlights reel",SW,"Replays of the goals and biggest hits after a live game.",{1:"After the final, a Highlights button replays every goal (and the biggest hits) on the rink.",0:"No replays."}],
  ["smartSpeed","Smart speed",SW,"Slows a live game down for the big moments.",{1:"The last two minutes of a close game, overtime, power plays and a pulled goalie play at a slower speed (up to 3x). A Next key moment button skips ahead.",0:"Games always run at the speed you pick."}],
+ ["pcOn","Play as a skater (beta)",SW,"Before each of your live games, pick a skater to control (or just watch).",{1:"You control him while he's on the ice: skate, pass, shoot, deke, hit and poke check. The AI plays everyone else, changes lines and takes faceoffs. Keyboard, gamepad or touch (phones: landscape).",0:"Live games are watched as usual."}],
+ ["pcPlen","Playable period length",[[1,"1 minute"],[2,"2 minutes"],[3,"3 minutes"],[4,"4 minutes"],[5,"5 minutes"],[8,"8 minutes"],[10,"10 minutes"],[15,"15 minutes"],[20,"20 minutes"]],"Real minutes per period in a game you play (you can change it before each game).",{}],
+ ["pcStats","Playable games count",[["result","Result only"],["all","Result and stats"]],"What a game you play counts for.",{result:"The score counts in the standings (and the box score is kept), but players' season stats from it don't count, since short periods give short stat lines.",all:"Everything counts: the score and every player's stats."}],
  ["physPuck","Real puck (beta)",SW,"The puck is a physical object in live games: height, bounces, deflections, real rebounds.",{1:"Passes travel and can be picked off by sticks in the lane, saucer passes go over them, hard pucks bounce off skates, missed shots ring off the post or carry around the boards, and rebounds come off the part of the goalie the shot hit. Fast-sim games are unchanged.",0:"The classic live engine."}],
  ["bcLook","Broadcast look",SW,"A TV-style scorebug, momentum bar, ticker and storylines in live games.",{1:"Scorebug with team colors, power-play and empty-net clocks, a momentum bar, a scrolling ticker, and tonight's storylines at puck drop.",0:"The plain scoreboard."}],
  ["sfx","Sound effects",SW,"Sound in live games.",{1:"Shots, hits, whistles, the goal horn and the crowd.",0:"Live games are silent."}],
@@ -4070,7 +4099,7 @@ const SECTIONS=[["Season & playoffs","How long the season runs and how the playo
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
  ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","setPlays","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
- ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","physPuck","banners","sfx"]],["Promotion & relegation","Tiers, who moves up and down, and how champions are decided.",["prMove","prPlayoff","prChamp","prCap"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot","prOn","prTiers","prT1","prT2","prSplit"]]];
+ ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","physPuck","banners","sfx"]],["Playable games","Play as one of your skaters in your live games (beta).",["pcOn","pcPlen","pcStats"]],["Promotion & relegation","Tiers, who moves up and down, and how champions are decided.",["prMove","prPlayoff","prChamp","prCap"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot","prOn","prTiers","prT1","prT2","prSplit"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
 const DEPS={olyManage:v=>+v.oly,olyEvery:v=>+v.oly,olyAt:v=>+v.oly,olySize:v=>+v.oly,olyStop:v=>+v.oly,ptsW:v=>v.ptsPreset==="custom",ptsOTW:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOW:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsOTL:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOL:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsL:v=>v.ptsPreset==="custom",ptsT:v=>v.ptsPreset==="custom"&&v.otAfter==="tie",otSk:v=>+v.otLen>0,staffMode:v=>+v.coaching,sysMode:v=>+v.coaching,fireable:v=>+v.coaching,capOn:v=>v.contracts!=="off",capAmt:v=>v.contracts!=="off",capGrow:v=>v.contracts!=="off",
  capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl,fdOrder:v=>+v.fantasy,fdSlot:v=>+v.fantasy,prTiers:v=>+v.prOn,prT1:v=>+v.prOn,prT2:v=>+v.prOn&&+v.prTiers===3,prSplit:v=>+v.prOn,prMove:v=>+v.prOn,prPlayoff:v=>+v.prOn,prChamp:v=>+v.prOn,prCap:v=>+v.prOn&&v.contracts!=="off"};
@@ -4756,6 +4785,7 @@ function brain(dt){fightHazard(dt);if(LV.fight)return;const L=LV.L,pk=LV.pk,own=
     return take(top)}}
   // Beaten on a drive to the net: the defender may hook or trip him.
   if(fx>40&&top&&dist(top,own)<5&&Fr(si,top.x,top.y)[0]<fx&&Math.random()<1-Math.exp(-penOdds(top.p,.3*PENK)*dt)&&callPenalty(top,["Hooking","Tripping","Holding"]))return;
+  if(!(typeof pcSkip==="function"&&pcSkip(own))){
   // In trouble deep in his own end: clear it.
   if(fx<-55&&P>.7&&Math.random()<1-Math.exp(-1*dt))return dump(own,si);
   if(chgForced(si)&&fx<20&&P>.2&&Math.random()<1-Math.exp(-2.2*dt))return dump(own,si); // your call: get it deep and change
@@ -4777,7 +4807,7 @@ function brain(dt){fightHazard(dt);if(LV.fight)return;const L=LV.L,pk=LV.pk,own=
   if(LV.t>=LV.nextPass){const r=pickReceiver(own,si,P);if(r)return passTo(own,r);LV.nextPass=LV.t+2+Math.random()*2.5}
   own.goal=carrierGoal(own,si,fx,fy);
   // Working the puck at the point with teammates down low: keep it inside the blue line.
-  if(LV.zone[si]&&fx>BLUE-3&&sk5(si).some(m=>m!==own&&Fr(si,m.x,m.y)[0]>BLUE)){const[gx,gy]=Fr(si,own.goal[0],own.goal[1]);if(gx<29)own.goal=Wd(si,29,gy)}}
+  if(LV.zone[si]&&fx>BLUE-3&&sk5(si).some(m=>m!==own&&Fr(si,m.x,m.y)[0]>BLUE)){const[gx,gy]=Fr(si,own.goal[0],own.goal[1]);if(gx<29)own.goal=Wd(si,29,gy)}}}
  // Stick fouls away from the puck happen too (undisciplined teams more often).
  if(!(L.ot&&!L.po))for(const si of[0,1])if(Math.random()<.0009*PENK*dt){const sk=sk5(si);if(sk.length){const p=weighted(sk,sk.map(d=>Math.max(5,100-d.p.r.dis)**2));if(Math.random()<penOdds(p.p,.55))callPenalty(p,PEN_STICK)}}
  if(LV.face)return; // a whistle (penalty) just stopped play
@@ -4898,7 +4928,7 @@ function physics(dt,noPuck,lineup=noPuck){const pk=LV.pk,own=pk.owner;
  LV.bodies=[...LV.dots.flatMap(t=>skD(t).filter(d=>d.p)),...LV.ghosts];
  LV.dots.forEach((team,si)=>team.forEach((d,k)=>{if(!d.p)return;
   if(k===5&&d.leaving){const o=doorPt(si,d);d.goal=[o.x,o.y]} // pulled: heading for the bench
-  else if(k===5){const[pfx,pfy]=Fr(si,pk.x,pk.y),out=.6+2.4*tn(d.p,"aggr");d.goal=Wd(si,-86+Math.max(0,Math.min(out,(pfx+89)/40*out/2)),Math.max(-2.5,Math.min(2.5,pfy*.12)))}
+  else if(k===5){const[pfx,pfy]=Fr(si,pk.x,pk.y),out=.6+2.4*tn(d.p,"aggr");d.goal=Wd(si,(typeof pcGX==="function"?pcGX(pfx,out):-86+Math.max(0,Math.min(out,(pfx+89)/40*out/2))),(typeof pcGY==="function"?pcGY(si,pfx,pfy):Math.max(-2.5,Math.min(2.5,pfy*.12))))}
   if(!d.goal)d.goal=[d.x,d.y];
   let[tx,ty]=k===5&&!d.leaving?d.goal:keepOut(...clampRink(d.goal[0],d.goal[1]));
   // Getting around the net and crease. Behind the goal line, a skater heading out front first gets wide of the post
@@ -8214,7 +8244,7 @@ const cxOnSkip=()=>!!(LV&&LV.ig&&LV.ig.me>=0&&!LV.L.allstar&&!LV.ig.auto&&(!isCa
 // off by sticks within reach (saucer passes go over them). Missed shots carry on past the net. Rebounds come off the part
 // of the goalie the shot hit. Decisions (who passes, who shoots, save or goal) are still the engine's; this is the layer under them.
 const PZ={G:32,BOARD:3.3,GLASS_END:8,GLASS_SIDE:5.5,E_BOARD:.42,T_BOARD:.9,EASY:28,HARD:115,REACH:4.3,PICK:.95,SKATE:.25,POST:.6};
-const pzOn=()=>{try{return !!(LV&&LV.L)&&+(cfg().physPuck??0)===1}catch(e){return false}};
+const pzOn=()=>{try{return !!(LV&&LV.L)&&(+(cfg().physPuck??0)===1||!!LV.L.pc)}catch(e){return false}}; // playable games always use the real puck
 const pzC=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Inward normal + contact point when (x,y) is outside the rink (same shape as clampRink).
 function pzWall(x,y){const ax=Math.abs(x),ay=Math.abs(y);
@@ -8342,10 +8372,211 @@ function pzReach(dt){const pk=LV.pk;if(pk.owner||pk.pass||LV.fly||LV.face||LV.go
  for(const d of sk5(D.si))if(d.p&&dist(d,pk)<9){const[,fy]=Fr(D.si,d.x,d.y);d.chase=false;d.goal=Wd(D.si,BLUE-3,fy*.8)}}}catch(e){}return r}}
 
 try{OLY_CFG["Live games"].push("physPuck");OLY_KEYS.push("physPuck")}catch(e){}
+// ===== v71: playable games, phase 2 — control one skater in a live game =====
+// Setting pcOn: before each of your live games a sheet asks who you play as (or "Just watch"). You control that skater while
+// he's on the ice; the AI plays everyone else, changes lines and runs faceoffs. Playable games run in real time with their own
+// period length (pcPlen, default 3 min) at natural pace (no short-period squeeze), with the real puck. pcStats decides whether
+// players' season stats count (the score always does).
+const PC={on:false,pid:null,si:0,me:null,key:{},touch:{mx:0,my:0,a:false,b:false,c:false},prev:{a:false,b:false,c:false},
+ shoot:null,pass:null,cd:0,idle:0,aim:{x:0,y:0},auto:false,bot:null,stat:null,ui:null};
+const pcC=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pcLive=()=>!!(LV&&LV.L&&LV.L.pc&&!LV.final&&PC.on);
+function pcDot(){if(!pcLive())return null;const T=LV.dots[PC.si];for(let k=0;k<5;k++){const d=T[k];if(d&&d.p&&d.p.id===PC.pid&&!d.leaving)return d}return null}
+// The AI makes no puck decisions for you (brain's carrier block is skipped for your skater), unless you're on autopilot.
+function pcSkip(own){return pcLive()&&!PC.auto&&own===PC.me&&!!PC.me}
+
+// ---------- input: keys, touch, gamepad ----------
+const PC_KEYS={arrowleft:"l",a:"l",arrowright:"r",d:"r",arrowup:"u",w:"u",arrowdown:"dn",s:"dn"," ":"a",j:"a",k:"b",l:"c",e:"c"};
+function pcKeys(e,down){if(!pcLive()||PC.bot)return;const m=PC_KEYS[e.key.toLowerCase()];if(!m)return;if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ e.preventDefault();e.stopPropagation();PC.key[m]=down}
+addEventListener("keydown",e=>pcKeys(e,true),true);addEventListener("keyup",e=>pcKeys(e,false),true);
+function pcInput(){if(PC.bot)return PC.bot();const K=PC.key,T=PC.touch;let x=(K.r?1:0)-(K.l?1:0)+T.mx,y=(K.u?1:0)-(K.dn?1:0)+T.my,a=!!(K.a||T.a),b=!!(K.b||T.b),c=!!(K.c||T.c);
+ try{for(const g of navigator.getGamepads?navigator.getGamepads():[]){if(!g)continue;const gx=g.axes[0]||0,gy=-(g.axes[1]||0);if(Math.hypot(gx,gy)>.18){x+=gx;y+=gy}
+  const bt=i=>!!(g.buttons[i]&&g.buttons[i].pressed);if(bt(2)||bt(7))a=true;if(bt(0))b=true;if(bt(1))c=true}}catch(e){}
+ const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y,a,b,c}}
+// Screen (x right, y up) -> rink (x right, y down).
+const pcW=i=>({x:i.x,y:-i.y});
+
+// ---------- each game step, after the AI has made its calls ----------
+function pcStep(dt){const d=pcDot();if(d!==PC.me){PC.shoot=null;PC.pass=null}PC.me=d;if(!d||LV.face||LV.fly||LV.goal)return;
+ const I=pcInput(),pk=LV.pk,mine=pk.owner===d,w=pcW(I),mag=Math.hypot(w.x,w.y),si=PC.si;
+ // edges
+ const pa=I.a&&!PC.prev.a,ra=!I.a&&PC.prev.a,pb=I.b&&!PC.prev.b,rb=!I.b&&PC.prev.b,pc=I.c&&!PC.prev.c;PC.prev={a:I.a,b:I.b,c:I.c};
+ PC.cd=Math.max(0,PC.cd-dt);
+ if(!mine){if(PC.shoot)PC.shoot=null;if(PC.pass)PC.pass=null}
+ // shooting: hold to wind up (the stick aims), release to shoot
+ if(mine&&pa&&!PC.pass)PC.shoot={t0:LV.t};
+ if(PC.shoot){PC.aim={x:I.x,y:I.y};if(ra||LV.t-PC.shoot.t0>1.6){const ch=pcC((LV.t-PC.shoot.t0)/.9,0,1);PC.shoot=null;if(mine)return pcFire(d,ch)}}
+ // passing: tap = pass, hold = saucer
+ if(mine&&pb&&!PC.shoot)PC.pass={t0:LV.t,dir:mag>.2?w:null};
+ if(PC.pass){if(mag>.2)PC.pass.dir=w;if(rb||LV.t-PC.pass.t0>.9){const sau=LV.t-PC.pass.t0>.28;const dir=PC.pass.dir;PC.pass=null;if(mine)return pcPass(d,dir,sau)}}
+ if(mine&&pc)pcDeke(d,w);
+ // no puck: J/Space = body check, K = poke check
+ if(!mine&&pa&&PC.cd<=0)pcHit(d);
+ if(!mine&&pb&&PC.cd<=0)pcPoke(d);
+ // skating: the stick sets where he goes; let go of it (without the puck) and he finds his spot on his own after a moment
+ PC.idle=mag>.15||I.a||I.b?0:PC.idle+dt;
+ if(PC.shoot){d.goal=[d.x+d.vx*.35,d.y+d.vy*.35]}
+ else if(mag>.15){d.goal=[d.x+w.x/mag*30*Math.min(1,mag*1.15),d.y+w.y/mag*30*Math.min(1,mag*1.15)];d.chase=false;d.back=false}
+ else if(mine||PC.idle<1.2){d.goal=[d.x+d.vx*.22,d.y+d.vy*.22];d.chase=false}
+ // (idle without the puck for over 1.2 s: the AI's spot for him stands)
+}
+{const B=brain;brain=function(dt){PC.me=pcDot();const r=B(dt);try{if(pcLive())pcStep(dt)}catch(e){console.warn(e)}return r}}
+// Dekes make you harder to strip for a moment.
+{const P0=pressureOn;pressureOn=function(d,si){const r=P0(d,si);if(d&&d===PC.me&&LV.t<(d.pcDk||0))r.P*=.35;return r}}
+
+// ---------- your actions ----------
+function pcFacing(d){const sp=Math.hypot(d.vx,d.vy);if(sp>3)return{x:d.vx/sp,y:d.vy/sp};return{x:sgn(teamOf(d),LV.per),y:0}}
+// Pass to the teammate closest to where you point (or where you're skating). Hold for a saucer over sticks.
+function pcPass(d,dir,sau){const si=teamOf(d),u=dir?(l=>({x:dir.x/l,y:dir.y/l}))(Math.hypot(dir.x,dir.y)||1):pcFacing(d);
+ const mates=sk5(si).filter(m=>m!==d&&m.p);if(!mates.length)return;
+ const sc=m=>{const dx=m.x-d.x,dy=m.y-d.y,r=Math.hypot(dx,dy)||1,c=(dx*u.x+dy*u.y)/r;return c*1.6-r/140+(c>.75?.4:0)};
+ const t=mates.sort((a,b)=>sc(b)-sc(a))[0];passTo(d,t);const p=LV.pk.pass;
+ if(p){const r=dist(d,t);if(sau){p.sauc=Math.min(1.5,.7+r/70);if(!p._sv){p.v*=.82;p._sv=1}}else if(p.sauc){p.sauc=0;p.v/=.82}}
+ PC.stat&&PC.stat.pass++}
+// Deke: a quick cut to one side; harder to strip for .7 s. Fast and loose hands can fumble it.
+function pcDeke(d,w){const f=pcFacing(d);let side=w&&Math.hypot(w.x,w.y)>.2?Math.sign(-f.y*w.x+f.x*w.y)||1:(PC.dk=-(PC.dk||1));
+ const px=-f.y*side,py=f.x*side;d.vx+=px*9;d.vy+=py*9;d.pcDk=LV.t+.7;
+ const sp=Math.hypot(d.vx,d.vy),ph=(d.p.r.ph||70)/100;if(Math.random()<.05*(1-ph)*sp/20){const pk=LV.pk;pk.owner=null;pk.vx=d.vx*.6+px*6;pk.vy=d.vy*.6+py*6;feed(`${elapsed(LV.t,LV.L.P)} · ${d.p.name} loses the puck on the deke`)}
+ PC.stat&&PC.stat.deke++}
+// Body check: the puck carrier within reach (or anyone, but that's interference).
+function pcHit(d){const si=teamOf(d),pk=LV.pk,L=LV.L,f=pcFacing(d);
+ const c=sk5(1-si).filter(o=>o.p&&dist(o,d)<5.5).sort((a,b)=>(a===pk.owner?-5:0)+dist(a,d)-((b===pk.owner?-5:0)+dist(b,d)))[0];
+ PC.cd=.9;if(!c){d.vx*=.75;d.vy*=.75;return}
+ const ok=Math.random()<pcC(.62+(d.p.r.chk-(c.p.r.bal||70))/90+(Math.hypot(d.vx,d.vy)-12)/60,.15,.92);
+ if(!ok){d.vx*=.4;d.vy*=.4;feed(`${elapsed(LV.t,L.P)} · ${c.p.name} sidesteps ${d.p.name}'s check`);PC.stat&&PC.stat.miss++;return}
+ LV.stat.hits++;play("hit");(L.hitL=L.hitL||[]).push([d.p,si]);c.flash=performance.now();PC.stat&&PC.stat.hit++;
+ const had=pk.owner===c;if(had){pk.owner=null;pk.vx=c.vx*.5+(Math.random()-.5)*14;pk.vy=c.vy*.5+(Math.random()-.5)*14;LV.carrier=null}
+ feed(`${elapsed(LV.t,L.P)} · Hit by ${d.p.name} on ${c.p.name}${had?", puck knocked loose":""}`);afterHit(d,c);
+ // Penalties from what you did: no puck = interference; flying in = charging; from behind = boarding.
+ const sp=Math.hypot(d.vx,d.vy),behind=(c.vx*f.x+c.vy*f.y)>4,odds=k=>Math.random()<pcC(penOdds(d.p,k)*8,0,.8);
+ if(!had&&odds(.09)&&callPenalty(d,["Interference"]))return;if(sp>22&&odds(.05)&&callPenalty(d,["Charging"]))return;if(behind&&odds(.06)&&callPenalty(d,["Boarding"]))return}
+// Poke check: the carrier within stick reach in front of you; a miss from behind can be a trip.
+function pcPoke(d){const si=teamOf(d),pk=LV.pk,L=LV.L,o=pk.owner;PC.cd=.7;if(!o||teamOf(o)===si||dist(o,d)>6.8)return;
+ const ok=Math.random()<pcC(.34+(d.p.r.stk-(o.p.r.ph||70))/75,.08,.72);
+ if(ok){const dx=pk.x-d.x,dy=pk.y-d.y,r=Math.hypot(dx,dy)||1;pk.owner=null;LV.carrier=null;pk.vx=dx/r*(14+Math.random()*12);pk.vy=dy/r*(14+Math.random()*12);LV.stat.takeaways++;o.flash=performance.now();
+  feed(`${elapsed(LV.t,L.P)} · ${d.p.name} pokes it away from ${o.p.name}`);PC.stat&&PC.stat.poke++;return}
+ const f=pcFacing(o),behind=((d.x-o.x)*f.x+(d.y-o.y)*f.y)<0;if(behind&&dist(o,d)<4.5&&Math.random()<pcC(penOdds(d.p,.1)*8,0,.5))callPenalty(d,["Tripping","Hooking","Slashing"])}
+
+// ---------- your shot: aimed, then judged by where the puck goes and where the goalie can get to ----------
+// The goalie in his set stance (dy across, his glove side positive when gs>0; z up, feet), plus what he can reach in the time he has
+// (free seconds after his reaction). Close in, a good goalie is often already down in the butterfly. Returns the part, or null.
+function pcCover(dy,z,free,g,close,bfSet){const ps=soGA(g,1),size=.9+.12*ps,gs=(g&&g.hand==="R")?1:-1,glv=dy*gs>0,ad=Math.abs(dy);
+ const bf=bfSet||(z<1.2&&Math.random()<pcC((free+.04+.06*ps)/.16,0,1)); // reads the release and drops (more often with time)
+ if(!bf&&ad<.36&&z<.62&&Math.random()>.25+.35*ps)return null; // through the five-hole: caught standing (a good one closes it)
+ if(ad<1.0*size&&z<(bf?3.25:3.7))return z<2.3?"body":"chest";
+ if(z<1.15){const pad=bf?2.6*size+free*3:1.4*size+free*12;if(ad<pad)return"pad";if(!bf&&ad<1.8&&z<.25)return"stick"}
+ const hx=(glv?1.55:1.5)*size,hz=glv?2.5:2.4,reach=(glv?.9:.88)+.12*ps+free*6.5*(.8+.4*ps);
+ if(Math.hypot(ad-hx,z-hz)<reach)return glv?"glove":"blocker";
+ if(z>=1.15&&z<2&&ad<1.35*size+free*6)return bf?"pad":"body";return null}
+function pcSpotName(u,v){let best=NET[0],bd=9;for(const n of NET){const dd=(n[1]-u)**2+(n[2]-v)**2;if(dd<bd){bd=dd;best=n}}return best[0]}
+function pcFire(d,charge){const L=LV.L,pk=LV.pk,si=teamOf(d),s=sgn(si,LV.per),net={x:s*89,y:0},r=dist(pk,net),A=PC.aim;
+ pk.owner=null;pk.pass=null;LV.carrier=null;LV.rel=null;LV.stat.att++;PC.stat&&PC.stat.shots++;
+ const act=L.pens.filter(p=>LV.t>=p.t&&LV.t<p.end),pp=act.some(p=>p.side!==si)&&!act.some(p=>p.side===si),sh=act.some(p=>p.side===si)&&!act.some(p=>p.side!==si);
+ // aim: across the net from the stick's up/down (screen up = the far side as drawn), high when you push toward the net
+ const along=A.x*s,u=pcC(-A.y,-1,1),v=pcC(.3+(along>0?along*.62:along*.28),.03,.93);
+ const oneT=LV.t-(d.recvT??-9)<.7,slap=charge>.85&&r>32,type=oneT?"One-timer":slap?"Slapshot":charge<.3?"Snapshot":"Wrist shot";
+ const acc=(slap||oneT?d.p.r.ssa:d.p.r.wsa)||70,sp=Math.hypot(d.vx,d.vy),mph=Math.round(shotMph(d.p,type)*(.72+.28*charge));
+ const sd=.85*(.3+r*.028)*(1.35-acc/100)*(1.25-.35*charge)*(1+sp/45)*(slap?1.3:1)*(oneT?1.15:1)*(.85+.3*(1-perf(d.p)));
+ const gauss=()=>{let a=0;for(let i=0;i<3;i++)a+=Math.random()-.5;return a/.5};
+ let ty=u*2.5+gauss()*sd,tz=v*3.7+gauss()*sd*.6;const tx=s*89;
+ // (u is in rink y: screen up = rink -y; the net spans y -3..3 whichever way you attack)
+ ty=pcC(ty,-12,12);
+ const fly=(o)=>{LV.fly=Object.assign({side:si,shooter:d.p,fx:pk.x,fy:pk.y,mph,left:.45,dur:.45},o)};
+ // blocked: a body in the lane
+ const tgt={x:tx,y:ty};for(const o of sk5(1-si))if(o.p&&segDist(o,pk,tgt)<1.7&&dist(o,pk)>2.5&&dist(o,net)<r&&Math.random()<.55*o.p.r.blk/75*(.5+tn(o.p,"block"))){LV.stat.blocks++;PC.stat&&PC.stat.blk++;
+  return fly({kind:"block",o,tx:o.x,ty:o.y,tz:.4,left:.18,dur:.18})}
+ if(Math.abs(ty)>2.9||tz>3.95||tz<0){LV.stat.misses++;PC.stat&&PC.stat.miss++;const m=Math.abs(ty)>2.9?(Math.abs(ty)<3.4&&tz<4?"post":"wide"):"high";
+  return fly({kind:"miss",tx,ty:m==="post"?Math.sign(ty)*2.58:ty,tz:pcC(tz,.1,7),pzMiss:m,enIce:false})}
+ const g=L.sides[1-si].g,gd=LV.dots[1-si][5],en=!gd.p||LV.pulled[1-si];
+ let goal=true,part=null,gy=0,gz=tz;
+ if(!en){const gx=gd.x,tg=pcC((gx-pk.x)/((tx-pk.x)||1e-3),0,1);gy=pk.y+(ty-pk.y)*tg;gz=.1+(tz-.1)*tg;let dy=(gy-gd.y)*s; // relative to him, his left = -
+  const T=dist(pk,gd)/(mph*1.4667),screen=sk5(si).some(o=>o!==d&&segDist(o,pk,tgt)<2.6&&dist(o,net)<16),rf=soGA(g,0),ps=soGA(g,1);
+  const react=(.3-.12*rf)*(.7+.6*Math.random())+(screen?.16:0)+(oneT?.07:0)+(1-Math.min(1,enOf(g)/70))*.05,misread=Math.random()<.05+.08*(1-rf)+(screen?.08:0),free=misread?0:Math.max(0,T-react),move=free*(6+5*ps);
+  dy=Math.sign(dy)*Math.max(0,Math.abs(dy)-move*.5); // he slides some way toward it; hands and pads do the rest
+  const close=r<28,bfSet=close&&Math.random()<.3+.3*ps-(screen?.15:0);
+  part=pcCover(dy,gz,free,g,close,bfSet);goal=!part}
+ const e={t:LV.t,side:si,type:goal?"goal":"shot",shooter:d.p,goalie:g,on:[skOn(0).map(x=>x.p),skOn(1).map(x=>x.p)],pp,sh,ot:L.ot,shot:{type,mph},ea:LV.pulled[si],pc:1};
+ if(en){e.goalie=null;e.en=true}else gTire(g,1.6);
+ if(goal){e.helpers=LV.chainTeam===si?LV.chain.filter(p=>p!==d.p).slice(0,2):[];const su=pcC(ty/2.6*s,-.95,.95),sv=pcC(tz/3.7,.03,.95);
+  e.spot={name:pcSpotName(su,sv),u:su,v:sv,hand:""};LV.tally.set(d.p,(LV.tally.get(d.p)||0)+1);e.n=LV.tally.get(d.p);PC.stat&&PC.stat.goals++;
+  return fly({kind:"sog",e,tx:s*90.5,ty,tz})}
+ PC.stat&&PC.stat.saves++;return fly({kind:"sog",e,tx:gd.x-s*.8,ty:gy,tz:gz,pzPart:part==="chest"?"body":part})}
+
+// ---------- the game: real time, its own period length, natural pace ----------
+function pcPrep(L,plen){const k=paceK();L.lf/=k.lf;L.clk=1;if(L.sys)L.sys.forEach(s=>{s.rate/=k.rate;s.pen/=k.pen});
+ L.P=plen*60;L.reg=3*L.P;if(L.po)L.otLen=L.P;else if(L.otLen)L.otLen=Math.min(L.otLen,L.P)}
+{const S0=bcSpeed;bcSpeed=function(){if(!pcLive())return S0();if(pcPortrait())return 0;const d=PC.me||pcDot();if(!d)return 4;const pk=LV.pk;if(pk.pass&&pk.pass.to===d)return .55;return 1}}
+const pcPortrait=()=>{try{return matchMedia("(pointer:coarse)").matches&&innerHeight>innerWidth}catch(e){return false}};
+// Penalties scale with the period (a 3-minute period: ~42 s minors).
+{const C0=callPenalty;callPenalty=function(d,names){const r=C0(d,names);try{if(r&&LV.L.pc){const q=LV.L.pens[LV.L.pens.length-1];q.end=q.t+120*Math.max(.35,LV.L.P/1200)}}catch(e){}return r}}
+// Goalies square up to the puck in playable games (the classic engine keeps its own, calibrated, placement).
+function pcGX(pfx,out){if(!(LV&&LV.L&&LV.L.pc))return -86+Math.max(0,Math.min(out,(pfx+89)/40*out/2));const r=pfx+89;return -88.5+Math.min(2.6,r/30*1.6+out*.3*Math.min(1,r/25))}
+function pcGY(si,pfx,pfy){if(!(LV&&LV.L&&LV.L.pc))return Math.max(-2.5,Math.min(2.5,pfy*.12));const gx=Math.max(.5,pcGX(pfx,1.8)+89);return Math.max(-3.2,Math.min(3.2,pfy*gx/Math.max(4,pfx+89)))}
+// Season stats: "Result only" keeps every player's season line as it was (the score, standings and box score still count).
+{const C1=commitLive;commitLive=function(L){if(!L||!L.pc||(cfg().pcStats??"result")==="all")return C1(L);
+ const keep=[];try{L.sides.forEach(sd=>{const t=league.teams[sd.ti];[...t.players,...(t.minors||[])].forEach(p=>keep.push([p,p.s?JSON.parse(JSON.stringify(p.s)):p.s]))})}catch(e){}
+ const r=C1(L);keep.forEach(([p,s])=>{p.s=s});try{save()}catch(e){}return r}}
+
+// ---------- who you play as ----------
+function pcEligible(L){try{return +(cfg().pcOn??0)===1&&!L.allstar&&!isOly()&&!L.pcAsked&&L.sides.some(sd=>sd.ti===league.me)}catch(e){return false}}
+{const O0=openLive;openLive=function(L){const r=O0(L);try{if(pcEligible(L)&&LV&&LV.L===L&&!LV.headless){L.pcAsked=true;LV.run=false;pcPick(L)}}catch(e){console.warn(e)}return r}}
+function pcPick(L){const si=L.sides[0].ti===league.me?0:1,sd=L.sides[si];let dlg=$("pcPick");if(!dlg){dlg=el("dialog","pc-pick");dlg.id="pcPick";document.body.append(dlg)}
+ const plen=el("select");[1,2,3,4,5,8,10,15,20].forEach(m=>{const o=el("option","",m+" min");o.value=m;if(m===+(cfg().pcPlen??3))o.selected=true;plen.append(o)});
+ const rows=sd.sk.filter(p=>p.pos!=="G").map((p,i)=>{const b=el("button","pc-row");b.type="button";const ln=i<12?`Line ${Math.floor(i/3)+1}`:`Pair ${Math.floor((i-12)/2)+1}`;
+  b.append(el("b","",`#${p.num??""} ${p.name}`),el("span","",`${p.pos} · ${ln} · OVR ${p.ovr}`));b.onclick=()=>{dlg.close();pcStart(L,si,p,+plen.value)};return b});
+ const watch=el("button","","Just watch");watch.type="button";watch.onclick=()=>{dlg.close();if(LV&&LV.L===L)LV.run=true};
+ dlg.replaceChildren(el("h3","","Play as…"),el("p","pc-sub","Control one skater while he's on the ice. The AI plays everyone else and changes lines."),
+  el("label","pc-plen","Period length ",plen),el("div","pc-list",...rows),el("div","pc-foot",watch));
+ dlg.oncancel=e=>{e.preventDefault()};dlg.showModal()}
+function pcStart(L,si,p,plen){pcPrep(L,plen);L.pc={pid:p.id,si,plen};PC.on=true;PC.pid=p.id;PC.si=si;PC.key={};PC.shoot=PC.pass=null;PC.auto=false;
+ PC.stat={shots:0,goals:0,saves:0,miss:0,blk:0,pass:0,deke:0,hit:0,poke:0};LV.pzOn=true;
+ feed(`🎮 You're playing as ${p.name} (#${p.num??""}). ${plen}-minute periods, real time.`,true);pcUI(true);if(LV&&LV.L===L)LV.run=true}
+{const F0=finish;finish=function(){const r=F0();try{if(LV&&LV.L&&LV.L.pc){pcUI(false);const S=PC.stat;if(S)feed(`🎮 Your game: ${S.goals} G on ${S.shots} shots (${S.saves} saved, ${S.miss} missed, ${S.blk} blocked), ${S.pass} passes, ${S.hit} hits, ${S.poke} poke checks`,true)}}catch(e){}return r}}
+
+// ---------- on screen: your skater, aim, net view, touch controls ----------
+function pcUI(on){const wrap=document.querySelector("#live .lv-rinkwrap");if(!wrap)return;let U=PC.ui;
+ if(!U){U=PC.ui={hud:el("div","pc-hud"),net:el("canvas","pc-net"),pad:el("div","pc-pad"),joy:el("div","pc-joy",el("i")),turn:el("div","pc-turn","Turn your phone sideways to play")};
+  U.net.width=180;U.net.height=110;
+  const mk=(k,lab)=>{const b=el("button","pc-btn pc-"+k,lab);b.type="button";b.addEventListener("pointerdown",e=>{e.preventDefault();PC.touch[k]=true;b.classList.add("on")});
+   ["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>{PC.touch[k]=false;b.classList.remove("on")}));return b};
+  U.bA=mk("a","SHOOT");U.bB=mk("b","PASS");U.bC=mk("c","DEKE");U.pad.append(U.bC,U.bB,U.bA);
+  let jid=null,ox=0,oy=0;const R=56,T=PC.touch;
+  wrap.addEventListener("touchstart",e=>{if(!pcLive())return;for(const t of e.changedTouches){if(jid==null&&t.clientX<innerWidth*.5&&!t.target.closest(".pc-btn")){jid=t.identifier;ox=t.clientX;oy=t.clientY;U.joy.style.left=ox+"px";U.joy.style.top=oy+"px";U.joy.classList.add("on")}}},{passive:true});
+  wrap.addEventListener("touchmove",e=>{for(const t of e.changedTouches)if(t.identifier===jid){let dx=(t.clientX-ox)/R,dy=(t.clientY-oy)/R;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}T.mx=dx;T.my=-dy;U.joy.firstChild.style.transform=`translate(${dx*R*.6}px,${dy*R*.6}px)`;e.preventDefault()}},{passive:false});
+  const end=e=>{for(const t of e.changedTouches)if(t.identifier===jid){jid=null;T.mx=T.my=0;U.joy.classList.remove("on");U.joy.firstChild.style.transform=""}};wrap.addEventListener("touchend",end);wrap.addEventListener("touchcancel",end)}
+ if(on){wrap.append(U.hud,U.net,U.pad,U.joy,U.turn)}else{[U.hud,U.net,U.pad,U.joy,U.turn].forEach(x=>x.remove());PC.on=false;PC.me=null}
+ document.body.classList.toggle("pc-on",!!on)}
+function pcHud(){const U=PC.ui;if(!U||!pcLive())return;const d=PC.me,pk=LV.pk,mine=d&&pk.owner===d,p=(LV.L.sides[PC.si].sk.find(x=>x.id===PC.pid))||{};
+ const touch=matchMedia("(pointer:coarse)").matches;
+ U.hud.textContent=`🎮 #${p.num??""} ${p.name||""} · `+(!d?"on the bench (4×)":mine?(touch?"hold SHOOT + aim":"puck: J/Space hold + aim, release · K pass (hold: saucer) · L deke"):(touch?"HIT · POKE":"no puck: J/Space hit · K poke · let go: auto-skate"));
+ U.bA.textContent=mine?"SHOOT":"HIT";U.bB.textContent=mine?"PASS":"POKE";U.bC.style.visibility=mine?"visible":"hidden";
+ U.turn.hidden=!pcPortrait();U.net.style.display=PC.shoot&&d?"block":"none";if(PC.shoot&&d)pcDrawNet(d)}
+// The net from the shooter's side: the goalie's coverage now, and your aim dot.
+function pcDrawNet(d){const c=PC.ui.net,g=c.getContext("2d"),si=PC.si,s=sgn(si,LV.per),A=PC.aim,W=c.width,H=c.height,gd=LV.dots[1-si][5],G=LV.L.sides[1-si].g,pk=LV.pk;
+ g.clearRect(0,0,W,H);g.fillStyle="rgba(15,25,35,.8)";g.beginPath();g.roundRect(0,0,W,H,8);g.fill();
+ // drawn as the shooter sees it: his view of the goal line; his left on the left
+ const sc=Math.min((W-24)/7,(H-22)/4.6),cx=W/2,gy0=H-8,X=y=>cx+y*s*sc,Y=z=>gy0-z*sc;
+ g.fillStyle="rgba(255,255,255,.08)";g.fillRect(X(-3*s),Y(4),6*sc,4*sc);
+ if(gd.p){const tg=Math.max(.15,Math.min(1,(gd.x-pk.x)/((s*89-pk.x)||1e-3))),P=(y,z)=>[X(pk.y+(gd.y+y*s-pk.y)/tg),Y(.1+(z-.1)/tg)];
+  const ps=soGA(G,1),size=.9+.12*ps,gs=(G&&G.hand==="R")?1:-1,col="rgba(214,224,238,.88)",box=(y0,z0,y1,z1)=>{const[a,b]=P(y0,z0),[c2,d2]=P(y1,z1);g.fillRect(Math.min(a,c2),Math.min(b,d2),Math.abs(c2-a),Math.abs(d2-b))};
+  g.fillStyle=col;box(-1*size,0,1*size,3.7);box(-1.4*size,0,1.4*size,1.15);
+  const hand=(side,hz,r)=>{const[hx,hy]=P(side*1.52*size,hz);const[ex]=P(side*1.52*size+r,hz);g.beginPath();g.arc(hx,hy,Math.abs(ex-hx),0,Math.PI*2);g.fill()};
+  hand(gs,2.5,.9+.12*ps);g.fillStyle="rgba(190,205,225,.88)";hand(-gs,2.4,.88+.12*ps)}
+ g.strokeStyle="#e33";g.lineWidth=3;g.beginPath();g.moveTo(X(-3*s),Y(0));g.lineTo(X(-3*s),Y(4));g.lineTo(X(3*s),Y(4));g.lineTo(X(3*s),Y(0));g.stroke();
+ const along=A.x*s,u=pcC(-A.y,-1,1),v=pcC(.3+(along>0?along*.62:along*.28),.03,.93);
+ g.fillStyle="#ffd23a";g.strokeStyle="#111";g.lineWidth=1.5;g.beginPath();g.arc(X(u*2.5*s),Y(v*3.7),6,0,Math.PI*2);g.fill();g.stroke();
+ const ch=Math.min(1,(LV.t-(PC.shoot?PC.shoot.t0:LV.t))/.9);g.fillStyle="#3ad17a";g.fillRect(8,6,(W-16)*ch,4)}
+{const D0=drawRink;drawRink=function(){D0();try{if(!pcLive())return;pcHud();const d=PC.me;if(!d)return;const cv=$("rink"),g=cv.getContext("2d"),x=RX(d.x),y=RY(d.y),t=performance.now()/1000;
+ g.save();g.strokeStyle="#ffd23a";g.lineWidth=3;g.beginPath();g.arc(x,y,(3.2+.4*Math.sin(t*6))*RS,0,Math.PI*2);g.stroke();
+ if(PC.shoot&&LV.pk.owner===d){const s=sgn(PC.si,LV.per),A=PC.aim,u=pcC(-A.y,-1,1);g.setLineDash([6,5]);g.strokeStyle="rgba(255,210,58,.9)";g.lineWidth=2;g.beginPath();g.moveTo(RX(LV.pk.x),RY(LV.pk.y));g.lineTo(RX(s*89),RY(u*2.5));g.stroke();g.setLineDash([]);
+  const ch=Math.min(1,(LV.t-PC.shoot.t0)/.9);g.strokeStyle="#3ad17a";g.lineWidth=4;g.beginPath();g.arc(x,y,4.4*RS,-Math.PI/2,-Math.PI/2+ch*Math.PI*2);g.stroke()}
+ g.restore()}catch(e){console.warn(e)}}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v70 (4457970e46)";
+window.GAME_BUILD="v71 (ffe84a2db4)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
