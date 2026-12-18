@@ -1273,6 +1273,16 @@ body.pc-on #live .lv-rinkwrap{touch-action:none}
 .pr-chip.ok{background:#e3f4ea;color:#1d6b3c}.pr-chip.bad{background:#fbe7e7;color:#8b2a2a}
 @media (pointer:coarse){body.pc-on.pc-car #live .lv-ctrl label:not(.lv-keyl){display:inline-flex!important}}
 
+/* v73.2 career history + Hall of Fame */
+.ch-tabs{display:flex;gap:6px;margin:10px 0 4px}.ch-tabs button{margin:0;padding:6px 14px;border-radius:999px;font-weight:600}.ch-tabs button.on{background:var(--accent,#2f6fd8);color:#fff;border-color:transparent}
+.ch-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ch-top h3{margin:6px 0}.ch-mode{width:auto}
+.ch-scroll{overflow-x:auto;margin-top:6px}.ch-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ch-table th,.ch-table td{padding:6px 8px;border-bottom:1px solid var(--line,#e3e8ee);text-align:left;white-space:nowrap}.ch-table td.num,.ch-table th:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+.ch-table th:last-child,.ch-table td.ch-aw{text-align:left;white-space:normal;min-width:120px;color:var(--muted,#617384);font-size:12.5px}
+.ch-table tr.ch-tot td{font-weight:700;border-top:2px solid var(--line,#d5dde5)}.ch-table tr.ch-now td{font-style:italic}.ch-table tr.ch-early td{color:var(--muted,#617384)}
+.hof-link{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(47,111,216,.45);text-underline-offset:3px}.hof-link:hover{color:var(--accent,#2f6fd8)}
+.hof-filter{display:flex;align-items:center;gap:8px;margin:0 0 10px}.hof-filter select{width:auto}
+
 </style>
 </head>
 <body>
@@ -8790,10 +8800,72 @@ function pcBoxCard(b){const R=b&&b.pcard;if(!R)return null;return el("section","
  sel.onchange=()=>{d0&&d0();add()};add()}catch(e){console.warn(e)}return r}}
 {const I0=igInit;igInit=function(){const r=I0.apply(this,arguments);try{if(LV&&LV.L&&LV.L.pc)pcBenchOff()}catch(e){}return r}}
 
+// ===== v73.2: season-by-season career history, a Career tab on every player card, clickable Hall of Fame with filters =====
+// p.sh = [{yr, ti, tn, lg:"major"|"minor", s:{regular season}, ps:{playoffs}}], saved in newSeason before the season rolls into p.car/p.mcar.
+{const N=newSeason;newSeason=function(){try{if(league&&league.season){const yr=Math.max(1,seasonYear()-1),lg=league.flipped?"minor":"major",sk=sk_(),pk=pk_();
+ league.teams.forEach((t,ti)=>{const tn=league.flipped?t.farm:t.name;[...t.players,...t.minors].forEach(p=>{const s=p[sk],ps=p[pk];if(!(s&&s.gp)&&!(ps&&ps.gp))return;
+  const H=p.sh=p.sh||[];if(H.some(h=>h.yr===yr&&h.lg===lg))return;H.push({yr,ti,tn,lg,s:s?{...s}:null,ps:ps&&ps.gp?{...ps}:null})})})}}catch(e){console.warn(e)}return N.apply(this,arguments)}}
+// Find any player by id: on a club, a free agent, retired.
+function anyPlayer(id){for(const t of league.teams){const p=[...t.players,...t.minors].find(x=>x.id===id);if(p)return{p,t,level:t.players.includes(p)?"players":"minors"}}
+ const f=(league.fa||[]).find(x=>x.id===id);if(f)return{p:f,t:null,level:"fa"};const r=(league.retired||[]).find(x=>x.id===id);if(r)return{p:r,t:null,level:"retired"};return null}
+const hofEntry=id=>(league.hof||[]).find(h=>h.id===id);
+
+// ---------- the Career tab ----------
+function careerTab(p){const G=p.pos==="G",box=el("div","ch-wrap"),mode=el("select","ch-mode");mode.append(new Option("Regular season","s"),new Option("Playoffs","ps"));
+ const cols=G?[["GP","gp"],["W","w"],["L","l"],["SV%",s=>s.sa?fmtPct(1-(s.ga||0)/s.sa):"—"],["GAA",s=>s.toi?((s.ga||0)*3600/s.toi).toFixed(2):"—"],["SO","so"]]
+  :[["GP","gp"],["G","g"],["A","a"],["P",s=>(s.g||0)+(s.a||0)],["+/-",s=>{const v=s.pm||0;return(v>0?"+":"")+v}],["PIM","pim"]];
+ const val=(s,c)=>typeof c[1]==="function"?c[1](s||{}):String((s||{})[c[1]]||0);
+ const awBy=yr=>(p.aw||[]).filter(a=>a.y===yr).map(a=>{const d=[...AW,POAW].find(x=>x.k===a.k);return d?(a.lg==="minor"?"Minor ":"")+d.title:""}).filter(Boolean).join(", ");
+ const draw=()=>{const k=mode.value,rows=[];
+  for(const h of(p.sh||[]).slice().sort((a,b)=>a.yr-b.yr||(a.lg==="major"?-1:1))){const s=h[k];if(!s||!s.gp)continue;rows.push({yr:yrLabel(h.yr),tn:h.tn,lg:h.lg==="major"?"Major":"Minor",s,aw:awBy(h.yr)})}
+  // this season, still going
+  const live=k==="s"?[["s","major"],["ms","minor"]]:[["ps","major"],["mps","minor"]];
+  const here=anyPlayer(p.id);for(const[key,lg]of live){const s=p[key];if(s&&s.gp){const t=here&&here.t;rows.push({yr:yrLabel(seasonYear())+" (now)",tn:t?(lg==="major"?t.name:t.farm):"—",lg:lg==="major"?"Major":"Minor",s,aw:"",now:1})}}
+  // seasons before records were kept: what the career totals hold beyond the saved lines
+  const tot=(lg)=>{const c=lg==="major"?(k==="s"?p.car:p.pcar):(k==="s"?p.mcar:p.mpcar);return c||{}},rec=(lg)=>sumStats(...(p.sh||[]).filter(h=>h.lg===lg).map(h=>h[k]||{}));
+  const early=[];for(const lg of["major","minor"]){const T=tot(lg),R=rec(lg),d={};let any=false;for(const f in T){d[f]=(T[f]||0)-(R[f]||0);if(f==="gp"&&d[f]>0)any=true}if(any)early.push({yr:"Earlier seasons",tn:"(before season-by-season records)",lg:lg==="major"?"Major":"Minor",s:d,aw:"",early:1})}
+  const maj=sumStats(tot("major"),p[k==="s"?"s":"ps"]||{}),min=sumStats(tot("minor"),p[k==="s"?"ms":"mps"]||{});
+  const tr=(r,cls)=>el("tr",cls||(r.now?"ch-now":r.early?"ch-early":""),el("td","",r.yr),el("td","",r.tn),el("td","",r.lg),...cols.map(c=>el("td","num",val(r.s,c))),el("td","ch-aw",r.aw||""));
+  const head=el("tr","",...["Season","Team","League",...cols.map(c=>c[0]),"Awards"].map(h=>el("th","",h)));
+  const totals=[["Major league career",maj],["Minor league career",min]].filter(([,s])=>s&&s.gp).map(([n,s])=>el("tr","ch-tot",el("td","",n),el("td","",""),el("td","",""),...cols.map(c=>el("td","num",val(s,c))),el("td","","")));
+  const all=[...early,...rows];
+  tb.replaceChildren(all.length||totals.length?el("table","ch-table",head,...all.map(r=>tr(r)),...totals):el("p","aw-line",k==="s"?"No games played yet.":"No playoff games yet."))};
+ const tb=el("div","ch-scroll");mode.onchange=draw;
+ const titles=[p.rings?`${p.rings}× champion`:"",p.mtitles?`${p.mtitles} minor-league title${p.mtitles>1?"s":""}`:""].filter(Boolean).join(" · ");
+ box.append(el("div","ch-top",el("h3","","Career history"),mode),...(titles?[el("div","aw-line",titles)]:[]),tb);draw();return box}
+{const S=showCard;showCard=function(found){const r=S.apply(this,arguments);try{if(!found||!found.p)return r;const box=$("card"),head=box.querySelector(".pc-head");if(!head||box.querySelector(".ch-tabs"))return r;
+ const p=found.p;if(found.level==="retired"){const h=hofEntry(p.id),sub=head.querySelector(".pc-sub");if(sub)sub.textContent=h?`Retired · Hall of Fame, class of ${yrLabel(h.yr)}`:"Retired";head.querySelectorAll(".pc-actions button").forEach(b=>{if(!/✕/.test(b.textContent))b.hidden=true})}
+ const rest=[...box.children].filter(x=>x!==head),car=careerTab(p);car.hidden=true;
+ const b1=el("button","on","Profile"),b2=el("button","","Career"),tabs=el("div","ch-tabs",b1,b2);[b1,b2].forEach(b=>b.type="button");
+ const pick=c=>{b1.classList.toggle("on",!c);b2.classList.toggle("on",c);rest.forEach(x=>x.hidden=c);car.hidden=!c;showCard.tab=c?"car":"pro"};b1.onclick=()=>pick(false);b2.onclick=()=>pick(true);
+ head.after(tabs);tabs.after(car);if(showCard.tab==="car")pick(true)}catch(e){console.warn(e)}return r}}
+
+// ---------- Hall of Fame: open a member's card; filter by who you know ----------
+function hofKnown(P,how){if(!P)return false;const sh=P.sh||[],ten=Object.keys(P.ten||{});
+ if(how==="club")return sh.some(h=>h.ti===league.me)||ten.some(k=>+k.split("|")[0]===league.me);
+ const pairs=how==="coach"&&league.career?(league.career.hist||[]).map(h=>({yr:h.yr,tn:[h.team]})):how==="mates"&&league.pcar?(league.pcar.hist||[]).map(h=>({yr:h.yr,tn:String(h.team).split(" / ")})):[];
+ if(!pairs.length)return false;if(sh.length)return sh.some(s=>pairs.some(q=>q.yr===s.yr&&q.tn.includes(s.tn)));
+ const names=new Set(pairs.flatMap(q=>q.tn));return ten.some(k=>{const[i,lg]=k.split("|"),t=league.teams[+i];return t&&names.has(lg==="minor"?t.farm:t.name)})}
+{const H=showHof;showHof=function(){const r=H.apply(this,arguments);try{const list=$("hofList");if(!list)return r;
+ let f=$("hofFilter");if(!f){f=el("select","");f.id="hofFilter";f.setAttribute("aria-label","Filter the Hall of Fame");list.before(el("div","hof-filter",el("span","","Show "),f));f.onchange=()=>{showHof.f=f.value;showHof()}}
+ const opts=[["all","Everyone"],["club","Played for your club"],...(league.career?[["coach","Played for teams you coached"]]:[]),...(league.pcar?[["mates","Your teammates"]]:[])];
+ f.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));f.value=opts.some(o=>o[0]===showHof.f)?showHof.f:"all";
+ const H2=[...(league.hof||[])].reverse(),cards=[...list.querySelectorAll(".hof-card")];let shown=0;
+ cards.forEach((c,i)=>{const h=H2[i];if(!h)return;const P=anyPlayer(h.id);const ok=f.value==="all"||hofKnown(P&&P.p,f.value);c.hidden=!ok;if(ok)shown++;
+  const b=c.querySelector(".hof-h b");if(b&&P&&!b.classList.contains("hof-link")){b.classList.add("hof-link");b.tabIndex=0;b.setAttribute("role","button");b.title="Open player card";const go=()=>showCard(P);b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter")go()}}});
+ let none=$("hofNone");if(!none){none=el("p","aw-line","No Hall of Famers match.");none.id="hofNone";list.after(none)}none.hidden=!(H2.length&&!shown)}catch(e){console.warn(e)}return r}}
+// A Hall of Famer keeps his whole record (retired players are otherwise saved as a summary only): his card, ratings and
+// season-by-season history, with his last season added (he retires before that season rolls over).
+{const C=hofCheck;hofCheck=function(p,teamName){const ok=C.apply(this,arguments);try{if(ok){const h=league.hof[league.hof.length-1];if(h&&h.id===p.id&&!h.p){const yr=Math.max(1,seasonYear()-1),ti=league.teams.findIndex(t=>t.name===teamName||t.farm===teamName);
+ const P=JSON.parse(JSON.stringify(p));P.sh=P.sh||[];const add=(s,ps,lg,tn)=>{if((s&&s.gp||ps&&ps.gp)&&!P.sh.some(x=>x.yr===yr&&x.lg===lg))P.sh.push({yr,ti,tn,lg,s:s&&s.gp?{...s}:null,ps:ps&&ps.gp?{...ps}:null})};
+ const t=league.teams[ti];add(p.s,p.ps,"major",t?t.name:teamName);add(p.ms,p.mps,"minor",t?t.farm:teamName);
+ for(const[a,b]of[["s","car"],["ms","mcar"],["ps","pcar"],["mps","mpcar"]]){P[b]=sumStats(P[b],P[a]);delete P[a]}h.p=P}}}catch(e){console.warn(e)}return ok}}
+{const A=anyPlayer;anyPlayer=function(id){const r=A(id);if(r)return r;const h=hofEntry(id);return h&&h.p?{p:h.p,t:null,level:"retired"}:null}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v73 (f25ca404bf)";
+window.GAME_BUILD="v73 (bc4feb50ed)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
