@@ -1261,6 +1261,12 @@ body.pc-on #live .lv-rinkwrap{touch-action:none}
 /* phone landscape: the rink fits the height it has (it overflowed by ~60px since the broadcast strip) */
 @media (max-height:500px) and (orientation:landscape){#live .lv-rinkwrap{align-self:stretch;min-height:0}#live #rink{height:100%;width:auto;max-height:100%;max-width:100%}}
 
+/* v72 player career */
+.pc-grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pc-grp{display:flex;flex-direction:column;gap:4px}.pc-grp>b{font-size:13px;color:var(--muted,#617384);text-transform:uppercase;letter-spacing:.4px}
+.pc-tr{display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 10px;text-align:left;font-size:14px;min-height:36px}
+.pc-tr small{color:var(--muted,#617384);font-size:11.5px;margin-left:8px}
+
 </style>
 </head>
 <body>
@@ -1670,7 +1676,7 @@ function showMenu(){const cur=localStorage.getItem("hockey.cur"),slots=slotList(
  out.push(el("div","mn-grid",
   opt("🏒","New owner mode game","Run a whole organization: roster, trades, lines, the draft and your farm team.",()=>openSetup()),
   opt("📋","New coach career","Start as an assistant, a farm coach, a head coach or a GM. Build a reputation, field job offers, survive the owner and chase the Hall of Fame.",()=>openSetup("coach")),
-  opt("⛸️","New player career","Create a player and live his career, from draft day to retirement.",null,"Later"),
+  opt("⛸️","New player career","Create a player and live his career: play your games, earn the coach's trust, train, get traded, retire.",()=>openSetup("player"),"Beta"),
   opt("🏆","Custom tournament","Your own tournament: clubs, countries or a mix, in groups, knockouts, a round robin or double elimination.",()=>tnSetup()),opt("🏅","Olympic tournament","Nations, a group stage, knockouts and medal games, using players from one of your leagues or a new world.",()=>olySetup()),
   opt("🥅","Shootout","Take the shots yourself: skate in, deke, pick your spot. Play goal against their shooters too. Clubs or countries, 3 or 5 rounds.",()=>soOpen(),"New"),
   opt("📂","Import a save","Load a game exported from this or another browser.",()=>$("mnImp").click())));
@@ -3143,7 +3149,7 @@ const ctOn=()=>!!(league&&!isOly()&&ctLevel()!=="off");
 const ctAdv=()=>ctOn()&&ctLevel()==="adv";
 // The salary cap can be switched off on its own: salaries still scale from the cap amount, but there's no limit and no floor.
 const capOnF=()=>+(cfg().capOn??1)===1;
-const ctUserRuns=()=>!isCareer()||can("roster"); // in a coaching career without GM powers, the CPU GM handles contracts
+const ctUserRuns=()=>!(isCareer()||(league&&league.mode==="player"))||can("roster"); // in a coaching career without GM powers, the CPU GM handles contracts
 const ctMaj=t=>league.flipped?t.minors:t.players,ctFarm=t=>league.flipped?t.players:t.minors,ctOrg=t=>[...t.players,...t.minors];
 function CT(){const L=league.ct||(league.ct={});if(L.cap==null){L.cap=+cfg().capAmt||95.5;L.base=+cfg().capAmt||95.5}if(!L.mkt)L.mkt=1;return L}
 const capNow=()=>CT().cap,capSc=()=>capNow()/95.5,capLim=()=>capOnF()?capNow():Infinity;
@@ -5350,7 +5356,7 @@ function igAcc(ti){const t=league.teams[ti];if(!t||t.allstar||!coachingOn()||!t.
  const cs=(full?[S.aOff,S.aDef]:[league.flipped?(S.dev||S.hc):S.hc]).filter(c=>c&&c.r);if(!cs.length)return .7;const tac=cs.reduce((a,c)=>a+c.r.tac,0)/cs.length;
  return .45+.5*Math.max(0,Math.min(1,(tac-45)/45))}
 const igLm=ti=>{const t=league.teams[ti];return!!(coachingOn()&&t&&t.staff&&t.staff.hc&&(t.staff.hc.spec||[]).includes("lm"))};
-const igCanCall=()=>!isCareer()||can("lines");
+const igCanCall=()=>!(isCareer()||(league&&league.mode==="player"))||can("lines");
 // ---------- Live games ----------
 function igInit(){const L=LV.L;LV.ig=null;if(!igOn()||L.allstar)return;
  const me=isOly()&&!league.oly.manage?-1:L.sides.findIndex(sd=>sd.ti===league.me);
@@ -8573,10 +8579,148 @@ function pcDrawNet(d){const c=PC.ui.net,g=c.getContext("2d"),si=PC.si,s=sgn(si,L
   const ch=Math.min(1,(LV.t-PC.shoot.t0)/.9);g.strokeStyle="#3ad17a";g.lineWidth=4;g.beginPath();g.arc(x,y,4.4*RS,-Math.PI/2,-Math.PI/2+ch*Math.PI*2);g.stroke()}
  g.restore()}catch(e){console.warn(e)}}}
 
+// ===== v72: Player career (playable phase 3, part 1) =====
+// You are one player. A CPU front office runs your club (lines, trades, contracts); you play your games live (or sim them),
+// earn experience from what you do on the ice, spend it on your ratings, and earn the coach's trust, which decides your line.
+// league.mode==="player", league.pcar = {pid, xp, pts, trust, snap, hist[], log[], req, ret}.
+const isPC=()=>!!(league&&league.mode==="player"&&league.pcar&&!league.pcar.ret);
+const PCAR=()=>league.pcar;
+function pcarFind(){if(!league||!league.pcar)return null;const id=league.pcar.pid;for(let i=0;i<league.teams.length;i++){const t=league.teams[i];for(const lv of["players","minors"]){const p=(t[lv]||[]).find(x=>x.id===id);if(p)return{p,ti:i,t,lv}}}
+ const fa=(league.fa||[]).find(x=>x.id===id);return fa?{p:fa,ti:-1,t:null,lv:"fa"}:null}
+const pcarMe=()=>{const f=pcarFind();return f&&f.p};
+// Which club he's on, and whether that's the big club (flip-aware: players/minors swap while the farm league sims).
+function pcarWhere(){const f=pcarFind();if(!f||f.ti<0)return f;const major=(f.lv==="players")!==!!league.flipped;return Object.assign(f,{major})}
+
+// ---------- permissions: you're a player ----------
+{const c0=can;can=function(w){if(league&&league.mode==="player")return w==="view";return c0(w)}}
+{const L0=careerLock;careerLock=function(){L0();try{if(!isPC())return;document.body.classList.add("career");const nv=document.querySelector('nav [data-g="career"]');if(nv){nv.hidden=false;nv.textContent="My career"}
+ const dis=(sel,why)=>document.querySelectorAll(sel).forEach(b=>{b.disabled=true;b.title=why});
+ dis("#mine button,#fa button","The front office makes roster moves.");dis("#draftView td button,#autopick","The front office makes the picks.");dis("#swap,#auto","The coach sets the lineup.");
+ document.querySelectorAll("#lines select").forEach(x=>x.disabled=true);["myteam","transfer"].forEach(id=>{const b=$(id);if(b)b.disabled=true});
+ if(league.off){const d=$("done");if(d){d.disabled=false;d.title="The front office finishes the offseason."}}}catch(e){console.warn(e)}}}
+{const S0=showCareer;showCareer=function(){if(isPC()||(league&&league.mode==="player"))return pcarView();return S0()}}
+// The coach sets your club's lines (simDay does it for career coaches who can't).
+{const D0=simDay;simDay=function(){if(isPC()&&league.teams[league.me])try{autoLines(league.teams[league.me])}catch(e){}const r=D0();try{pcarTick(false)}catch(e){console.warn(e)}return r}}
+{const P0=poDay;poDay=function(k){const r=P0(k);try{pcarTick(false)}catch(e){console.warn(e)}return r}}
+// Coach's trust moves you up or down the lineup: (trust-50)/8 overall points when the lines are set.
+{const A0=autoLines;autoLines=function(t){const me=isPC()?pcarMe():null,on=me&&[...t.players,...(t.minors||[])].includes(me);let o;if(on){o=me.ovr;me.ovr=o+Math.round((PCAR().trust-50)/8)}
+ try{return A0(t)}finally{if(on)me.ovr=o}}}
+
+// ---------- after every game: experience and trust ----------
+const PCAR_EXP={F:[.85,.55,.32,.15],D:[.5,.32,.18]};
+function pcarSlot(p,t){const L=t&&t.lines||[],i=L.indexOf(p.id);if(i<0)return{txt:"Healthy scratch / not dressed",k:9};if(i<12)return{txt:`Line ${Math.floor(i/3)+1}`,k:Math.floor(i/3),g:"F"};if(i<18)return{txt:`Pair ${Math.floor((i-12)/2)+1}`,k:Math.floor((i-12)/2),g:"D"};return{txt:"Goalie",k:0,g:"G"}}
+function pcarStat(p){const z={gp:0,g:0,a:0,sog:0,pm:0,toi:0};for(const k of["s","ms"]){const s=p[k];if(!s)continue;for(const f in z)z[f]+=+(s[f]||0)}return z}
+function pcarTick(live,mins){if(!isPC())return;const C=PCAR(),W=pcarWhere();if(!W)return;const p=W.p,st=pcarStat(p),sn=C.snap||st;C.snap=st;
+ const dg=st.gp-sn.gp;if(dg<=0||dg>3)return;const g=st.g-sn.g,a=st.a-sn.a,sog=st.sog-sn.sog,pm=st.pm-sn.pm,pts=g+a,sc=live&&mins?Math.min(3,60/mins):1; // a short game you played counts like a full one
+ const slot=W.t?pcarSlot(p,W.t):{k:2,g:"F"},exp=((PCAR_EXP[p.pos==="D"?"D":"F"]||[])[slot.k]??.1)*dg;
+ const xp=6*dg+(10*g+7*a+1.5*sog+2*Math.max(0,pm))*sc+(live?8:0);C.xp+=xp;while(C.xp>=60){C.xp-=60;C.pts++}
+ C.trust=Math.max(0,Math.min(100,C.trust+((pts*sc-exp)*4+pm*1.2*sc+(live?.5:0))*(W.major?1:.7)+(50-C.trust)*.01*dg));
+ C.games=(C.games||0)+dg;if(live)C.live=(C.live||0)+1;
+ if(pts*sc>=3)pcarLog(`${g} goal${g===1?"":"s"} and ${a} assist${a===1?"":"s"} in one game`)}
+function pcarLog(txt){const C=PCAR();(C.log=C.log||[]).push(`${yrLabel(seasonYear())}: ${txt}`);if(C.log.length>200)C.log.shift()}
+// A game you played live: the stat line comes from the box (pcStats "result" keeps season stats; your experience still counts, scaled).
+{const C1=commitLive;commitLive=function(L){const pl=isPC()&&L&&L.pc,me=pl?pcarMe():null;let line=null;
+ if(pl&&me&&LV&&LV.L===L){try{const ls=liveStats(),r=ls.map.get(me);if(r)line=r}catch(e){}}
+ const out=C1(L);try{if(pl&&me){const C=PCAR(),st=pcarStat(me);if(line&&(cfg().pcStats??"result")!=="all"){ // stats didn't count: feed the game's line to the tick by hand
+   C.snap=st;const mins=(L.reg||3600)/60,sc=Math.min(3,60/mins),pts=line.g+line.a,W=pcarWhere(),slot=W&&W.t?pcarSlot(me,W.t):{k:2};const exp=(PCAR_EXP[me.pos==="D"?"D":"F"]||[])[slot.k]??.1;
+   C.xp+=6+(10*line.g+7*line.a+1.5*line.sog+2*Math.max(0,line.pm))*sc+8;while(C.xp>=60){C.xp-=60;C.pts++}C.trust=Math.max(0,Math.min(100,C.trust+(pts*sc-exp)*4+line.pm*1.2*sc+.5));C.games=(C.games||0)+1;C.live=(C.live||0)+1;
+   if(pts>=2)pcarLog(`${line.g} G, ${line.a} A in a game you played`)}
+  else pcarTick(true,(L.reg||3600)/60)}}catch(e){console.warn(e)}return out}}
+
+// ---------- your games: you take the ice automatically ----------
+{const K0=pcPick;pcPick=function(L){if(!(league&&league.mode==="player"))return K0(L);const me=pcarMe(),si=L.sides[0].ti===league.me?0:1,sd=L.sides[si];
+ if(me&&sd.sk.includes(me))return pcStart(L,si,me,+(cfg().pcPlen??3));feed(me?`${me.name} isn't dressed for this game.`:"",true);if(LV&&LV.L===L)LV.run=true}}
+{const E0=pcEligible;pcEligible=function(L){if(league&&league.mode==="player"){try{return !L.allstar&&!isOly()&&!L.pcAsked&&L.sides.some(sd=>sd.ti===league.me)}catch(e){return false}}return E0(L)}}
+
+// ---------- the career tab ----------
+const PCAR_COST=v=>v<70?1:v<80?2:v<88?3:4;
+function pcarView(){const box=$("careerBox");if(!box||!league.pcar)return;const C=PCAR(),W=pcarWhere(),p=W&&W.p;if(!p){box.replaceChildren(el("p","aw-line","Your player can't be found."));return}
+ const t=W.t,slot=t?pcarSlot(p,t):{txt:"Free agent"},st=pcarStat(p),k=p.k||null;
+ const trustW=v=>v>=80?"Go-to player":v>=60?"Trusted":v>=40?"Earning it":v>=20?"On thin ice":"In the doghouse";
+ const head=el("div","cr-top",el("div","",el("small","aw-line","Player career"),el("h2","",p.name,` #${p.num??""}`),
+   el("div","cr-job",...(t?[logoTag(t,W.major?"major":"minor")]:[]),el("div","",el("b","",t?(W.major?t.name:t.farm||t.name):"Free agent"),
+    el("div","aw-line",`${p.pos} · ${p.type} · age ${p.age} · shoots ${p.hand} · OVR ${p.ovr} (potential ${p.pot})`+(t?` · ${W.major?"":"farm team · "}${slot.txt}`:"")))),
+   el("div","aw-line",k&&k.sal?`Contract: ${money(k.sal)} a season, ${k.yrs} season${k.yrs===1?"":"s"} left`:"")),
+  el("div","cr-meters",meter("Coach's trust",C.trust,v=>trustW(v)+" ("+Math.round(v)+")"),meter("Experience to the next point",C.xp/60*100,()=>`${Math.round(C.xp)}/60 · ${C.pts} point${C.pts===1?"":"s"} to spend`)));
+ const play=el("button","primary","▶ Play my next game");play.onclick=()=>{try{$("watch").onclick()}catch(e){console.warn(e)}};
+ const req=el("button","",C.req?"Trade request pending…":"Request a trade");req.disabled=!!C.req||!t;req.onclick=()=>{if(!confirm("Ask the front office to trade you? It can take a few weeks, and the coach won't love it."))return;C.req={day:league.season.day};C.trust=Math.max(0,C.trust-10);pcarLog("asked for a trade");save();pcarView()};
+ const ret=el("button","mn-del","Retire…");ret.onclick=pcarRetire;ret.hidden=p.age<30;
+ // training: spend points, one sub-rating at a time
+ const grp=G=>{const keys=SUBS[G].map(x=>x).filter(([k])=>!PERSONAL.includes(k)&&!(k==="fo"&&p.pos==="D"));if(!keys.length)return null;
+  return el("div","pc-grp",el("b","",G),...keys.map(([k,lab])=>{const v=p.r[k],c=PCAR_COST(v),b=el("button","pc-tr",`${lab} ${v}`,el("small",""," +1 · "+c+" pt"+(c>1?"s":"")));b.type="button";b.disabled=C.pts<c||v>=99;
+   b.onclick=()=>{if(C.pts<c)return;C.pts-=c;p.r[k]=v+1;recalc(p);if(p.ovr>p.pot)p.pot=p.ovr;save();pcarView()};return b}))};
+ const train=el("section","co-sec",el("h3","","Training"),el("p","aw-line",C.pts?`You have ${C.pts} point${C.pts===1?"":"s"}. Each +1 costs more as a rating gets higher.`:"Play games to earn experience: goals, assists, shots and a good +/- earn more, and games you play live earn extra. Every 60 is a training point."),
+  el("div","pc-grps",...["Skating","Shooting","Playmaking","Defense","Physical"].map(grp).filter(Boolean)));
+ const yr=seasonYear(),line=s=>s&&s.gp?`${s.gp} GP · ${s.g||0} G · ${s.a||0} A · ${(s.g||0)+(s.a||0)} P · ${(s.pm||0)>=0?"+":""}${s.pm||0}`:"no games yet";
+ const stats=el("section","co-sec",el("h3","","This season"),el("p","",el("b","","Big club: "),line(p.s)),el("p","",el("b","","Farm team: "),line(p.ms)),
+  el("p","aw-line",`Career games tracked: ${C.games||0} (${C.live||0} played live)`));
+ const hist=(C.hist||[]).slice().reverse();
+ const car=el("section","co-sec",el("h3","","Career"),hist.length?el("table","cc-hist",el("tr","",...["Season","Club","GP","G","A","P","+/-","OVR"].map(h=>el("th","",h))),...hist.map(h=>el("tr","",...[yrLabel(h.yr),h.team,h.gp,h.g,h.a,h.g+h.a,h.pm,h.ovr].map(v=>el("td","",String(v)))))):el("p","aw-line","Your first season is under way."),
+  ...((C.log||[]).length?[el("details","",el("summary","","Career log"),...C.log.slice().reverse().map(x=>el("div","aw-line",x)))]:[]));
+ box.replaceChildren(head,el("div","co-btns",play,req,ret),train,el("div","cr-cols",stats,car))}
+
+// ---------- the season turns over: a line in the history, contracts, a trade request ----------
+{const N0=newSeason;newSeason=function(){try{if(isPC()&&!league.flipped){const C=PCAR(),W=pcarWhere();if(W&&W.p&&league.season){const p=W.p,s=p.s||{},ms=p.ms||{};
+  const cl=[...new Set([...(C.clubs||[]),W.t?W.t.name:"Free agent"])];C.clubs=[];(C.hist=C.hist||[]).push({yr:C.yr??seasonYear()-1,team:cl.join(" / "),gp:(s.gp||0)+(ms.gp||0),g:(s.g||0)+(ms.g||0),a:(s.a||0)+(ms.a||0),pm:(s.pm||0)+(ms.pm||0),ovr:p.ovr})}}}catch(e){console.warn(e)}
+ const r=N0.apply(this,arguments);try{if(isPC()){const C=PCAR(),me=pcarMe();C.yr=seasonYear();if(me)C.snap=pcarStat(me);C.trust=50+(C.trust-50)*.6}}catch(e){}return r}}
+// Follow your player wherever he ends up (trades, signings, waivers): your view is his club.
+function pcarFollow(){if(!isPC())return;const W=pcarFind();if(!W||W.ti<0||W.ti===league.me)return;const old=league.teams[league.me];league.me=W.ti;if(league.off)league.off.me=W.ti;try{$("team").value=W.ti}catch(e){}
+ (PCAR().clubs=PCAR().clubs||[]).push(old?old.name:"");pcarLog(`joined the ${W.t.name}`);PCAR().trust=45;(league.alerts=league.alerts||[]).push({type:"pcar",text:`You're now with the ${W.t.name}${old?` (from the ${old.name})`:""}.`});try{fillTeams()}catch(e){}}
+// A trade request: after 10-30 days the front office finds a deal (a player of similar value, same position group, comes back).
+function pcarTrade(){const C=PCAR();if(!C.req||league.off)return;const s=league.season;if(s.day-(C.req.day||0)<10+((C.req.seed=C.req.seed??rnd(21)))||s.day>=totalDays())return;
+ const W=pcarWhere();if(!W||!W.t)return;const me=W.p,g=me.pos==="D"?"D":"F",grpOf=p=>p.pos==="D"?"D":p.pos==="G"?"G":"F";
+ const opts=league.teams.map((t,i)=>({t,i})).filter(o=>o.i!==W.ti).map(o=>({...o,back:o.t.players.filter(p=>grpOf(p)===g&&!p.inj).sort((a,b)=>Math.abs(a.ovr-me.ovr)-Math.abs(b.ovr-me.ovr))[0]})).filter(o=>o.back);
+ if(!opts.length)return;const o=pick(opts),from=W.t,lv=W.lv,mine=from[lv],theirs=o.t.players;
+ mine.splice(mine.indexOf(me),1,o.back);theirs.splice(theirs.indexOf(o.back),1,me);[from,o.t].forEach(t=>{try{autoLines(t)}catch(e){}});
+ C.req=null;try{newsAdd("trade",2,`${o.t.name} acquire ${me.name}`,`The ${from.name} grant ${me.name}'s trade request, sending him to the ${o.t.name} for ${o.back.name}.`)}catch(e){}pcarFollow()}
+{const D1=simDay;simDay=function(){const r=D1();try{if(isPC()&&!league.flipped){pcarTrade();pcarFollow()}}catch(e){console.warn(e)}return r}}
+{const F0=fillTeams;fillTeams=function(){try{if(isPC()){const W=pcarFind();if(W&&W.ti>=0&&W.ti!==league.me){league.me=W.ti;try{$("team").value=W.ti}catch(e){}}}}catch(e){}return F0.apply(this,arguments)}}
+function pcarRetire(){const C=PCAR(),me=pcarMe();if(!me||!confirm(`Retire ${me.name}? His career ends here.`))return;
+ const h=C.hist||[],gp=h.reduce((a,x)=>a+x.gp,0),pts=h.reduce((a,x)=>a+x.g+x.a,0);pcarLog(`retired after ${h.length} season${h.length===1?"":"s"}: ${gp} games, ${pts} points`);C.ret=true;
+ alert(`${me.name} retires after ${h.length} season${h.length===1?"":"s"}: ${gp} games, ${pts} points.`);
+ if(confirm("Keep playing this league in owner mode? (Cancel returns to the main menu.)")){league.mode="owner";save();fillTeams()}else{league.mode="owner";save();showMenu()}}
+
+// ---------- a new career: create your player ----------
+const PL_LEVEL={raw:{age:18,base:57,pot:[86,93],lab:"Raw prospect (18): years away, the highest ceiling"},prospect:{age:20,base:63,pot:[82,89],lab:"Prospect (20): farm-team ready"},pro:{age:22,base:69,pot:[79,85],lab:"Pro-ready (22): fights for a big-club job now"}};
+function plSetupUI(){const box=$("careerSetup"),st={name:"",nat:"CAN",pos:"C",type:"Playmaker",hand:"L",lvl:"prospect"};box._pl=st;
+ const inp=(v,ph,on)=>{const i=el("input","");i.value=v;i.placeholder=ph;i.oninput=()=>on(i.value);return i},sel=(opts,v,on)=>{const s=document.createElement("select");opts.forEach(([k,l])=>s.append(new Option(l,k)));s.value=v;s.onchange=()=>on(s.value);return s};
+ const typeBox=el("span",""),desc=el("small","aw-line","");
+ const types=()=>{const g=st.pos==="D"?"D":"F",list=Object.keys(TYPES[g]);if(!list.includes(st.type))st.type=list[0];typeBox.replaceChildren(sel(list.map(x=>[x,x]),st.type,v=>st.type=v))};
+ box.replaceChildren(el("h3","","Your player"),el("div","co-form",el("label","",el("b","","Name"),inp("","Your player's name",v=>st.name=v)),
+  el("label","",el("b","","Country"),sel(Object.entries(NAT).map(([k,v])=>[k,v[0]]),"CAN",v=>st.nat=v)),
+  el("label","",el("b","","Position"),sel([["C","Center"],["LW","Left wing"],["RW","Right wing"],["D","Defenseman"]],"C",v=>{st.pos=v;types()})),
+  el("label","",el("b","","Style"),typeBox),el("label","",el("b","","Shoots"),sel([["L","Left"],["R","Right"]],"L",v=>st.hand=v)),
+  el("label","",el("b","","Starting point"),sel(Object.entries(PL_LEVEL).map(([k,v])=>[k,v.lab]),"prospect",v=>st.lvl=v))),
+  el("p","aw-line","Pick your club on the next step (or leave it on random). A CPU front office runs the club: you play. Games you play live use the Playable games settings (period length, what counts)."));types()}
+{const O0=openSetup;openSetup=function(mode){if(mode!=="player"){try{SW_STEPS[0].label="Your coach";$("create").textContent=mode==="coach"?"Start career":"Create league";const pt=$("pickteam"),o=pt&&[...pt.options].find(x=>x.value==="rnd");if(o)o.remove()}catch(e){}return O0(mode)}
+ O0("owner");$("setup").dataset.mode="player";$("create").textContent="Start career";$("setupTitle").textContent="New player career";$("careerSetup").hidden=false;plSetupUI();try{SW_STEPS[0].label="Your player";swGo(0)}catch(e){}
+ const pt=$("pickteam");if(pt&&![...pt.options].some(o=>o.value==="rnd")){pt.prepend(new Option("Random club","rnd"));pt.value="rnd"}}}
+{const C0=$("create").onclick;$("create").onclick=function(){const d=$("setup");if(d.dataset.mode!=="player")return C0.call(this);const st=$("careerSetup")._pl;if(!st||!st.name.trim())return alert("Give your player a name.");
+ const pt=$("pickteam");if(pt.value==="rnd"||pt.value===""){const o=[...pt.options].filter(x=>x.value!==""&&x.value!=="rnd");if(!o.length)return alert("Pick at least 8 clubs.");pt.value=pick(o).value}
+ d.dataset.mode="owner";C0.call(this);d.dataset.mode="player";if(!d.open&&league&&league.mode!=="player"){pcarStart(st);save();try{fillTeams()}catch(e){}}}}
+function pcarStart(st){const L=PL_LEVEL[st.lvl]||PL_LEVEL.prospect,g=st.pos==="D"?"D":"F",t=league.teams[league.me];
+ const p=makePlayer(st.pos,false);p.name=st.name.trim();p.nat=st.nat;p.age=L.age;p.hand=st.hand;p.you=true;
+ const lean=TYPES[g][st.type]||[0,0,0,0,0],tw=(typeof TWEAK!=="undefined"&&TWEAK[st.type])||{};
+ GROUPS.forEach((G,gi)=>SUBS[G].forEach(([k])=>{if(gi<5)p.r[k]=L.base+lean[gi]+rnd(7)-3+(tw[k]||0)}));
+ if(st.pos!=="C")p.r.fo-=st.pos==="D"?20:12;p.r.wrk=Math.max(p.r.wrk,72+rnd(12));p.r.coa=Math.max(p.r.coa,65+rnd(12));
+ recalc(p);p.type=st.type;p.pot=Math.max(p.ovr+6,L.pot[0]+rnd(L.pot[1]-L.pot[0]+1));
+ // on the roster: the big club if he's better than its weakest at his group, else the farm team; one player makes room
+ const grpOf=q=>q.pos==="D"?"D":q.pos==="G"?"G":"F",weak=t.players.filter(q=>grpOf(q)===g).sort((a,b)=>a.ovr-b.ovr)[0],big=weak&&p.ovr>=weak.ovr-1;
+ const list=big?t.players:t.minors,out=list.filter(q=>grpOf(q)===g).sort((a,b)=>a.ovr-b.ovr)[0];
+ if(out){list.splice(list.indexOf(out),1);(league.fa=league.fa||[]).push(out)}list.push(p);
+ try{const used=new Set([...t.players,...t.minors].map(q=>q.num));if(used.has(p.num)||p.num==null){for(const n of[9,19,91,17,27,8,13,22]){if(!used.has(n)){p.num=n;break}}}}catch(e){}
+ try{if(typeof ctFit==="function")ctFit(t)}catch(e){}try{autoLines(t)}catch(e){}
+ league.mode="player";league.pcar={pid:p.id,xp:0,pts:3,trust:50,games:0,live:0,hist:[],log:[],req:null,start:seasonYear(),yr:seasonYear()};league.set.pcOn=1;
+ league.pcar.snap=pcarStat(p);pcarLog(`signed with the ${t.name} (${big?"big club":"farm team"})`)}
+// The coach runs the bench and the game plan: no pregame plan for you, and the staff makes the in-game calls.
+{const G0=gameDialog;gameDialog=function(L,si,go){if(league&&league.mode==="player")return go();return G0(L,si,go)}}
+// Keep the career page current after anything that redraws the team (trades, sims, the offseason).
+{const W0=show;show=function(){const r=W0.apply(this,arguments);try{const b=$("careerBox");if(isPC()&&b&&b.offsetParent)pcarView()}catch(e){}return r}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v71 (ffe84a2db4)";
+window.GAME_BUILD="v72 (3312f6b350)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
