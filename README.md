@@ -2,4 +2,4 @@
 
 Play: open this site's GitHub Pages address on your phone, then Share > Add to Home Screen.
 
-Current build: v85 (504ef8fc76). Saves live on your device, not here: use Export save in the game for backups.
+Current build: v86 (7e7a63b2e9). Saves live on your device, not here: use Export save in the game for backups.
