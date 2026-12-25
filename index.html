@@ -1789,6 +1789,14 @@ dialog.ed-dlg{width:min(560px,calc(100vw - 20px));box-sizing:border-box;backgrou
 .tb-box{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:40;background:#101830;color:#fff;box-shadow:0 0 0 2px #0b1020,0 0 0 4px var(--gold);padding:10px 14px;display:grid;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box}.tb-box b{font:400 18.67px/1 var(--px);color:var(--gold)}.tb-box small{color:#c3d0ee}
 #live.tb-edit .pc-pad .pc-btn{outline:2px dashed var(--gold);outline-offset:3px;z-index:41}
 @media (max-height:500px){.tb-box{grid-template-columns:auto auto;gap:4px 14px;padding:6px 10px}.tb-box>b{grid-column:1/-1}}
+/* phones: keep pages clear of the side menu (sideways) and the bottom bar (upright) */
+@media (max-width:700px){main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}header{padding-top:calc(10px + env(safe-area-inset-top))}}
+@media (max-height:500px) and (orientation:landscape){
+ main{padding:8px 14px 24px calc(88px + env(safe-area-inset-left))}
+ header{padding:calc(6px + env(safe-area-inset-top)) 14px 6px calc(88px + env(safe-area-inset-left));min-height:0}
+ #live .tb-box{width:min(400px,46vw);left:calc(14px + env(safe-area-inset-left));right:auto;transform:none;padding:8px 10px;gap:6px 12px}
+ #live:has(.pc-pad.tb-left) .tb-box{left:auto;right:14px}
+}
 
 </style>
 </head>
@@ -11678,7 +11686,7 @@ $("live").addEventListener("close",()=>{if(TQ.on&&TQ.done)TQ.done()});
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v84 (7dbe0647ef)";
+window.GAME_BUILD="v84 (008c5b10cf)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
