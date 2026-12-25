@@ -1388,6 +1388,9 @@ body.pc-on:not(.pc-car) #live.bv .lv-ctrl label:has(#lvSpeed){display:none!impor
 .fc-help h3{margin:0 0 4px}.fc-help h4{margin:10px 0 4px;color:#ffcf33;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}.fc-help p{margin:0;color:#b9c5d0}
 .fc-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:4px 0;line-height:1.35}.fc-row b{color:#fff}.fc-help button{margin:12px 0 0;min-height:42px}
 
+/* v76 */
+.ai-more{margin:0 0 10px;font-size:14px}.ai-more summary{cursor:pointer;min-height:30px;font-weight:600;color:var(--blue,#2a62a8)}.ai-more .pc-plen{margin:4px 0 6px}
+
 </style>
 </head>
 <body>
@@ -4136,7 +4139,7 @@ function showOff(){const o=league.off;$("done").hidden=!o;
  $("fa").replaceChildren(...[...league.fa].sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>row(info(p),[["Sign",()=>{sign(t,p)}]])))}
 $("done").onclick=()=>{onMajor(finishOff);save();show()};
 const SPEEDS=[1,2,5,10,20,40];
-const cfg=()=>{const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random",prOn:0,prTiers:2,prT1:"auto",prT2:"auto",prSplit:"strength",prMove:2,prPlayoff:1,prChamp:"po",prCap:0,physPuck:0,pcOn:0,pcPlen:3,pcStats:"result",bvView:"side",bvZoom:90,bvMap:1,pcAssist:"light",pcDiff:"normal"},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
+let CFG_T=null;const cfg=()=>{if(CFG_T)return CFG_T;const o=Object.assign({games:82,po:16,series:7,lotto:16,draft:0,str:0,plen:20,speed:10,simple:0,banners:1,home:1,injuries:1,fog:1,sfx:1,fights:1,coaching:1,staffMode:"full",sysMode:"simple",fireable:0,ct:1,ctMode:"simple",capAmt:95.5,capFloor:.74,capGrow:4,asg:1,asgFmt:"classic",asgAt:.6,skills:1,tdl:1,tdlAt:.8,capOn:1,igc:1,igcChal:1,igcPause:1,igcHints:1,igcAlerts:1,shotK:1,ptsPreset:"nhl",ptsW:2,ptsOTW:2,ptsSOW:2,ptsOTL:1,ptsSOL:1,ptsL:0,ptsT:1,otLen:5,otSk:3,otAfter:"so",poOT:"sd",oly:1,olyEvery:4,olyAt:.55,olySize:12,olyStop:"watch",idCpu:0,diffCt:"normal",diffTr:"normal",smartSpeed:1,bcLook:1,keyPrompts:1,callCard:1,highlights:1,setPlays:1,fantasy:0,fdOrder:"snake",fdSlot:"random",prOn:0,prTiers:2,prT1:"auto",prT2:"auto",prSplit:"strength",prMove:2,prPlayoff:1,prChamp:"po",prCap:0,physPuck:0,pcOn:0,pcPlen:3,pcStats:"result",bvView:"side",bvZoom:90,bvMap:1,pcAssist:"light",pcDiff:"pro",pcDiffSk:"same",pcDiffG:"same",pcMates:"pro",aiWatch:1},league&&league.set);if(league&&league.set&&league.mode&&league.set._om!==league.mode){league.set._om=league.mode;if(league.mode==="coach")league.set.olyManage=o.olyManage=1}if(o.olyManage==null)o.olyManage=0;if(!o.contracts)o.contracts=o.ct===0||o.ct==="0"?"off":o.ctMode==="adv"?"adv":"simple";return o};
 const LEVELS=[[-8,"Very weak"],[-4,"Weak"],[0,"Average"],[4,"Strong"],[8,"Very strong"]],same=a=>a.map(v=>[v,v]);
 const SW="switch";
 // A field is [key, label, options, help, what each choice does]. Help (what the setting is) shows first; the last part follows the selection.
@@ -4181,11 +4184,15 @@ const FIELDS=[["games","Season length",same([20,40,60,82,84]).map(([v])=>[v,v+" 
  ["pcOn","Play as a skater (beta)",SW,"Before each of your live games, pick a skater to control (or just watch).",{1:"You control him while he's on the ice: skate, pass, shoot, deke, hit, poke, lift sticks and block shots (press Controls in the game for the list). The AI plays everyone else, changes lines and takes faceoffs. Keyboard, gamepad or touch (phones: landscape).",0:"Live games are watched as usual."}],
  ["pcPlen","Playable period length",[[1,"1 minute"],[2,"2 minutes"],[3,"3 minutes"],[4,"4 minutes"],[5,"5 minutes"],[8,"8 minutes"],[10,"10 minutes"],[15,"15 minutes"],[20,"20 minutes"]],"Real minutes per period in a game you play (you can change it before each game).",{}],
  ["pcAssist","Assists",[["off","Off"],["light","Light"],["full","Full"]],"How much help you get with the controls.",{off:"No help: passes go exactly where you point, your player stands still when you let go, no slow motion.",light:"Passes find the teammate you point at, open teammates are marked, your player finds his spot when you let go, and time slows a little when a pass comes to you.",full:"As light, plus your aim is pulled toward the opening, passes favor open teammates, and more slow motion."}],
- ["pcDiff","Playing difficulty",[["easy","Easy"],["normal","Normal"],["hard","Hard"]],"How sharp goalies and defenders are against you.",{}],
+ ["pcDiff","Playing difficulty",[["rookie","Rookie"],["semi","Semi-Pro"],["pro","Pro"],["allstar","All-Star"],["super","Superstar"]],"How smart and quick your opponents are in games you play.",{rookie:"Room to learn: loose gaps, slow reads, goalies who are late on passes.",semi:"Defenders keep you honest but leave openings.",pro:"A fair game: teams hold their structure and goalies are set for the first shot.",allstar:"Tight gaps, quick support, hard checks. Goalies read passes early.",super:"Double teams, almost no time or space, goalies who are nearly always square. You earn every goal."}],
+ ["pcDiffSk","Opposing skaters",[["same","Same as difficulty"],["rookie","Rookie"],["semi","Semi-Pro"],["pro","Pro"],["allstar","All-Star"],["super","Superstar"]],"Set the other team's skaters on their own.",{}],
+ ["pcDiffG","Opposing goalie",[["same","Same as difficulty"],["rookie","Rookie"],["semi","Semi-Pro"],["pro","Pro"],["allstar","All-Star"],["super","Superstar"]],"Set the other team's goalie on his own.",{}],
+ ["pcMates","Your teammates",[["rookie","Rookie"],["semi","Semi-Pro"],["pro","Pro"],["allstar","All-Star"],["super","Superstar"]],"How smart your own club's skaters and goalie are when you play.",{}],
  ["pcStats","Playable games count",[["result","Result only"],["all","Result and stats"]],"What a game you play counts for.",{result:"The score counts in the standings (and the box score is kept), but players' season stats from it don't count, since short periods give short stat lines.",all:"Everything counts: the score and every player's stats."}],
  ["bvView","Camera view",[["side","Broadcast, sideways"],["vert","Broadcast, vertical"],["classic","Classic full rink"]],"How the rink is shown in live games.",{side:"The camera follows the play. Your team always attacks to the right: the view turns around when the teams change ends.",vert:"The camera follows the play. Your team always attacks up the screen, like the shootout.",classic:"The whole rink at once, with a dot for each player."}],
  ["bvZoom","Camera zoom",[[48,"Very close"],[60,"Close"],[75,"Fairly close"],[90,"Medium"],[110,"Fairly wide"],[130,"Wide"],[205,"Whole rink"]],"How much ice the broadcast camera shows. The + and − buttons in a live game (or the mouse wheel) change it.",{}],
  ["bvMap","Mini-map",SW,"A small map of the whole rink in the corner of the broadcast view.",{1:"Shown.",0:"Hidden."}],
+ ["aiWatch","NHL-style team play",SW,"How teams play in the live games you watch.",{1:"Five-man units skate their club's systems, hold their gaps, support the puck and finish checks, and goalies track and recover.",0:"The older, looser play. (Games you play always use NHL-style team play.)"}],
  ["physPuck","Real puck (beta)",SW,"The puck is a physical object in live games: height, bounces, deflections, real rebounds.",{1:"Passes travel and can be picked off by sticks in the lane, saucer passes go over them, hard pucks bounce off skates, missed shots ring off the post or carry around the boards, and rebounds come off the part of the goalie the shot hit. Fast-sim games are unchanged.",0:"The classic live engine."}],
  ["bcLook","Broadcast look",SW,"A TV-style scorebug, momentum bar, ticker and storylines in live games.",{1:"Scorebug with team colors, power-play and empty-net clocks, a momentum bar, a scrolling ticker, and tonight's storylines at puck drop.",0:"The plain scoreboard."}],
  ["sfx","Sound effects",SW,"Sound in live games.",{1:"Shots, hits, whistles, the goal horn and the crowd.",0:"Live games are silent."}],
@@ -4231,7 +4238,7 @@ const SECTIONS=[["Season & playoffs","How long the season runs and how the playo
  ["Midseason","The All-Star break and the trade deadline.",["asg","asgFmt","asgAt","skills","tdl","tdlAt"]],["Olympics","The Winter Games, inside your league.",["oly","olyAt","olySize","olyManage","olyStop"]],["Clubs","Rebrands and relocations around the league.",["idCpu"]],["Difficulty","How hard the other side bargains with you.",["diffCt","diffTr"]],["Coaching","Coaches, their staffs, and how much of it you manage.",["coaching","staffMode","sysMode","fireable"]],
  ["In-game coaching","Calls during games, by you and by CPU coaches.",["igc","keyPrompts","setPlays","callCard","igcChal","igcPause","igcHints","igcAlerts"]],
  ["Contracts & salary cap","Salaries, the cap, re-signing and free agency.",["contracts","capOn","capAmt","capFloor","capGrow"]],["Draft & prospects","The lottery, the draft classes and how much you know about prospects.",["lotto","draft","fog"]],
- ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","physPuck","banners","sfx"]],["Camera","How live games look, playing or watching. The 🎥 button in a live game changes these too.",["bvView","bvZoom","bvMap"]],["Playable games","Play as one of your skaters in your live games (beta).",["pcOn","pcPlen","pcAssist","pcDiff","pcStats"]],["Promotion & relegation","Tiers, who moves up and down, and how champions are decided.",["prMove","prPlayoff","prChamp","prCap"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot","prOn","prTiers","prT1","prT2","prSplit"]]];
+ ["Live games","Watching games on the rink.",["speed","smartSpeed","bcLook","highlights","physPuck","aiWatch","banners","sfx"]],["Camera","How live games look, playing or watching. The 🎥 button in a live game changes these too.",["bvView","bvZoom","bvMap"]],["Playable games","Play as one of your skaters in your live games (beta).",["pcOn","pcPlen","pcAssist","pcDiff","pcDiffSk","pcDiffG","pcMates","pcStats"]],["Promotion & relegation","Tiers, who moves up and down, and how champions are decided.",["prMove","prPlayoff","prChamp","prCap"]],["New league","Only used when a league is created.",["str","fantasy","fdOrder","fdSlot","prOn","prTiers","prT1","prT2","prSplit"]]];
 // Options that only matter when another setting is on: hidden (and indented) otherwise.
 const DEPS={olyManage:v=>+v.oly,olyEvery:v=>+v.oly,olyAt:v=>+v.oly,olySize:v=>+v.oly,olyStop:v=>+v.oly,ptsW:v=>v.ptsPreset==="custom",ptsOTW:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOW:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsOTL:v=>v.ptsPreset==="custom"&&+v.otLen>0,ptsSOL:v=>v.ptsPreset==="custom"&&v.otAfter==="so",ptsL:v=>v.ptsPreset==="custom",ptsT:v=>v.ptsPreset==="custom"&&v.otAfter==="tie",otSk:v=>+v.otLen>0,staffMode:v=>+v.coaching,sysMode:v=>+v.coaching,fireable:v=>+v.coaching,capOn:v=>v.contracts!=="off",capAmt:v=>v.contracts!=="off",capGrow:v=>v.contracts!=="off",
  capFloor:v=>v.contracts!=="off"&&+v.capOn,asgFmt:v=>+v.asg,igcChal:v=>+v.igc,igcPause:v=>+v.igc,igcHints:v=>+v.igc,igcAlerts:v=>+v.igc,asgAt:v=>+v.asg,skills:v=>+v.asg,tdlAt:v=>+v.tdl,fdOrder:v=>+v.fantasy,fdSlot:v=>+v.fantasy,prTiers:v=>+v.prOn,prT1:v=>+v.prOn,prT2:v=>+v.prOn&&+v.prTiers===3,prSplit:v=>+v.prOn,prMove:v=>+v.prOn,prPlayoff:v=>+v.prOn,prChamp:v=>+v.prOn,prCap:v=>+v.prOn&&v.contracts!=="off"};
@@ -4813,7 +4820,7 @@ function lineRules(px,py){const pk=LV.pk,L=LV.L;
 function pressureOn(d,si){let P=0,top=null;sk5(1-si).forEach(o=>{const r=dist(o,d);if(r<7)P+=1-r/7;if(!top||r<dist(top,d))top=o});return{P,top}}
 // ---- Penalties come from what happens: hits, stick work, and beaten defenders who hook or trip. ----
 const PEN_ROUGH=["Roughing","Boarding","Charging","Cross-checking"],PEN_STICK=["Hooking","Holding","Slashing","Tripping","Interference","High-sticking"];
-const penOdds=(p,k)=>{k*=pressPen(p);const si=LV&&LV.sideOf?LV.sideOf.get(p):null,lead=si==null?0:(LV.L.lead||[0,0])[si],H=cfg().home;
+let penOdds=(p,k)=>{k*=pressPen(p);const si=LV&&LV.sideOf?LV.sideOf.get(p):null,lead=si==null?0:(LV.L.lead||[0,0])[si],H=cfg().home;
  return k*Math.pow(Math.max(5,100-p.r.dis)/30,1.5)*(.55+.9*tn(p,"temper"))*(1-.04*lead)*(si==null?1:si===0?1-.05*H:1+.05*H)*(1+.3*(LV.L.riv||0))*(LV.L.allstar?.12:1)*(si!=null&&LV.L.fx&&LV.L.fx[si]?LV.L.fx[si].pen:1)*(si!=null&&LV.L.plan?LV.L.plan[si].pen*(1+.3*(LV.L.riv||0)*(LV.L.plan[si].emo-1)):1)*(si!=null&&LV.L.sys?LV.L.sys[si].pen:1)};
 function callPenalty(d,names){const L=LV.L,si=teamOf(d);if(L.ot&&!L.po)return false;if(L.pens.some(q=>q.side===si&&LV.t<q.end))return false;
  const q={t:LV.t,side:si,p:d.p,end:LV.t+120,name:pick(names)};L.pens.push(q);LV.inBox=q;LV.stat.pens++;
@@ -4844,7 +4851,7 @@ function shootLive(d,si,q){const L=LV.L,pk=LV.pk,s=sgn(si,LV.per),g=L.sides[1-si
  pk.owner=null;pk.pass=null;LV.carrier=null;LV.stat.att++;
  const act=L.pens.filter(p=>LV.t>=p.t&&LV.t<p.end),pp=act.some(p=>p.side!==si)&&!act.some(p=>p.side===si),sh=act.some(p=>p.side===si)&&!act.some(p=>p.side!==si);
  // Blocked: a defender in the lane, more often with good shot blocking.
- for(const o of sk5(1-si))if(segDist(o,d,net)<2.2&&dist(o,d)>2.5&&dist(o,net)<q.r&&!(LV.spBlk&&Math.random()<LV.spBlk)&&Math.random()<.5*o.p.r.blk/75*(.5+tn(o.p,"block"))){LV.stat.blocks++;
+ for(const o of sk5(1-si))if(segDist(o,d,net)<(aiOn()?2.9:2.2)&&dist(o,d)>2.5&&dist(o,net)<q.r&&!(LV.spBlk&&Math.random()<LV.spBlk)&&Math.random()<(aiOn()?.6:.5)*o.p.r.blk/75*(.5+tn(o.p,"block"))){LV.stat.blocks++;
   LV.fly={kind:"block",side:si,o,shooter:d.p,fx:pk.x,fy:pk.y,tx:o.x,ty:o.y,left:.18,dur:.18};return}
  // The kind of shot: a one-timer right off a pass, otherwise whatever suits the spot and the shooter.
  const oneT=LV.t-(d.recvT??-9)<.8&&q.r<55,type=oneT?"One-timer":pickShot(d.p,q.r),slap=type==="One-timer"||type==="Slapshot",mph=shotMph(d.p,type);
@@ -4863,7 +4870,7 @@ function shootLive(d,si,q){const L=LV.L,pk=LV.pk,s=sgn(si,LV.per),g=L.sides[1-si
  const ag=tn(g,"aggr"),style=(q.r>28?1.1-.2*ag:1)*(reb?.85+.3*ag:1),scr=screen?1+.45*(1-tn(g,"screen")):1;
  // One-timers beat goalies moving across; slapshots and one-timers use the slapshot ratings.
  const skill=slap?slapScore(d.p):shotScore(d.p),kind=oneT?1+.12*(d.recvQ??.85):type==="Backhand"?.85:type==="Snapshot"?1.05:1;
- const pg=Math.max(.005,Math.min(.65,kind*q.xg*GOALK*(skill/75)**2.2*(78/(g.ovr*(.86+.14*Math.min(1,enOf(g)/60))))**2.5*L.lf*scr*style*(reb?1.7:1)*(LV.pulled[si]?1.5:1)*(bk?1.35:1)*(q.pp?1.9:1)*(LV.mom&&LV.mom.until>LV.t?(LV.mom.si===si?1.1:.95):1)*(1+.15*revK(d.p,L.sides[1-si].ti))*(sk5(1-si).some(o=>pRiv(d.p,o.p)>=30)?1.05:1)*Math.exp((iceFit(si).o-iceFit(1-si).d)/30)*(L.allstar?1.9:1)*Math.exp(-(((L.fx||[])[1-si]||{}).g||0)/30)*(L.sys?L.sys[si].gf*L.sys[1-si].ga:1)*(L.plan?L.plan[si].gf*L.plan[1-si].ga:1)*clutch*(.8+.2*perf(d.p)))),goal=Math.random()<pg;
+ const pg=Math.max(.005,Math.min(.65,aiShotK(d,si)*kind*q.xg*GOALK*(skill/75)**2.2*(78/(g.ovr*(.86+.14*Math.min(1,enOf(g)/60))))**2.5*L.lf*scr*style*(reb?1.7:1)*(LV.pulled[si]?1.5:1)*(bk?1.35:1)*(q.pp?1.9:1)*(LV.mom&&LV.mom.until>LV.t?(LV.mom.si===si?1.1:.95):1)*(1+.15*revK(d.p,L.sides[1-si].ti))*(sk5(1-si).some(o=>pRiv(d.p,o.p)>=30)?1.05:1)*Math.exp((iceFit(si).o-iceFit(1-si).d)/30)*(L.allstar?1.9:1)*Math.exp(-(((L.fx||[])[1-si]||{}).g||0)/30)*(L.sys?L.sys[si].gf*L.sys[1-si].ga:1)*(L.plan?L.plan[si].gf*L.plan[1-si].ga:1)*clutch*(.8+.2*perf(d.p)))),goal=Math.random()<pg;
  gTire(g,reb?2.6:1.6);
  const e={t:LV.t,side:si,type:goal?"goal":"shot",shooter:d.p,goalie:g,on:[skOn(0).map(x=>x.p),skOn(1).map(x=>x.p)],pp,sh,ot:L.ot,shot:{type,mph},ea:LV.pulled[si]};
  if(bk){e.kind="breakaway";feed(`${elapsed(LV.t,L.P)} · ${d.p.name} is in alone!`)}
@@ -4931,7 +4938,7 @@ function brain(dt){fightHazard(dt);if(LV.fight)return;const L=LV.L,pk=LV.pk,own=
    if(urge>0&&Math.random()<1-Math.exp(-urge*dt))return dump(own,si)}
   // Shoot when there's a look worth taking. A clear line to the net from shooting range gets shot, almost every time.
   const q=shotLook(own,si),ol=q&&openLook(own,si);if(q)q.rate*=(.5+tn(own.p,"shoot"))*(LV.L.sys?LV.L.sys[si].rate:1)*(LV.pulled&&LV.pulled[si]?EA_SHOT:1);own.openFor=ol?(own.openFor||0)+dt:0;
-  if(q&&(own.openFor>=.35?Math.random()<1-Math.exp(-5*dt):Math.random()<1-Math.exp(-q.rate*dt))){if(own.openFor>=.35)LV.stat.open++;return shootLive(own,si,q)}
+  if(q&&(own.openFor>=(aiOn()?.5:.35)?Math.random()<1-Math.exp(-(aiOn()?2.4:5)*dt):Math.random()<1-Math.exp(-q.rate*dt))){if(own.openFor>=.35)LV.stat.open++;return shootLive(own,si,q)}
   if(P>.5&&Math.random()<1-Math.exp(-.45*P*(1.45-.9*tn(own.p,"dangle"))*dt))LV.nextPass=LV.t; // pressure makes him look to move it sooner (danglers less so)
   // A teammate wide open (and in a useful spot) draws the pass quickly.
   if(LV.t<LV.nextPass&&LV.reset[si]<=LV.t){const best=sk5(si).filter(m=>m!==own).map(m=>({m,o:Math.min(30,...sk5(1-si).map(o=>dist(o,m))),fx:Fr(si,m.x,m.y)[0]})).filter(c=>c.o>16&&(c.fx>fx-5||c.fx>25)&&!sk5(1-si).some(o=>segDist(o,own,c.m)<3.5));
@@ -4980,7 +4987,7 @@ function pickReceiver(me,si,P){const mates=sk5(si).filter(d=>d!==me),opp=sk5(1-s
  return P<.4&&bestOpen<12&&Math.random()<.35+.5*tn(me.p,"dangle")?null:weighted(mates,w.map(x=>Math.pow(x,.55+.6*vz)))}
 // Open lane: nobody (but the goalie) near the straight line from him to the net (the cushion widens with distance).
 function laneOpen(d,si){const[nx]=Wd(si,89,0),net={x:nx,y:0};return!sk5(1-si).some(o=>segDist(o,d,net)<5+dist(o,d)*.12)}
-function carrierGoal(d,si,fx,fy){const t=LV.t,side=fy>=0?1:-1;
+function carrierGoal(d,si,fx,fy){const ai=aiCarry(d,si,fx,fy);if(ai)return ai;const t=LV.t,side=fy>=0?1:-1;
  // Regrouping so tired legs can change: circle back toward (or behind) his own net instead of rushing up ice.
  if(LV.reset[si]>t)return d.role==="D"?Wd(si,-92,side*7):Wd(si,Math.max(-60,fx-12),fy*.8);
  // An open lane gets taken straight to the net (he'll shoot in stride as the look improves).
@@ -5001,7 +5008,7 @@ function getOpen(d,si,base){const iq=d.p.r.oiq,t=LV.t;if(d.openPt&&t<d.openT&&Ma
   const v=open*(.4+iq/110)+xg*100*(iq/80)+lane-dist(d,P)*.12+Math.random()*(100-iq)/7;if(v>bv){bv=v;best=[x,y]}}
  return d.openPt=best}
 // Attackers without the puck: lanes through neutral ice, then a real zone setup.
-function support(si){const pk=LV.pk,own=pk.owner,[pfx,pfy]=Fr(si,pk.x,pk.y),mates=sk5(si),t=LV.t;
+function support(si){if(aiSupport(si))return;const pk=LV.pk,own=pk.owner,[pfx,pfy]=Fr(si,pk.x,pk.y),mates=sk5(si),t=LV.t;
  const free=mates.filter(d=>d!==own&&!(pk.pass&&pk.pass.to===d));
  // Delayed offside: everyone gets back to the blue line to tag up.
  if(LV.doff&&LV.doff.si===si){free.forEach(d=>{const[,fy]=Fr(si,d.x,d.y);d.goal=Wd(si,19,fy*.9);d.back=true});return}
@@ -5019,7 +5026,7 @@ function support(si){const pk=LV.pk,own=pk.owner,[pfx,pfy]=Fr(si,pk.x,pk.y),mate
   // D stay at the line; ones who like to join the rush pinch down the wall.
   free.filter(d=>d.role==="D").forEach(d=>{const k=LV.dots[si].indexOf(d),pin=Math.max(0,tn(d.p,"rush")-.5),g=getOpen(d,si,Wd(si,32+24*pin,k===3?19:-19)),[gfx,gfy]=Fr(si,g[0],g[1]);d.goal=Wd(si,Math.max(27,Math.min(40+28*pin,gfx)),gfy)})}}
 // Defenders: one presses the puck, the rest mark a man, staying between him and the net.
-function defend(si){const pk=LV.pk,own=pk.owner,defs=sk5(si),att=sk5(1-si),net={x:Wd(si,-89,0)[0],y:0},t=LV.t;if(!defs.length)return;
+function defend(si){if(aiDefend(si))return;const pk=LV.pk,own=pk.owner,defs=sk5(si),att=sk5(1-si),net={x:Wd(si,-89,0)[0],y:0},t=LV.t;if(!defs.length)return;
  const goalSide=(a,gap)=>{const dx=net.x-a.x,dy=net.y-a.y,r=Math.hypot(dx,dy)||1;return[a.x+dx/r*gap,a.y+dy/r*gap]};
  const target=own&&teamOf(own)!==si?own:pk.pass?{x:pk.pass.tx,y:pk.pass.ty}:pk;
  // Right after a turnover the D bail out hard to get in front of the rush.
@@ -5058,7 +5065,7 @@ function defend(si){const pk=LV.pk,own=pk.owner,defs=sk5(si),att=sk5(1-si),net={
 // Movement: acceleration and top speed come from each skater's ratings.
 function physics(dt,noPuck,lineup=noPuck){const pk=LV.pk,own=pk.owner;
  LV.bodies=[...LV.dots.flatMap(t=>skD(t).filter(d=>d.p)),...LV.ghosts];
- LV.dots.forEach((team,si)=>team.forEach((d,k)=>{if(!d.p)return;if(typeof fcMove==="function"&&k!==5&&fcMove(d,dt,lineup))return;
+ LV.dots.forEach((team,si)=>team.forEach((d,k)=>{if(!d.p)return;if(k!==5?fcMove(d,dt,lineup):aiGoalie(d,si,dt,lineup))return;
   if(k===5&&d.leaving){const o=doorPt(si,d);d.goal=[o.x,o.y]} // pulled: heading for the bench
   else if(k===5){const[pfx,pfy]=Fr(si,pk.x,pk.y),out=.6+2.4*tn(d.p,"aggr");d.goal=Wd(si,(typeof pcGX==="function"?pcGX(pfx,out):-86+Math.max(0,Math.min(out,(pfx+89)/40*out/2))),(typeof pcGY==="function"?pcGY(si,pfx,pfy):Math.max(-2.5,Math.min(2.5,pfy*.12))))}
   if(!d.goal)d.goal=[d.x,d.y];
@@ -5073,12 +5080,12 @@ function physics(dt,noPuck,lineup=noPuck){const pk=LV.pk,own=pk.owner;
     let ux=(d.x+tx)/2-c.x,uy=(d.y+ty)/2,m=Math.hypot(ux,uy)||1;ux/=m;uy/=m;if(ux*sg>-.2){ux=-sg*.35;uy=(Math.sign(uy||d.y)||1)*.94}
     tx=c.x+ux*9.5;ty=uy*9.5}}
   let vmax=k===5?(d.leaving?17:9):15+d.p.r.spd*.12,acc=k===5?30:16+d.p.r.acc*.1;
-  if(k!==5){const f=perf(d.p);vmax*=f;acc*=.8+.2*f} // tired legs
+  if(k!==5){const f=perf(d.p);vmax*=f*aiV(d,si);acc*=.8+.2*f} // tired legs
   if(d.bit&&d.bit>LV.t){vmax*=.42;acc*=.3}if(d.stun&&d.stun>LV.t){vmax*=.45;acc*=.4} // rocked by a hit
   if(d===own)vmax*=.86*(1-.25*Math.min(1,LV.P));
   if(d.chase){vmax*=1.1;acc*=1.5}            // racing to a loose puck
   if(d.back){const b=.95+.5*tn(d.p,"bc");vmax*=b;acc*=1.4*b} // backchecking hard (how hard depends on the player)
-  const dx=tx-d.x,dy=ty-d.y,r=Math.hypot(dx,dy),sp=Math.min(vmax,r*1.8);let wx=r?dx/r*sp:0,wy=r?dy/r*sp:0;
+  const dx=tx-d.x,dy=ty-d.y,r=Math.hypot(dx,dy),sp=Math.min(vmax,r*(k!==5&&aiOn()?AK:1.8));let wx=r?dx/r*sp:0,wy=r?dy/r*sp:0;
   // Steer around anyone in the way, including players skating off to the bench.
   const benchTraffic=o=>nearBench(d)&&nearBench(o)&&(d.leaving||o.leaving||o.to||LV.t-(d.enterT??-9)<2||LV.t-(o.enterT??-9)<2);
   if(k!==5&&!lineup)for(const o of LV.bodies){if(o===d||benchTraffic(o))continue;const ox=d.x-o.x,oy=d.y-o.y,rr=Math.hypot(ox,oy);if(rr<7&&rr>.01&&(ox*wx+oy*wy)<0){const f=(7-rr)*2.2;wx+=ox/rr*f-oy/rr*f*.6*Math.sign(ox*wy-oy*wx||1);wy+=oy/rr*f+ox/rr*f*.6*Math.sign(ox*wy-oy*wx||1)}}
@@ -8503,6 +8510,7 @@ function pzReach(dt){const pk=LV.pk;if(pk.owner||pk.pass||LV.fly||LV.face||LV.go
 {const B1=brain;brain=function(dt){const r=B1(dt);try{const D=LV.doff;if(D&&LV.zone&&LV.zone[D.si]&&!LV.pk.owner){const pk=LV.pk;
  for(const d of sk5(D.si))if(d.p&&dist(d,pk)<9){const[,fy]=Fr(D.si,d.x,d.y);d.chase=false;d.goal=Wd(D.si,BLUE-3,fy*.8)}}}catch(e){}return r}}
 
+try{OLY_CFG["Live games"].push("aiWatch");OLY_KEYS.push("aiWatch")}catch(e){}
 try{OLY_CFG["Live games"].push("physPuck");OLY_KEYS.push("physPuck")}catch(e){}
 // ===== v71: playable games, phase 2 — control one skater in a live game =====
 // Setting pcOn: before each of your live games a sheet asks who you play as (or "Just watch"). You control that skater while
@@ -8593,12 +8601,12 @@ function pcPoke(d){const si=teamOf(d),pk=LV.pk,L=LV.L,o=pk.owner;PC.cd=.7;if(!o|
 // ---------- your shot: aimed, then judged by where the puck goes and where the goalie can get to ----------
 // The goalie in his set stance (dy across, his glove side positive when gs>0; z up, feet), plus what he can reach in the time he has
 // (free seconds after his reaction). Close in, a good goalie is often already down in the butterfly. Returns the part, or null.
-function pcCover(dy,z,free,g,close,bfSet){const ps=soGA(g,1),size=.9+.12*ps,gs=(g&&g.hand==="R")?-1:1,glv=dy*gs>0,ad=Math.abs(dy);
+function pcCover(dy,z,free,g,close,bfSet){const ps=soGA(g,1),size=(.9+.12*ps)*fcDf().sz,gs=(g&&g.hand==="R")?-1:1,glv=dy*gs>0,ad=Math.abs(dy);
  const bf=bfSet||(z<1.2&&Math.random()<pcC((free+.04+.06*ps)/.16,0,1)); // reads the release and drops (more often with time)
  if(!bf&&ad<.36&&z<.62&&Math.random()>.25+.35*ps)return null; // through the five-hole: caught standing (a good one closes it)
  if(ad<1.0*size&&z<(bf?3.25:3.7))return z<2.3?"body":"chest";
  if(z<1.15){const pad=bf?2.6*size+free*3:1.4*size+free*12;if(ad<pad)return"pad";if(!bf&&ad<1.8&&z<.25)return"stick"}
- const hx=(glv?1.55:1.5)*size,hz=glv?2.5:2.4,reach=(glv?.9:.88)+.12*ps+free*6.5*(.8+.4*ps);
+ const hx=(glv?1.55:1.5)*size,hz=glv?2.5:2.4,reach=((glv?.9:.88)+.12*ps)*fcDf().sz+free*6.5*(.8+.4*ps);
  if(Math.hypot(ad-hx,z-hz)<reach)return glv?"glove":"blocker";
  if(z>=1.15&&z<2&&ad<1.35*size+free*6)return bf?"pad":"body";return null}
 function pcSpotName(u,v){let best=NET[0],bd=9;for(const n of NET){const dd=(n[1]-u)**2+(n[2]-v)**2;if(dd<bd){bd=dd;best=n}}return best[0]}
@@ -8625,8 +8633,8 @@ function pcFire(d,charge){const L=LV.L,pk=LV.pk,si=teamOf(d),s=sgn(si,LV.per),ne
  if(!en){const gx=gd.x,tg=pcC((gx-pk.x)/((tx-pk.x)||1e-3),0,1);gy=pk.y+(ty-pk.y)*tg;gz=.1+(tz-.1)*tg;let dy=(gy-gd.y)*s; // relative to him, his left = -
   const T=dist(pk,gd)/(mph*1.4667),screen=sk5(si).some(o=>o!==d&&segDist(o,pk,tgt)<2.6&&dist(o,net)<16),rf=soGA(g,0),ps=soGA(g,1);
   const react=(.3-.12*rf)*(.7+.6*Math.random())+(screen?.16:0)+(oneT?.07:0)+(1-Math.min(1,enOf(g)/70))*.05,rec=gd.fcRec>LV.t,misread=Math.random()<.05+.08*(1-rf)+(screen?.08:0),free=misread?0:Math.max(0,T-react*FD.react-(rec?.05:0)),move=free*(6+5*ps)*FD.move*(rec?.7:1);
-  dy=Math.sign(dy)*Math.max(0,Math.abs(dy)-move*.5); // he slides some way toward it; hands and pads do the rest
-  const close=r<28,bfSet=gd.bvBf>LV.t||(close&&Math.random()<.3+.3*ps-(screen?.15:0));
+  dy=Math.sign(dy)*Math.max(0,Math.abs(dy)-move*.5*aiMom(gd,dy*s)); // he slides some way toward it; hands and pads do the rest
+  const close=r<28,bfSet=gd.bvBf>LV.t||gd.aiB>.6||(close&&Math.random()<.3+.3*ps-(screen?.15:0));
   part=pcCover(dy,gz,free,g,close,bfSet);goal=!part}
  const e={t:LV.t,side:si,type:goal?"goal":"shot",shooter:d.p,goalie:g,on:[skOn(0).map(x=>x.p),skOn(1).map(x=>x.p)],pp,sh,ot:L.ot,shot:{type,mph},ea:LV.pulled[si],pc:1};
  if(en){e.goalie=null;e.en=true}else gTire(g,1.6);
@@ -9027,7 +9035,7 @@ function bvVis(d,k,si,real,spd,pk,car){const p=d.p,X=d.x,Y=-d.y;let v=BV.vis.get
  // hard stops and sharp turns throw snow
  if(sp>5&&k!==5){const cut=Math.hypot(dvx,dvy)/Math.max(.004,real*spd);if(cut>19&&Math.random()<.35)bvSpray(X,Y,1,vx*.35,vy*.35)}
  v.x=X;v.y=Y;v.vx=bvLerp(v.vx,vx,Math.min(1,real*14));v.vy=bvLerp(v.vy,vy,Math.min(1,real*14));v.sp=sp;v.st+=Math.min(real*spd,.06)*sp*.4;
- if(k===5){const near=tp<11&&!pk.owner,f=LV.fly,shot=f&&f.side!==si&&f.kind==="sog"&&(f.tz==null||f.tz<1.6)&&f.dur-f.el<.22;const want=LV.goal||shot||(near&&(pk.z||0)<1)||(d.bvBf>LV.t)?1:0;
+ if(k===5){const near=tp<11&&!pk.owner,f=LV.fly,shot=f&&f.side!==si&&f.kind==="sog"&&(f.tz==null||f.tz<1.6)&&f.dur-f.el<.22;const want=d.bvBfV!=null&&aiOn()&&!LV.goal?d.bvBfV:LV.goal||shot||(near&&(pk.z||0)<1)||(d.bvBf>LV.t)?1:0;
   v.bf+=bvCl(want-v.bf,-real*2.6*m,real*6*m);v.vyS=bvLerp(v.vyS,Math.abs(vy),Math.min(1,real*8));{const e=X<0?0:Math.PI,far=Math.abs(X)<78;let t=Math.atan2(tpy,tpx),df=((t-e+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;if(!far)t=e+bvCl(df,-1.15,1.15);v.h=bvAng(v.h,t,real*9*m)}return v}
  // he looks where he skates; a defender giving ground skates backwards, facing the puck
  const back=!car&&sp<21&&tp<48&&(vx*tpx+vy*tpy)/tp<-.25*sp&&pk.owner&&teamOf2(pk.owner)!==si;
@@ -9115,7 +9123,7 @@ function bvDraw(){const cv=$("bvCv"),now=performance.now(),real=bvCl((now-(BV.la
  if(me&&me.p){const r=2.7+.18*Math.sin(now/150);g.strokeStyle="rgba(20,28,38,.35)";g.lineWidth=.5;g.beginPath();g.arc(me.x,-me.y,r,0,7);g.stroke();g.strokeStyle="#ffd23a";g.lineWidth=.32;g.beginPath();g.arc(me.x,-me.y,r,0,7);g.stroke()}
  LV.ghosts.forEach(h=>{const v=bvVis(h,0,h.si,real,spd,pk,false);if(inV(v.x,v.y,3)){g.globalAlpha=.55;bvSkater(g,v,h.p,LV.kit[h.si],{});g.globalAlpha=1}});
  LV.dots.forEach((T,si)=>T.forEach((D,j)=>{if(!D.p)return;const car=D.p===carP,gl=D.p.pos==="G"||j===5,v=bvVis(D,gl?5:j,si,real,spd,pk,car&&!gl);if(!inV(v.x,v.y,4))return;const K=LV.kit[si];
-  if(gl){soDrawGoalie(g,{gl:{x:v.x,y:v.y,bf:v.bf,vyS:v.vyS,poke:0},g:D.p,puck:{x:v.x+Math.cos(v.h)*9,y:v.y+Math.sin(v.h)*9}},{col:K.fill,col2:K.ring});labs.push([D,v,si,1]);return}
+  if(gl){soDrawGoalie(g,{gl:{x:v.x,y:v.y,bf:v.bf,vyS:v.vyS,poke:D.bvPk>LV.t?1:0},g:D.p,puck:{x:v.x+Math.cos(v.h)*9,y:v.y+Math.sin(v.h)*9}},{col:K.fill,col2:K.ring});labs.push([D,v,si,1]);return}
   if(car&&!me){g.strokeStyle="rgba(242,183,51,.95)";g.lineWidth=.28;g.beginPath();g.arc(v.x,v.y,2.45,0,7);g.stroke()}
   if(D.leaving)g.globalAlpha=.7;bvSkater(g,v,D.p,K,{w:D===me&&PC.shoot?bvCharge():0,spin:D.bvSpin||0,block:D===me&&!!PC.block});g.globalAlpha=1;labs.push([D,v,si,0])}));
  // the puck: a shadow on the ice, bigger the higher it is
@@ -9191,7 +9199,7 @@ try{OLY_CFG["Live games"].push("bvView","bvZoom","bvMap");OLY_KEYS.push("bvView"
 // Assists: off / light / full (aim help, pass targeting, auto-skate when idle, slow-mo on passes to you). Difficulty: easy / normal / hard.
 const FC={lbl:[],hist:[],open:[],openT:0,call:0,warn:"",shift:0,tgt:null};
 const fcAs=()=>({off:0,light:1,full:2})[cfg().pcAssist||"light"]??1;
-const fcDf=()=>({easy:{press:.75,bite:.14,react:1.15,move:.88,strip:.65},normal:{press:1.2,bite:0,react:.92,move:1.06,strip:1},hard:{press:1.6,bite:-.11,react:.8,move:1.22,strip:1.4}})[cfg().pcDiff||"normal"]||{press:1.2,bite:0,react:1,move:1,strip:1};
+let fcDf=()=>({easy:{press:.75,bite:.14,react:1.15,move:.88,strip:.65},normal:{press:1.2,bite:0,react:.92,move:1.06,strip:1},hard:{press:1.6,bite:-.11,react:.8,move:1.22,strip:1.4}})[cfg().pcDiff||"normal"]||{press:1.2,bite:0,react:1,move:1,strip:1};
 const fcR=(p,k)=>(p&&p.r&&p.r[k]!=null?p.r[k]:65)/100,fcWrap=a=>((a+Math.PI)%6.283185+6.283185)%6.283185-Math.PI;
 function fcSay(d,txt,col){if(LV.headless)return;FC.lbl.push({d,txt,t:performance.now(),col:col||"#ffcf33"});if(FC.lbl.length>6)FC.lbl.shift()}
 
@@ -9301,8 +9309,8 @@ function fcHit(d,big){const n=PC.stat?PC.stat.hit:0,f=pcFacing(d),pre=LV.pk.owne
 
 // A defender in reach goes for the puck on your stick: keep it away from him with a deke, a turn or a pass. A miss leaves him reaching.
 function fcAIPoke(d){const pk=LV.pk,df=fcDf(),f=pcFacing(d);for(const o of sk5(1-PC.si)){if(o.bit>LV.t||o.stun>LV.t||(o.pkT||0)>LV.t)continue;const r=dist(o,pk);if(r>5)continue;
-  if(o.pkT==null||LV.t-o.pkT>2.5){o.pkT=LV.t+.25+Math.random()*.45;continue} // he closes in and times it
-  o.pkT=LV.t+.85+Math.random()*.8;const shield=((o.x-d.x)*f.x+(o.y-d.y)*f.y)<-.5?.45:1,q=bvCl((.3+(fcR(o.p,"stk")-fcR(d.p,"ph"))*.8)*df.strip*shield*(LV.t<(d.pcDk||0)?.3:1)*(PC.shoot?1.25:1),.03,.62);
+  if(o.pkT==null||LV.t-o.pkT>2.5){o.pkT=LV.t+(.25+Math.random()*.45)/df.strip;continue} // he closes in and times it
+  o.pkT=LV.t+(.85+Math.random()*.8)/Math.sqrt(df.strip);const shield=((o.x-d.x)*f.x+(o.y-d.y)*f.y)<-.5?.45:1,q=bvCl((.3+(fcR(o.p,"stk")-fcR(d.p,"ph"))*.8)*df.strip*shield*(LV.t<(d.pcDk||0)?.3:1)*(PC.shoot?1.25:1),.03,.62);
   if(Math.random()<q){const a=Math.atan2(pk.y-o.y,pk.x-o.x)+(Math.random()-.5)*1.4;pk.owner=null;LV.carrier=null;d.noTake=LV.t+.5;pk.vx=Math.cos(a)*14;pk.vy=Math.sin(a)*14;o.flash=performance.now();LV.stat.takeaways++;PC.stat&&(PC.stat.gv=(PC.stat.gv||0)+1,PC.stat.gvT&&PC.stat.gvT.push({t:LV.t,w:"Poked away by "+o.p.name}));fcSay(d,"POKED AWAY","#ff6a4d");return true}
   if(Math.random()<pcC(penOdds(o.p,.035)*8,0,.2)&&callPenalty(o,["Hooking","Tripping","Slashing"]))return true;o.bit=LV.t+.3}
  return false}
@@ -9357,7 +9365,7 @@ pcHud=function(){const U=PC.ui;if(!U||!pcLive())return;const d=PC.me,pk=LV.pk,mi
    U.pad.querySelectorAll(".pc-btn").forEach(q=>q.addEventListener("pointerdown",()=>{const m=q.classList.contains("pc-a")?"a":q.classList.contains("pc-b")?"b":q.classList.contains("pc-c")?"c":null;if(m)PC.tap[m]=true}))}
   let c=$("lvChgMe");if(on&&!c){c=el("button","","⇄ Change");c.id="lvChgMe";c.type="button";c.title="Skate off for a line change (Q)";c.onclick=()=>fcChange();const s=$("lvShift")||$("lvPlay");s.before(c)}if(c)c.hidden=!on;$("live").classList.toggle("pcplay",!!on);if(on){PC.tap={};FC.hist=[];FC.lbl=[];FC.call=0;FC.warn="";FC.shift=LV.t;PC.imp=null;PC.block=false;PC.ot=null;PC.hitT=null}}catch(e){console.warn(e)}return r}}
 // The net view, as in the shootout: what the goalie covers from the puck's spot, and where you're aiming.
-function fcCov(ad,glv,z,g,bf){const ps=soGA(g,1),size=.9+.12*ps;if(!bf&&ad<.36&&z<.62)return false;if(ad<size&&z<(bf?3.25:3.7))return true;if(z<1.15&&ad<(bf?2.6:1.4)*size)return true;return Math.hypot(ad-(glv?1.55:1.5)*size,z-(glv?2.5:2.4))<(glv?.9:.88)+.12*ps}
+function fcCov(ad,glv,z,g,bf){const ps=soGA(g,1),size=(.9+.12*ps)*fcDf().sz;if(!bf&&ad<.36&&z<.62)return false;if(ad<size&&z<(bf?3.25:3.7))return true;if(z<1.15&&ad<(bf?2.6:1.4)*size)return true;return Math.hypot(ad-(glv?1.55:1.5)*size,z-(glv?2.5:2.4))<(glv?.9:.88)+.12*ps}
 pcDrawNet=function(d){const c=PC.ui.net,g=c.getContext("2d"),si=PC.si,s=sgn(si,LV.per),A=PC.aim,W=c.width,H=c.height,gd=LV.dots[1-si][5],G=LV.L.sides[1-si].g,pk=LV.pk,mx=24,mw=W-48,top=20,mh=mw*4/6,bot=top+mh;
  g.clearRect(0,0,W,H);g.fillStyle="rgba(12,20,28,.86)";soRound(g,0,0,W,H,10);g.fill();g.fillStyle="#eef4f8";g.fillRect(mx,top,mw,mh);
  if(gd.p&&!LV.pulled[1-si]){const tg=bvCl((gd.x-pk.x)/((s*89-pk.x)||1e-3),.12,1),gs=G&&G.hand==="R"?-1:1,bf=gd.bvBf>LV.t,N=48,M=32;g.fillStyle=LV.col[1-si];g.globalAlpha=.85;
@@ -9380,10 +9388,211 @@ function fcHelp(){let m=$("fcHelp");if(m){m.remove();return}const touch=matchMed
 {const s=pcStart;pcStart=function(){const r=s.apply(this,arguments);try{const c=document.querySelector("#live .lv-ctrl");let b=$("lvHelp");if(c&&!b){b=el("button","","Controls");b.id="lvHelp";b.type="button";b.onclick=fcHelp;($("bvCam")||$("lvStats")).before(b)}let seen=0;try{seen=+localStorage.getItem("fh_ctl75")}catch(e){}if(!seen&&!LV.headless&&!PC.bot)fcHelp()}catch(e){console.warn(e)}return r}}
 $("live").addEventListener("close",()=>{const m=$("fcHelp");if(m)m.remove()});
 
+// ===== v76: hockey brains — skaters and goalies that play like the NHL =====
+// Five-man units skate their club's real systems (forecheck 1-2-2 / 2-1-2 / 1-3-1, zone or man coverage, breakout and offensive-zone
+// style), hold their gap, sort out rushes, support the puck, finish checks. Goalies track with a reaction delay, challenge,
+// push across, seal the post, go down and have to recover. Difficulty scales reading, speed and sharpness, never the rules.
+// Team frame (Fr/Wd): own net -89, their net +89, +y = left. Skaters aim for a spot plus where it's going (AK = steering gain).
+const AK=2.6;
+const AI_LV=["rookie","semi","pro","allstar","super"],AI_NAMES=[["rookie","Rookie"],["semi","Semi-Pro"],["pro","Pro"],["allstar","All-Star"],["super","Superstar"]];
+const AI_S={rookie:{spd:.9,re:.5,gap:1.6,press:.6,bite:.16,strip:.5,hit:.35,pass:.6,fin:.62,dk:.3,err:4.5,dbl:0},
+ semi:{spd:.95,re:.34,gap:1.3,press:.9,bite:.05,strip:.82,hit:.65,pass:.8,fin:.85,dk:.6,err:2.8,dbl:.15},
+ pro:{spd:1,re:.2,gap:1,press:1.2,bite:0,strip:1,hit:1,pass:1,fin:1,dk:1,err:1.4,dbl:.35},
+ allstar:{spd:1.035,re:.12,gap:.88,press:1.6,bite:-.12,strip:1.5,hit:1.2,pass:1.25,fin:1.35,dk:1.3,err:.8,dbl:.6},
+ super:{spd:1.07,re:.06,gap:.78,press:2,bite:-.22,strip:2.1,hit:1.4,pass:1.5,fin:1.65,dk:1.6,err:.3,dbl:.85}};
+const AI_G={rookie:{react:1.3,move:.8,v:9,lag:.26,ant:0,err:1,sv:1.28,sz:.93},semi:{react:1.06,move:.96,v:10.5,lag:.19,ant:.15,err:.7,sv:1.12,sz:.98},pro:{react:.96,move:1.04,v:12,lag:.13,ant:.35,err:.42,sv:1,sz:1},
+ allstar:{react:.8,move:1.2,v:13.5,lag:.09,ant:.65,err:.26,sv:.9,sz:1.06},super:{react:.66,move:1.4,v:15,lag:.05,ant:.9,err:.13,sv:.8,sz:1.12}};
+const AI_OLD={easy:"semi",normal:"pro",hard:"allstar"};
+function aiKey(which){const c=cfg(),o=AI_OLD[c.pcDiff]||c.pcDiff,v=c[which];return AI_S[v]?v:AI_S[o]?o:"pro"}
+const aiOn=()=>!!(LV&&LV.L&&!LV.so&&!LV.L.allstar&&(LV.L.pc||+(cfg().aiWatch??1)===1));
+// Skill of a side's skaters / goalie: your opponents at the chosen level, your own club at the Teammates level; both Pro when you watch.
+function aiSk(si){if(!LV.L.pc)return AI_S.pro;return si===PC.si?AI_S[AI_S[cfg().pcMates]?cfg().pcMates:"pro"]:AI_S[aiKey("pcDiffSk")]}
+function aiGl(si){if(!LV.L.pc)return AI_G.pro;return si===PC.si?AI_G[AI_S[cfg().pcMates]?cfg().pcMates:"pro"]:AI_G[aiKey("pcDiffG")]}
+fcDf=function(){const s=AI_S[aiKey("pcDiffSk")],g=AI_G[aiKey("pcDiffG")];return{press:s.press,bite:s.bite,strip:s.strip,react:g.react,move:g.move,sz:g.sz}};
+const aiV=(d,si)=>aiOn()?aiSk(si).spd:1;
+function aiSys(si){const D={fc:"122",dz:"zone",pace:"bal",bo:"control",oz:"cycle"};try{const t=league.teams[LV.L.sides[si].ti];return coachingOn()&&t&&!t.nat?Object.assign(D,sysOf(t)):D}catch(e){return D}}
+// Score and clock change the plan: chase the game when behind late, clog the middle to protect a lead.
+function aiFC(si){const L=LV.L,S=aiSys(si),I=LV.ig,tc=I&&I.tac&&I.tac[si]?I.tac[si].fc:0,left=L.reg-LV.t,df=si===0?L.x-L.y:L.y-L.x,late=!L.ot&&LV.t>2*L.P&&left<L.P*.3;
+ if(late&&df<0)return"212";if(late&&df===1)return"131";if(tc>0)return"212";if(tc<0)return S.fc==="212"?"122":"131";return S.fc}
+
+// ---------- moving to a spot: eased by how fast he reads the play, aimed at where the spot is going ----------
+function aiTo(d,si,x,y,vx,vy,o){o=o||{};const S=aiSk(si),iq=fcR(d.p,o.off?"oiq":"diq");if(!(d.aiNT>LV.t)){d.aiNT=LV.t+.8+Math.random();const e=S.err*(1.5-iq);d.aiN=[(Math.random()-.5)*2*e,(Math.random()-.5)*2*e]}
+ const n=o.exact?[0,0]:d.aiN;let gx=x+(vx||0)/AK+n[0],gy=y+(vy||0)/AK+n[1];if(o.on!=null){const rem=o.on-Fr(si,d.x,d.y)[0];gx=Math.min(gx,rem>0?o.on-rem+Math.min(rem,Math.sqrt(2*11*rem)/AK):o.on-1)}gy=Math.max(-39,Math.min(39,gy));gx=Math.max(-97,Math.min(97,gx));
+ const w=Wd(si,gx,gy),dt=Math.max(0,Math.min(.5,LV.t-(d.aiT??-9)));d.aiT=LV.t;const tau=S.re*(1.55-iq);if(!d.goal||d.aiM!==(o.m||0)||dt>.4){d.goal=d.goal||w;d.aiM=o.m||0}
+ const k=1-Math.exp(-dt/Math.max(.01,tau));d.goal=[d.goal[0]+(w[0]-d.goal[0])*k,d.goal[1]+(w[1]-d.goal[1])*k];const far=Math.hypot(w[0]-d.x,w[1]-d.y);d.back=!!o.hustle&&far>o.hustle}
+// Best pairing of players to spots (total skating distance); small groups, so every order is tried. Keeps last time's pairing unless clearly worse.
+function aiPair(ds,sp,si,tag){const F=ds.map(d=>{const[x,y]=Fr(si,d.x,d.y);return{d,x,y}});let best=null,bv=1e9;const n=Math.min(ds.length,sp.length),use=[],rec=(i,cost,pick)=>{if(cost>=bv)return;if(i===n){bv=cost;best=pick.slice();return}for(let j=0;j<sp.length;j++){if(use[j])continue;use[j]=1;pick.push(j);const f=F[i],keep=f.d.aiSp===tag+j?6:0;rec(i+1,cost+Math.hypot(f.x-sp[j][0],f.y-sp[j][1])-keep+(sp[j][2]||0)*(1-fcR(f.d.p,"oiq")),pick);pick.pop();use[j]=0}};
+ rec(0,0,[]);return ds.slice(0,n).map((d,i)=>{d.aiSp=tag+best[i];return[d,sp[best[i]]]})}
+const aiLead=o=>o?[o.vx||0,o.vy||0]:[0,0];
+
+// ---------- defending: forecheck, neutral zone and rush, defensive zone ----------
+function aiDefend(si){if(!aiOn()||LV.doff)return false;const defs=sk5(si),att=sk5(1-si);if(defs.length!==5||att.length<3||att.length>5||netEmpty(si))return false;
+ const Fw=defs.filter(d=>d.role!=="D"),B=defs.filter(d=>d.role==="D");if(Fw.length!==3||B.length!==2)return false;
+ const pk=LV.pk,own=pk.owner&&teamOf(pk.owner)!==si?pk.owner:null,S=aiSk(si),sys=aiSys(si),s=sgn(si,LV.per);
+ let px,py,pvx=0,pvy=0;if(own){[px,py]=Fr(si,own.x,own.y);pvx=s*own.vx;pvy=-s*own.vy}else if(pk.pass)[px,py]=Fr(si,pk.pass.tx,pk.pass.ty);else[px,py]=Fr(si,pk.x+pk.vx*.3,pk.y+pk.vy*.3);
+ if(LV.aiSy==null)LV.aiSy=[1,1];if(Math.abs(py)>4)LV.aiSy[si]=py>=0?1:-1;const sy=LV.aiSy[si],me=LV.L.pc&&si===PC.si?PC.me:null;
+ const A=att.filter(a=>a!==own).map(a=>{const[x,y]=Fr(si,a.x,a.y);return{a,x,y,vx:s*a.vx,vy:-s*a.vy}}),pos=d=>Fr(si,d.x,d.y),near=(l,x,y,id)=>[...l].sort((a,b)=>{const[ax,ay]=pos(a),[bx,by]=pos(b);return Math.hypot(ax-x,ay-y)-(a.aiId===id?5:0)-Math.hypot(bx-x,by-y)+(b.aiId===id?5:0)})[0];
+ const to=(d,x,y,vx,vy,o)=>aiTo(d,si,x,y,vx,vy,o),fc=aiFC(si);
+ // ---- their end: the forecheck ----
+ if(px>25&&!(own&&pvx<-15&&px<50)){const F1=near(Fw,px,py,"f1");F1.aiId="f1";const rest=Fw.filter(d=>d!==F1),deep=Math.min(24,...A.filter(q=>q.x>-60).map(q=>q.x-5));
+  if(fc==="131"&&px<86||fc==="131"&&own&&own.role==="D"){ // one man steers, three across, one back
+   to(F1,Math.max(28,px-13),py*.55,pvx*.6,pvy*.5,{m:1});const sp=[[12,0],[14,-sy*25]];aiPair(rest,sp,si,"t").forEach(([d,q])=>to(d,q[0],q[1],0,0,{m:1,hustle:20}));
+   const D1=near(B,12,sy*25,"d1");D1.aiId="d1";to(D1,Math.min(12,deep),sy*24,0,0,{m:1,hustle:20});B.filter(d=>d!==D1).forEach(d=>to(d,Math.min(-22,deep),0,0,0,{m:1,hustle:16}));return true}
+  // F1 comes from the inside and takes away the middle (behind the net he waits at the post unless they hunt)
+  if(px>88&&fc!=="212")to(F1,85,Math.sign(py||1)*Math.max(7,Math.abs(py)*.8),0,pvy*.6,{m:2});else to(F1,px-2.2,py-Math.sign(py)*1.5,pvx,pvy,{m:2,hustle:12,exact:1});
+  let F2,F3;if(fc==="212"){const out=A.filter(q=>q.x>30).sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py))[0];F2=near(rest,out?out.x:px-10,out?out.y:-sy*20,"f2");F2.aiId="f2";F3=rest.find(d=>d!==F2);
+    if(out)to(F2,out.x-3,out.y-Math.sign(out.y)*1.5,out.vx,out.vy,{m:3,hustle:14});else to(F2,px-14,sy*22,0,0,{m:3});to(F3,Math.max(36,px-30),py*.15,0,0,{m:3,hustle:18})}
+  else{const sp=[[Math.max(32,px-24),sy*27],[Math.max(30,px-28),-sy*9]];aiPair(rest,sp,si,"f").forEach(([d,q])=>to(d,q[0],q[1],pvx*.4,0,{m:3,hustle:18}))}
+  const D1=near(B,24,sy*20,"d1"),D2=B.find(d=>d!==D1);D1.aiId="d1";D2.aiId="d2";const hold=LV.P>.25||!own||px>70,pin=fc==="212"&&hold&&Math.abs(py)>18&&px>50?8:0;to(D1,Math.min((hold?25:14)+pin,deep+6),sy*20,Math.min(0,pvx*.5),0,{m:3,hustle:18});to(D2,Math.min(hold?14:4,deep),-sy*9,Math.min(0,pvx*.6),0,{m:3,hustle:14});return true}
+ // ---- the rush: gap control, numbers, back pressure ----
+ if(px>-27){const th=A.filter(q=>q.x<px+16).sort((a,b)=>a.x-b.x),back=B.filter(d=>pos(d)[0]<px+2),onme=Fw.filter(d=>pos(d)[0]<px+4),nA=1+th.length,nD=back.length+onme.length,odd=nA>nD;
+  const D1=near(B,px-12,py,"d1"),D2=B.find(d=>d!==D1);D1.aiId="d1";D2.aiId="d2";const iq=(1.25-.5*fcR(D1.p,"diq")),stand=px<14&&!odd?5.5:px<14?9:13,gap=Math.max(4,stand*S.gap*iq+(pvx<-20?2:0)),beaten=pos(D1)[0]>px+1;
+  const W=th.filter(q=>Math.abs(q.y-py)>8)[0]||th[0];
+  if(back.length===1&&W&&odd){const d=back[0],o=B.find(x=>x!==d);to(d,px-12*S.gap,(py*.42+W.y*.58)*.62,pvx,(pvy*.4+W.vy*.4)*.6,{m:4,exact:S.err<1});to(o,px-8,py*.6,pvx,0,{m:4,hustle:1})} // two on one: take the pass, leave the shot
+  else{to(D1,beaten?px-5:Math.max(-80,px-gap),py*(px<0?.88:.8),pvx,pvy*.8,{m:4,hustle:beaten?1:14});
+   if(W)to(D2,Math.max(-82,Math.min(px-gap-1,W.x-4)),odd?(py*.3+W.y*.6)*.8:W.y*.82,Math.min(pvx,W.vx),W.vy*.7,{m:4,hustle:12});else to(D2,Math.max(-82,px-gap-6),py*.25-sy*5,pvx,pvy*.4,{m:4,hustle:12})}
+  // first man back hounds the carrier, the others pick up trailers through the middle
+  const F1=near(Fw,px,py,"f1");F1.aiId="f1";const trap=fc==="131"&&px>2&&!odd;to(F1,px+(pos(F1)[0]>px?.5:-3),py,pvx*1.08,pvy,{m:5,hustle:3,exact:1});const left=th.filter(q=>q!==W).concat(A.filter(q=>q.x>=px+16)).sort((a,b)=>a.x-b.x);
+  aiPair(Fw.filter(d=>d!==F1),[left[0]?[left[0].x-4,left[0].y*.86]:[px-16,-sy*4],left[1]?[left[1].x-4,left[1].y*.86]:trap?[8,-sy*20]:[px-10,-sy*16]],si,"b").forEach(([d,q],i)=>{const L_=left[q[0]===(left[0]&&left[0].x-4)?0:1];to(d,Math.max(-70,q[0]),q[1],L_?L_.vx:pvx*.8,L_?L_.vy*.8:0,{m:5,hustle:7})});return true}
+ // ---- in their own end ----
+ const low=px<-62,pt=px>-52&&Math.abs(py)<34,bn=px<-88.5,slot=!bn&&Math.abs(py)<15&&px<-52,man=sys.dz==="man";
+ const C=defs.find(d=>d.role==="C")||Fw[0],W1=Fw.find(d=>d!==C&&(LV.dots[si].indexOf(d)===0)===(sy>0))||Fw.find(d=>d!==C),W2=Fw.find(d=>d!==C&&d!==W1);
+ let D1=near(B,px,py,"d1");const D0=B.find(d=>d.aiId==="d1");if(D0&&D0!==D1&&LV.t<(LV.aiSw||0))D1=D0;else if(D0!==D1)LV.aiSw=LV.t+1;const D2=B.find(d=>d!==D1);D1.aiId="d1";D2.aiId="d2";[C,W1,W2].forEach(d=>{if(d)d.aiId=null});
+ const dbl=(LV.aiDb||(LV.aiDb=[{},{}]))[si];if(!(dbl.t>LV.t)){dbl.t=LV.t+1.6+Math.random();dbl.on=Math.random()<S.dbl}
+ const goalS=(x,y,g)=>{const dx=-89-x,dy=-y,r=Math.hypot(dx,dy)||1;return[x+dx/r*g,y+dy/r*g]};
+ const Z=new Map();let pr=null;
+ if(slot){pr=near(defs,px,py,"pr");Z.set(D1,[-80,sy*4]).set(D2,[-81,-sy*4]).set(C,[-72,-sy*2]).set(W1,[-56,sy*13]).set(W2,[-57,-sy*13])}
+ else if(bn){pr=null;const chase=dbl.on||man;Z.set(D1,chase?[px+.5,py+(py>0?-2.5:2.5)]:[-86.5,Math.sign(py||sy)*6.2]).set(D2,[-81,-Math.sign(py||sy)*4.2]).set(C,[-75,Math.sign(py||sy)*4]).set(W1,[-64,sy*12]).set(W2,[-65,-sy*12])}
+ else if(pt){pr=W1;const cen=Math.abs(py)<9;if(cen)pr=near([W1,W2],px,py,"pr");Z.set(D1,[-80,sy*5]).set(D2,[-81,-sy*4.5]).set(C,[-66,sy*3]).set(W1,[-54,sy*15]).set(W2,[-55,-sy*13])}
+ else{pr=low||Math.abs(py)>26?D1:near([D1,C,W1],px,py,"pr");Z.set(D1,[-74,sy*12]).set(D2,[-81,-sy*3.2]).set(C,dbl.on&&low?goalS(px,py,5):[px*.42-76*.58,py*.46]).set(W1,[-54,sy*19]).set(W2,[-62,-sy*9])}
+ if(pr&&own){const lane=pt?8.5:man||S.gap<.95?2.4:3.6,[gx,gy]=goalS(px,py,lane*(pt?1:S.gap));to(pr,gx,gy,pvx,pvy,{m:6,exact:1,hustle:pt?16:9})}else if(pr)to(pr,px,py,0,0,{m:6,exact:1,hustle:8});
+ // everyone else: his area first, then the man in it, goal side and in the passing lane
+ // the most dangerous men are picked up first (close to the net, then the ones he could pass to), by whoever is best placed
+ const cov=new Map(),fr=[D2,D1,C,W2,W1].filter(d=>d&&d!==pr);A.filter(q=>q.x<-24).map(q=>({q,g:Math.hypot(q.x+89,q.y)-(q.x<-88?-14:0)})).sort((a,b)=>a.g-b.g).forEach(({q,g})=>{const R=man?40:g<32?26:15,b=fr.filter(d=>!cov.has(d)).map(d=>{const[zx,zy]=Z.get(d),[x,y]=pos(d);return{d,v:Math.hypot(x-q.x,y-q.y)*.6+Math.hypot(zx-q.x,zy-q.y)*.4+(d.role==="D"&&g>38?12:0)-(d.aiMk===q.a?4:0)}}).sort((a,b)=>a.v-b.v)[0];if(b&&b.v<R){cov.set(b.d,q);b.d.aiMk=q.a}});
+ for(const d of fr){let[zx,zy]=Z.get(d);const m=cov.get(d);if(m){const net=Math.hypot(m.x+89,m.y),[gx,gy]=goalS(m.x,m.y,net<16?1.8:net<34?2.8:8),iq=.1+.3*fcR(d.p,"diq"),lx=m.x+(px-m.x)*.2,ly=m.y+(py-m.y)*.2,f=man?.95:net<34?.93:.7;zx=zx*(1-f)+(gx*(1-iq)+lx*iq)*f;zy=zy*(1-f)+(gy*(1-iq)+ly*iq)*f;to(d,zx,zy,m.vx*f*.9,m.vy*f*.9,{m:7,hustle:9})}
+  else to(d,zx,zy,0,0,{m:7,hustle:14})}
+ return true}
+
+// ---------- attacking without the puck: breakout, lanes, rush, zone setup ----------
+function aiSupport(si){if(!aiOn()||(LV.doff&&LV.doff.si===si)||(LV.reset&&LV.reset[si]>LV.t))return false;const mates=sk5(si);if(mates.length!==5)return false;
+ const pk=LV.pk,own=pk.owner&&teamOf(pk.owner)===si?pk.owner:null,rec=pk.pass&&pk.pass.from===si?pk.pass.to:null,c=own||rec,S=aiSk(si),sys=aiSys(si),s=sgn(si,LV.per);let[px,py]=rec?Fr(si,pk.pass.tx,pk.pass.ty):Fr(si,pk.x,pk.y);
+ if(LV.aiOy==null)LV.aiOy=[1,1];if(Math.abs(py)>5)LV.aiOy[si]=py>=0?1:-1;const sy=LV.aiOy[si],free=mates.filter(d=>d!==own&&d!==rec),me=LV.L.pc&&si===PC.si&&PC.me&&!PC.auto&&free.includes(PC.me)&&PC.me.fA!=null?PC.me:null;
+ let F=free.filter(d=>d.role!=="D"&&d!==me),B=free.filter(d=>d.role==="D"&&d!==me);const cvx=c?s*c.vx:0;
+ const to=(d,x,y,vx,vy,o)=>aiTo(d,si,x,y,vx,vy,Object.assign({off:1},o)),pick=(ds,sp,tag,f)=>{if(me&&me.role!=="D"&&ds.length&&ds[0].role!=="D"){const[mx,my]=Fr(si,me.x,me.y);let bi=0,bv=1e9;sp.forEach((q,i)=>{const v=Math.hypot(q[0]-mx,q[1]-my);if(v<bv){bv=v;bi=i}});sp=sp.filter((q,i)=>i!==bi||sp.length<=ds.length)}aiPair(ds,sp,si,tag).forEach(([d,q])=>f(d,q))};
+ const cD=c&&c.role==="D";
+ if(px<-25){ // breakout: strong wing on the wall, center swings low, weak side stretches; D partner is the outlet behind
+  const st=sys.bo==="stretch"?14:sys.bo==="glass"?-6:-22,sp=[[Math.max(-60,Math.min(-28,px+24)),sy*35],[Math.max(-70,Math.min(-34,px+13)),Math.abs(py)>16?sy*7:-sy*12],[Math.min(20,st),-sy*18]];
+  pick(F,sp,"k",(d,q)=>to(d,q[0],q[1],q===sp[0]?0:cvx*.6+6,0,{on:21,m:11,hustle:16}));
+  if(B.length===2){to(B[0].x*s<B[1].x*s?B[0]:B[1],Math.max(-86,px-16),-sy*9,cvx*.6,0,{m:11});to(B[0].x*s<B[1].x*s?B[1]:B[0],Math.max(-80,px-9),sy*13,cvx*.6,0,{m:11})}
+  else B.forEach(d=>to(d,px<-84?-84:Math.max(-86,px-8),-sy*(px<-84?17:14),cvx*.5,0,{m:11}));return true}
+ if(px<=BLUE){ // neutral zone: fill the three lanes with speed, D trail; nobody crosses the line early
+  const sp=[[px+9,-sy*26],[px+4,Math.abs(py)>12?-sy*2:-sy*13]];if(F.length>2||me)sp.push([px+12,sy*(Math.abs(py)<15?29:12)]);const slow=c&&cvx<8;
+  pick(F,sp,"n",(d,q)=>{const x=Math.min(q[0],BLUE-(slow?6:3));to(d,x,q[1],x>BLUE-7?Math.min(4,cvx*.3):cvx*.95,0,{on:BLUE-1.2,m:12,hustle:12})});
+  if(B.length===2)aiPair(B,[[px-17,sy*12],[px-24,-sy*13]],si,"nd").forEach(([d,q])=>to(d,q[0],q[1],cvx*.9,0,{m:12}));else B.forEach(d=>to(d,px-(cD?14:20),-sy*10,cvx*.9,0,{m:12}));return true}
+ const E=LV.entry,rush=E&&E.si===si&&LV.t-E.t<3.6&&px<80;
+ if(rush){const sp=[[80,-Math.sign(py||1)*5],[74,-Math.sign(py||1)*17],[Math.max(44,px-14),Math.sign(py||1)*4]]; // drive the middle, far post, high trailer
+  pick(F,sp,"r",(d,q)=>to(d,q[0],q[1],q[0]>70?6:cvx*.6,0,{m:13,hustle:6}));
+  const joins=B.filter(d=>tn(d.p,"rush")>.58&&!cD)[0];aiPair(B,[[Math.max(30,px-26),Math.sign(py||1)*15],[29,-Math.sign(py||1)*13]],si,"rd").forEach(([d,q])=>to(d,q[0]+(d===joins?14:0),q[1],0,0,{m:13}));return true}
+ // set in the zone: net front, support to the puck, high man; the points move with the puck
+ let sp;const y=Math.sign(py||1),slotK=sys.oz==="slot",ptK=sys.oz==="point";
+ if(px>87.5)sp=[[75,y*9],[73,-y*9],[60,y*2]];
+ else if(px<50)sp=[[82,Math.max(-2.5,Math.min(2.5,py*.12))],[76,-y*16],[66,y*(Math.abs(py)<12?24:28)]];
+ else if(Math.abs(py)>15)sp=[[81,-y*2],px>72?[slotK?70:63,y*(slotK?14:31)]:[slotK?82:90,y*(slotK?12:15)],[ptK?72:58,-y*(ptK?12:5)]];
+ else sp=[[82,-y*4],[72,-y*19],[92,y*9]];
+ pick(F,sp,"z",(d,q)=>{const nf=q===sp[0]&&px<87;if(nf)to(d,q[0],q[1],0,0,{m:14});else{const o=getOpen(d,si,Wd(si,q[0],q[1])),[ox,oy]=Fr(si,o[0],o[1]);to(d,ox,oy,0,0,{m:14})}});
+ const pinch=d=>(tn(d.p,"rush")-.5)*8;
+ if(B.length===2)aiPair(B,Math.abs(py)>12?[[36,y*21],[39,-y*4]]:[[36,17],[36,-17]],si,"zd").forEach(([d,q])=>to(d,Math.max(29,q[0]+pinch(d)),q[1],0,0,{m:14}));
+ else B.forEach(d=>to(d,cD?36:33,cD?-Math.sign(py||1)*(Math.abs(py)>10?5:18):-y*3,0,0,{m:14}));
+ return true}
+
+// ---------- the puck carrier: skate to open ice, protect it, attack the net ----------
+function aiCarry(d,si,fx,fy){if(!aiOn()||LV.reset[si]>LV.t||modeFor(si)==="pp"&&fx>BLUE)return null;if(fx<=BLUE&&fx>6&&sk5(si).some(m=>m!==d&&Fr(si,m.x,m.y)[0]>BLUE))return null;
+ const s=sgn(si,LV.per),opp=sk5(1-si).filter(o=>!(o.bit>LV.t)).map(o=>{const[x,y]=Fr(si,o.x,o.y);return{x:x+s*o.vx*.35,y:y-s*o.vy*.35}}),vx=s*d.vx,vy=-s*d.vy,sp=Math.hypot(vx,vy)||1,D=d.role==="D",oz=fx>BLUE,ph=fcR(d.p,"ph");
+ let best=null,bv=-1e9;for(let i=0;i<16;i++){const a=i/16*6.2832,ux=Math.cos(a),uy=Math.sin(a),qx=fx+ux*15,qy=fy+uy*15;if(Math.abs(qy)>40||Math.abs(qx)>98||(Math.abs(qx)>72&&Math.hypot(Math.abs(qx)-72,Math.max(0,Math.abs(qy)-14.5))>25))continue;
+  let near=20;for(const o of opp){const t=bvCl(((o.x-fx)*ux+(o.y-fy)*uy)/15,0,1),r=Math.hypot(fx+ux*15*t-o.x,fy+uy*15*t-o.y);if(r<near)near=r}
+  let v=Math.min(12,near)*.115+(ux*vx+uy*vy)/sp*.3;
+  if(!oz)v+=ux*(D&&fx>0?.35:.95)-(Math.abs(qy)>34?.35:0)-(qx<-86&&Math.abs(qy)<8?.8:0);
+  else{if(qx<27.5)v-=3;if(D)v-=Math.max(0,qx-48)*.05;else{const r0=Math.hypot(82-fx,fy),r1=Math.hypot(82-qx,qy);v+=(r0-r1)/15*(.55+.5*tn(d.p,"drive"));if(qx>89&&Math.abs(qy)<20)v-=.1}}
+  if(v>bv){bv=v;best=[qx+ux*14,qy+uy*14]}}
+ if(!best)return null;return Wd(si,Math.max(-96,Math.min(96,best[0])),Math.max(-39,Math.min(39,best[1])))}
+
+// ---------- each step: quicker reads under pressure, dekes, checks ----------
+{const P0=pressureOn;pressureOn=function(d,si){const r=P0(d,si);if(d&&d.aiDk>LV.t&&d!==PC.me)r.P*=.4;return r}}
+function aiHit(h,v,hard){const L=LV.L,si=teamOf(h),pk=LV.pk,had=pk.owner===v;LV.stat.hits++;play("hit");(L.hitL=L.hitL||[]).push([h.p,si]);v.flash=performance.now();const a=Math.atan2(v.y-h.y,v.x-h.x),f=hard?13:7;v.vx=v.vx*.45+Math.cos(a)*f;v.vy=v.vy*.45+Math.sin(a)*f;h.vx*=.55;h.vy*=.55;LV.en.set(v.p,Math.max(0,enOf(v.p)-(hard?4:1.5)));h.aiHT=LV.t+4;
+ if(hard)afterHit(h,v);if(v===PC.me&&LV.L.pc){v.stun=Math.min(v.stun>LV.t?v.stun:LV.t+.4,LV.t+.8);fcSay(v,"HIT!","#ff9a7a");PC.shoot=null;if(!LV.headless)BV.shake=Math.max(BV.shake,.8)}
+ if(had){pk.owner=null;pk.pass=null;LV.carrier=null;v.noTake=LV.t+.45;pk.vx=v.vx*.6+(Math.random()-.5)*12;pk.vy=v.vy*.6+(Math.random()-.5)*12;if(v===PC.me&&PC.stat){PC.stat.gv=(PC.stat.gv||0)+1;PC.stat.gvT&&PC.stat.gvT.push({t:LV.t,w:"Hit off the puck by "+h.p.name})}feed(`${elapsed(LV.t,L.P)} · Hit by ${h.p.name} on ${v.p.name}, puck knocked loose`)}
+ if(Math.random()<penOdds(h.p,had?.055:.075)*PENK*(hard?1.6:1))callPenalty(h,had?["Boarding","Roughing","Charging"]:["Interference","Roughing","Boarding"])}
+function aiBrain(dt){if(!aiOn()||LV.face||LV.fly||LV.goal)return;const pk=LV.pk,own=pk.owner;
+ if(own!==LV.aiPO){if(LV.aiPO&&LV.aiPO.p)LV.aiRel={d:LV.aiPO,t:LV.t};LV.aiPO=own}
+ // finishing checks: on the carrier, or on a man who just got rid of it
+ const R=LV.aiRel,v=own||(R&&LV.t-R.t<.75&&R.d.p&&!R.d.leaving?R.d:null);
+ if(v&&v.p){const vs=teamOf(v);for(const h of sk5(1-vs)){if(h===PC.me&&!PC.auto&&LV.L.pc||(h.aiHT||0)>LV.t||h.bit>LV.t||h.stun>LV.t)continue;const r=dist(h,v);if(r>4.6)continue;const S=aiSk(1-vs),hx=v.x-h.x,hy=v.y-h.y,cl=((h.vx-v.vx*.5)*hx+(h.vy-v.vy*.5)*hy)/(r||1),wall=Math.abs(v.y)>33||Math.abs(v.x)>90;if(cl<3)continue;
+   const q=(wall?.21:.078)*(.45+1.1*tn(h.p,"hit"))*(.6+.6*fcR(h.p,"chk"))*S.hit*(v===own?1:1.35)*(v===PC.me&&LV.t<(v.pcDk||0)?.25:v.aiDk>LV.t?.4:1);if(Math.random()<1-Math.exp(-q*dt)){const win=Math.random()<bvCl(.56+(fcR(h.p,"chk")*.6+fcR(h.p,"str")*.4-fcR(v.p,"bal"))*1.1,.15,.85);
+    if(v!==own||win){const keep=v===own&&Math.random()<.5&&v!==PC.me;const o0=pk.owner;if(keep)pk.owner=null;aiHit(h,v,Math.random()<.16+.1*(cl>18));if(keep&&!LV.face&&v.p)pk.owner=o0}else h.aiHT=LV.t+1.2;if(LV.face)return;break}}}
+ if(!own||!own.p||own!==pk.owner||(own===PC.me&&LV.L.pc&&!PC.auto))return;
+ const si=teamOf(own),S=aiSk(si),{P,top}=pressureOn(own,si),[fx,fy]=Fr(si,own.x,own.y);
+ // a good player moves it before the pressure arrives
+ if(P>.28&&LV.t<LV.nextPass&&LV.t-(own.recvT??-9)>.25&&Math.random()<1-Math.exp(-.7*P*S.pass*(.5+fcR(own.p,"vis"))*dt))LV.nextPass=LV.t;
+ // dangles: a skilled carrier takes on a defender in front of him
+ if(top&&!(own.aiDk>LV.t-1.5)){const r=dist(top,own),f=pcFacing(own),fr=((top.x-own.x)*f.x+(top.y-own.y)*f.y)/(r||1);if(r>3&&r<8&&fr>.4&&Math.random()<1-Math.exp(-S.dk*(.2+1.9*Math.max(0,fcR(own.p,"ph")-.62))*(.5+tn(own.p,"dangle"))*dt*1.6)){
+   const sd=((top.x-own.x)*-f.y+(top.y-own.y)*f.x)>0?-1:1;own.aiDk=LV.t+.6;own.vx+=-f.y*sd*9;own.vy+=f.x*sd*9;LV.stat.aiDk=(LV.stat.aiDk||0)+1;if(!LV.headless)bvSpray(own.x,-own.y,5);
+   if(top!==PC.me||PC.auto||!LV.L.pc){if(Math.random()<bvCl(.32+(fcR(own.p,"ph")-fcR(top.p,"diq"))*1.1,.05,.6))top.bit=LV.t+.6}}}}
+{const B0=brain;brain=function(dt){const r=B0(dt);try{aiBrain(dt)}catch(e){console.warn(e)}return r}}
+// He's harder to poke in the middle of a move.
+{const T0=fcSteal;fcSteal=function(d){const o=LV.pk.owner;if(o&&o.aiDk>LV.t&&teamOf(o)!==PC.si&&dist(o,d)<6.8&&Math.random()<.55){PC.cd=.8;fcSay(d,"DANGLED!","#ff6a4d");d.vx*=.6;d.vy*=.6;return}return T0(d)}}
+// Passing: give-and-go with you, and nothing silly for a sharp team.
+{const P1=pcPass;pcPass=function(d,dir,sau){FC.gg=LV.t;return P1(d,dir,sau)}}
+{const R1=pickReceiver;pickReceiver=function(me,si,P){try{const m=PC.me;if(aiOn()&&LV.L.pc&&!PC.auto&&m&&m.p&&si===PC.si&&me!==m&&LV.t-(FC.gg||-9)<3.2){const{open,lane}=fcOpen(me,m),[a]=Fr(si,me.x,me.y),[b]=Fr(si,m.x,m.y);if(open>7&&lane>3.6&&b>a-6&&!(a<=BLUE&&b>BLUE-1)&&Math.random()<.6)return m}}catch(e){}return R1(me,si,P)}}
+
+// ---------- goaltending ----------
+// He follows the puck a beat late (tracking and reaction), sits on the line from the puck to the net: out to challenge a shooter,
+// deeper for a pass threat, backing in with a rush, on the post for a sharp angle. Passes across make him push. Down, he slides slower and must get up.
+function aiGoalie(d,si,dt,lineup){if(!aiOn()||d.leaving||!d.p||d.p.pos!=="G")return false;const s=sgn(si,LV.per),pk=LV.pk,G=aiGl(si),ps=soGA(d.p,1),rf=soGA(d.p,0),f=LV.fly,tired=.85+.15*Math.min(1,enOf(d.p)/65);
+ const N=d.aiS||(d.aiS={x:0,y:0,b:0,down:0,err:0,et:0,pt:0,ps:null,per:LV.per});if(N.per!==LV.per){N.per=LV.per;N.x=N.y=0}
+ let[gx,gy]=Fr(si,d.x,d.y);if(Math.hypot(gx+89,gy)>14)return false; // on his way back from the bench
+ let[tx,ty]=Fr(si,pk.x,pk.y);const own=pk.owner,opp=own&&teamOf(own)!==si;
+ if(pk.pass&&pk.pass.from!==si){if(N.ps!==pk.pass){N.ps=pk.pass;N.pt=0}N.pt+=dt;const rd=(.3-.14*rf)*G.react*(1-.45*G.ant);if(N.pt>rd){const[ax,ay]=Fr(si,pk.pass.tx,pk.pass.ty),w=.45+.55*G.ant;tx+=(ax-tx)*w;ty+=(ay-ty)*w}else{tx=N.x;ty=N.y}}else N.ps=null;
+ const tau=G.lag*(1.35-.6*ps)/tired,k=1-Math.exp(-dt/Math.max(.015,tau));N.x+=(tx-N.x)*k;N.y+=(ty-N.y)*k;
+ N.et-=dt;if(N.et<=0){N.et=.5+Math.random()*.7;N.err=soGauss()*(1.12-ps)*G.err*1.3}
+ const dx=N.x+89,r=Math.hypot(dx,N.y),an=Math.atan2(N.y,Math.max(.2,dx)),sharp=N.x<-88||(Math.abs(an)>1.2&&r<24),ag=tn(d.p,"aggr");let px,py;
+ const att=sk5(1-si),alone=opp&&r<60&&!sk5(si).some(q=>{const[qx,qy]=Fr(si,q.x,q.y);return qx<N.x-1&&Math.abs(qy-N.y*.6)<16});
+ let out=r>62?2.6:r>32?3.6+1.6*ag:1.1+(3.2+1.2*ag)*bvCl((r-7)/25,0,1);if(alone)out=Math.min(6.5+ag,Math.max(1.2,r*.17));
+ else if(opp&&r<45&&att.some(a=>{const[ax,ay]=Fr(si,a.x,a.y);return a!==own&&Math.hypot(ax+89,ay)<24&&Math.abs(ay-N.y)>11}))out-=1.3*ps;
+ if(sharp){px=-88.3;py=Math.sign(N.y||1)*2.35}else{px=-89+Math.max(.8,out)*Math.cos(an);py=bvCl(Math.max(.8,out)*Math.sin(an)+N.err,-3.5,3.5)}
+ if(d.fcB){const a=LV.t-d.fcBT;if(a<.9)py+=(-s)*d.fcB*Math.exp(-a*2.6);else d.fcB=0}
+ // a shot on the way: after his reaction he slides to it (beaten ones he's late on)
+ let v=G.v*(.72+.4*ps)*tired,shot=f&&f.side!==si&&f.dur;if(shot){if(f.el>(.2-.09*rf)*G.react){const y1=Fr(si,f.tx,f.ty)[1];py=gy+(y1-gy)*(f.e&&f.e.type==="goal"?.35:.9)}else{px=gx;py=gy}}
+ // up or down: drops for low shots, scrambles and in tight; getting up takes time
+ const lowShot=shot&&f.kind==="sog"&&(f.tz==null||f.tz<1.8)&&f.dur-f.el<.2,tight=r<10&&!sharp&&(!own||opp)&&(!opp||(PC.shoot&&own===PC.me)||r<7.5),want=lowShot||tight||d.bvBf>LV.t||(sharp&&r<11&&opp)||(LV.t-LV.lastSave<.7&&LV.lastSaveSide===1-si&&r<16);
+ if(want)N.down=Math.max(N.down,LV.t+.3+.35*(1-rf));const dn=LV.t<N.down;d.aiB=(d.aiB||0)+bvCl((dn?1:0)-(d.aiB||0),-dt*(1.6+1.6*rf)/G.react,dt*7);const isDn=d.aiB>.5;d.bvBfV=d.aiB;
+ if(isDn)v*=.62;if(d.fcRec>LV.t)v*=.66;if(LV.t-LV.lastSave<.5&&LV.lastSaveSide===1-si)v*=.7;
+ const acc=(isDn?34:52)*dt;let wx=(px-gx)*9,wy=(py-gy)*9;const wl=Math.hypot(wx,wy);if(wl>v){wx*=v/wl;wy*=v/wl}let cvx=s*d.vx,cvy=-s*d.vy,ax=wx-cvx,ay=wy-cvy;const al=Math.hypot(ax,ay);if(al>acc){ax*=acc/al;ay*=acc/al}
+ cvx+=ax;cvy+=ay;gx=bvCl(gx+cvx*dt,-88.8,-79);gy=bvCl(gy+cvy*dt,-6,6);const w=Wd(si,gx,gy);d.x=w[0];d.y=w[1];d.vx=s*cvx;d.vy=-s*cvy;d.goal=[d.x,d.y];
+ // poke check on a carrier who brings it too close
+ if(!lineup&&!LV.face&&!f&&opp&&dist(pk,d)<4.6&&!(d.aiPk>LV.t)){if(Math.random()<1-Math.exp(-(.55+1.1*soGA(d.p,3))*dt*2)){d.aiPk=LV.t+1.4;d.bvPk=LV.t+.3;const dk=(own===PC.me&&LV.t<(own.pcDk||0))||own.aiDk>LV.t,q=bvCl((.36+(soGA(d.p,3)-fcR(own.p,"ph"))*.8)/G.react*(dk?.35:1),.05,.7);
+   if(Math.random()<q){pk.owner=null;pk.pass=null;LV.carrier=null;own.noTake=LV.t+.5;const sd=Math.sign(gy||(Math.random()-.5))||1,c=Wd(si,-80,sd*30),l=Math.hypot(c[0]-pk.x,c[1]-pk.y)||1;pk.vx=(c[0]-pk.x)/l*26;pk.vy=(c[1]-pk.y)/l*26;fcSay(d,"POKE CHECK","#9fd0ff");feed(`${elapsed(LV.t,LV.L.P)} · ${d.p.name} pokes it away from ${own.p.name}`)}else{d.fcRec=LV.t+.6;N.down=LV.t+.5}}}
+ return true}
+// How well placed he is for an AI shot (1 = set and square): caught moving or off his angle, more go in. Also the shooter's level.
+function aiShotK(d,si){if(!aiOn())return 1;const gd=LV.dots[1-si][5],pk=LV.pk,net={x:sgn(si,LV.per)*89,y:0};if(!gd.p||!gd.aiS)return 1;const off=segDist(gd,pk,net),mv=Math.min(1,Math.hypot(gd.vx,gd.vy)/12),shoot=LV.L.pc?aiSk(si).fin:1;
+ return bvCl(.74+.3*Math.max(0,off-.35)+.42*mv,.7,2.3)*aiGl(1-si).sv*shoot*AI_FIN}
+let AI_FIN=.81,AI_RATE=.88; // calibration: finishing and shot rate, so league-average play lands near NHL numbers
+const aiMom=(gd,dyw)=>{const v=gd.vy||0;return bvCl(1+.05*v*Math.sign(dyw||1),.55,1.3)};
+{const Q0=shotLook;shotLook=function(d,si){const q=Q0(d,si);if(q&&!q.en&&aiOn()){const L=LV.L,df=si===0?L.x-L.y:L.y-L.x,push=!L.ot&&df<0&&L.reg-LV.t<L.P*.12;q.rate*=AI_RATE*(.76+.24*Math.min(1,L.P/1200))*(push?1.5:1);if(d.role==="D"&&modeFor(si)==="ev"&&q.r>38&&q.r<66)q.rate=Math.max(q.rate*1.5,.06)}return q}}
+// Whistles: about as many minors as an NHL game (your own fouls keep their own odds).
+{const O0=penOdds;penOdds=function(p,k){const v=O0(p,k);return LV&&LV.L&&aiOn()&&!(PC.me&&PC.me.p===p&&LV.L.pc)?v*(LV.L.P<900?1.5:2):v}}
+// Older saves: the three old difficulty names become the matching new ones.
+{const S0=show;show=function(){try{const c=league&&league.set;if(c&&AI_OLD[c.pcDiff])c.pcDiff=AI_OLD[c.pcDiff]}catch(e){}return S0.apply(this,arguments)}}
+{const p0=pcPick;pcPick=function(L){p0(L);try{const labs=[...document.querySelectorAll("#pcPick .pc-plen")],di=labs.find(l=>/^Difficulty/.test(l.textContent));if(!di)return;const mk=(k,name,opts,val)=>{const s=el("select");opts.forEach(([v,t])=>s.append(new Option(t,v)));s.value=val;s.onchange=()=>{league.set[k]=s.value;save()};return el("label","pc-plen",name+" ",s)};
+ const same=[["same","Same as difficulty"],...AI_NAMES],more=el("details","ai-more",el("summary","","Fine-tune"),mk("pcDiffSk","Opposing skaters",same,AI_S[cfg().pcDiffSk]?cfg().pcDiffSk:"same"),mk("pcDiffG","Opposing goalie",same,AI_S[cfg().pcDiffG]?cfg().pcDiffG:"same"),mk("pcMates","Your teammates",AI_NAMES,AI_S[cfg().pcMates]?cfg().pcMates:"pro"));
+ di.replaceWith(mk("pcDiff","Difficulty",AI_NAMES,AI_OLD[cfg().pcDiff]||cfg().pcDiff));[...document.querySelectorAll("#pcPick .pc-plen")].pop().after(more)}catch(e){console.warn(e)}}}
+// Settings can't change inside a game step, so they're looked up once per step (this was over half the cost of a live game).
+{const T0=tick;tick=function(d){if(CFG_T)return T0(d);CFG_T=cfg();try{return T0(d)}finally{CFG_T=null}}}
+{const D0=drawRink;drawRink=function(){if(CFG_T)return D0();CFG_T=cfg();try{return D0()}finally{CFG_T=null}}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v75 (e82e1d03b4)";
+window.GAME_BUILD="v76 (5f8b29283b)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
