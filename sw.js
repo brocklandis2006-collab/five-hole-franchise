@@ -1,5 +1,5 @@
-// Five-Hole Franchise offline helper. Build 2151fc2b2f
-const CACHE="fivehole-2151fc2b2f",FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+// Five-Hole Franchise offline helper. Build 951fcdffa9
+const CACHE="fivehole-951fcdffa9",FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("fivehole-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // The game page: newest from the network when online (3 s limit), otherwise the saved copy.
