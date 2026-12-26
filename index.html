@@ -1928,6 +1928,80 @@ header #rec{display:flex;align-items:center;gap:10px}.hd-t{display:grid;gap:1px;
 /* names inside sentences: normal line spacing, still easy to tap */
 @media (pointer:coarse){p .pl,h3 .pl,#boxView .pl,#linesView .pl{min-height:0;position:relative}p .pl::after,h3 .pl::after,#boxView .pl::after,#linesView .pl::after{content:"";position:absolute;inset:-7px -3px}}
 @media (max-width:700px){.toolbar select{padding-left:8px;padding-right:20px;text-overflow:ellipsis}}
+/* ================= v95: Card Club ================= */
+#cc{position:fixed;inset:0;z-index:60;overflow:auto;background:#0b1224 repeating-conic-gradient(#0d1630 0 25%,#0b1224 0 50%) 0 0/8px 8px;color:#e8f0ff;-webkit-overflow-scrolling:touch}#cc[hidden]{display:none}body.cc-open{overflow:hidden}
+#cc button{margin:0}#cc h2,#cc h3,#cc h4,.cc-d h4{font:400 28px/1 var(--px);margin:0;color:#fff}#cc h3{font-size:25px;color:var(--gold);margin:0 0 12px}#cc h4,.cc-d h4{font-size:21px;color:#c3d0ee;margin:0 0 8px}#cc .aw-line{color:#b3c2de;margin:6px 0}
+.cc-h{display:flex;align-items:center;gap:14px;padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));background:#141c33;border-bottom:2px solid #0b1020;box-shadow:0 2px 0 var(--red)}.cc-h .tlogo svg,.cc-h .tlogo img{width:38px;height:38px}.cc-hn{flex:1;min-width:0}.cc-hn>b{font:400 24px/1 var(--px);color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-lv{display:flex;align-items:center;gap:8px;font-size:13px;color:#c3d0ee;margin-top:3px}.cc-bar{display:block;height:8px;width:120px;background:#0b1020;box-shadow:0 0 0 2px #3a4a78;overflow:hidden}.cc-bar u{display:block;height:100%;background:#47b0ff;box-shadow:inset 0 2px 0 rgba(255,255,255,.45);transition:width .7s}.cc-bar.big{height:12px;width:auto;margin:10px 2px}.cc-bar.over u{background:#f0485c}
+.cc-co{display:inline-flex;align-items:center;gap:7px;font:400 24px/1 var(--px);color:#ffe27a;white-space:nowrap}.cc-ci{display:inline-block;width:16px;height:16px;background:#ffcf3a;box-shadow:inset 2px 2px 0 #fff0a0,inset -2px -2px 0 #a87408;clip-path:polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%)}
+.cc-nav{display:flex!important;flex-wrap:nowrap!important;margin:0!important;gap:2px;padding:0 max(14px,env(safe-area-inset-left));background:#0f1730;border-bottom:2px solid #2a3b70;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5}.cc-nav::-webkit-scrollbar{display:none}.cc-nav button{flex:none;border:0!important;box-shadow:none!important;background:none!important;color:#c3d0ee!important;font:400 22px/1 var(--px)!important;padding:12px 16px 11px!important;min-height:46px;position:relative}.cc-nav button:hover{color:#fff!important;background:#1a2650!important}.cc-nav button.on{background:#2f62d8!important;color:#fff!important}.cc-nav em{font:400 16px/1 var(--px);background:var(--gold);color:#141c33;padding:1px 5px 0;margin-left:7px}
+.cc-m{max-width:1140px;margin:0 auto;padding:20px 20px calc(40px + env(safe-area-inset-bottom));display:grid;gap:18px}.cc-s,.cc-top,.cc-un{background:#141c33;box-shadow:0 0 0 2px #0b1020,0 0 0 4px #2f3d68;padding:16px 18px;min-width:0}
+/* cards */
+.cd{--u:1;position:relative;display:block;box-sizing:border-box;width:calc(120px*var(--u));height:calc(168px*var(--u));padding:0!important;margin:0;border:0!important;border-radius:0!important;background:none 0 0/100% 100% no-repeat;image-rendering:pixelated;box-shadow:none!important;color:#fff;text-align:left;flex:none;overflow:visible;font-family:system-ui,sans-serif;min-height:0!important;clip-path:none}
+.cd.md{--u:1.5}.cd.lg{--u:2.2}button.cd{cursor:pointer;transition:transform .12s,filter .12s}button.cd:hover{transform:translateY(-4px);filter:brightness(1.12)}button.cd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cd>span{position:absolute;pointer-events:none}.cd-f{left:calc(25px*var(--u));top:calc(17px*var(--u));width:calc(92px*var(--u))!important;height:calc(92px*var(--u))!important;overflow:hidden}.cd-f canvas{width:100%!important;height:100%!important;image-rendering:pixelated;display:block}
+.cd-o{left:calc(10px*var(--u));top:calc(8px*var(--u));text-align:center;width:calc(28px*var(--u))}.cd-o b,.cd-o i{display:block;font:400 calc(33px*var(--u))/.8 var(--px)!important;color:#fff;text-shadow:calc(2px*var(--u)) 0 #0b1020,0 calc(2px*var(--u)) #0b1020,calc(-1px*var(--u)) 0 #0b1020,0 calc(-1px*var(--u)) #0b1020}.cd-o i{font-size:calc(18px*var(--u))!important;margin-top:calc(5px*var(--u))}
+.cd-col{left:calc(12px*var(--u));top:calc(57px*var(--u));width:calc(24px*var(--u));display:grid;gap:calc(5px*var(--u));justify-items:center}.cd-col .cd-fl svg,.cd-col .cd-fl img{width:calc(22px*var(--u));height:auto;display:block}.cd-col .tlogo{margin:0;display:block;line-height:1}.cd-col .tlogo svg,.cd-col .tlogo img{width:calc(24px*var(--u))!important;height:calc(24px*var(--u))!important;display:block}.cd-coltar{font-size:calc(22px*var(--u));color:#ffcf3a;text-shadow:0 2px 0 #0b1020}.cd-fl svg{width:22px;display:block}
+.cd-n{left:calc(6px*var(--u));right:calc(6px*var(--u));top:calc(115px*var(--u));text-align:center;font:400 calc(16.5px*var(--u))/1 var(--px);color:#fff;white-space:nowrap;overflow:hidden}.cd-n.lg{font-size:calc(14px*var(--u))}.cd-t{left:0;right:0;top:calc(131px*var(--u));text-align:center;font:600 calc(8.5px*var(--u))/1 system-ui,sans-serif;color:#d5e0f6;white-space:nowrap}
+.cd-r{left:calc(9px*var(--u));right:calc(9px*var(--u));top:calc(142px*var(--u));display:grid;grid-template-columns:repeat(5,1fr);text-align:center}.cd-r i{display:block;font:700 calc(6px*var(--u))/1 system-ui,sans-serif;font-style:normal;color:#c3d0ee}.cd-r b{display:block;font:400 calc(14px*var(--u))/1 var(--px)!important;color:#fff!important}.cd:not(.md):not(.lg) .cd-r i{display:none}.cd:not(.md):not(.lg) .cd-r{top:calc(145px*var(--u))}
+.cd-l .cd-n,.cd-g .cd-n{color:#ffe9a0}.cd-lv,.cd-x,.cd-nu,.cd-ch{font:400 16px/1 var(--px);padding:2px 5px 1px;background:#0b1020;color:#7fe0a5;box-shadow:0 0 0 2px #0b1020;z-index:2}.cd-lv{right:6px;top:6px}.cd-x{left:-4px;bottom:-4px;color:#ffe27a}.cd-nu{right:-4px;top:-6px;background:#c8414e;color:#fff}.cd-ch{right:4px;top:4px;color:#5fe39a;letter-spacing:-2px;padding-right:7px;font-size:14px}.cd-ch.c0{color:#7d8aa8}.cd-ch+.cd-lv,.cd-lv:has(+.cd-ch){top:28px}
+.cd.no{filter:grayscale(1) brightness(.5)}button.cd.no:hover{filter:grayscale(.6) brightness(.75)}.cd-colh{inset:3px;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.42) 48%,transparent 58%) 0 0/300% 100% no-repeat;animation:cdsh 4.5s steps(24) infinite}@keyframes cdsh{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.cd-back{display:grid;place-items:center}.cd-bk{position:static!important;font:400 calc(64px*var(--u))/1 var(--px);color:#fff;text-shadow:3px 3px 0 #0b1020}.cd-back.h-g{filter:drop-shadow(0 0 10px #ffcf3a)}.cd-back.h-e,.cd-back.h-l,.cd-back.h-m,.cd-back.h-x{filter:drop-shadow(0 0 10px #ffcf3a) drop-shadow(0 0 10px #ffcf3a)}
+.cd-e0{background:#0f1730!important;box-shadow:inset 0 0 0 3px #2f3d68!important;font:400 44px/1 var(--px)!important;color:#5e72ab!important;text-align:center!important}.cd.tgt{outline:4px solid var(--gold);outline-offset:2px}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fill,120px);gap:16px;justify-content:center}.cc-grid .em94{grid-column:1/-1}.cc-more,.cc-foot,.cc-re{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0}
+/* first visit */
+.cc-hero{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:16px 10px}.cc-hero h2{font-size:44px}.cc-hero p{font-size:16px;line-height:1.5;margin:10px 0}.cc-hero ul{margin:0;padding-left:20px;line-height:1.7;color:#c3d0ee}.cc-fan{display:flex}.cc-fan .cd{--u:1.25}.cc-fan .cd:nth-child(1){transform:rotate(-7deg) translate(24px,8px)}.cc-fan .cd:nth-child(2){z-index:2;--u:1.45}.cc-fan .cd:nth-child(3){transform:rotate(7deg) translate(-24px,8px)}
+.cc-nm{display:flex;gap:14px;align-items:center}.cc-nm input,.cc-d>input{flex:1;font:400 26px/1 var(--px);min-height:48px;background:#0b1020;border:2px solid #3a4a78;border-radius:0;color:#fff;padding:6px 12px;margin:0;min-width:0;width:100%;box-sizing:border-box}.cc-pv{display:flex;align-items:center;gap:5px}.cc-pv .tlogo svg,.cc-pv .tlogo img{width:60px;height:60px}.cc-sw{width:14px;height:40px;box-shadow:0 0 0 2px #0b1020}
+.cc-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:12px 0}.cc-lg button{padding:6px!important;min-height:52px;display:grid;place-items:center}.cc-lg .tlogo{margin:0}.cc-lg .tlogo svg,.cc-lg .tlogo img{width:36px;height:36px;display:block}.cc-lg button.on{background:#2f62d8!important;outline:3px solid var(--gold)}.cc-go{display:flex;justify-content:center;margin:16px 0 4px}.cc-go button{font-size:26px!important;padding:12px 28px!important}
+.cc-cap{text-align:center;justify-items:center}.cc-cap h2{font-size:42px;margin-top:14px}.cc-p3{display:flex;gap:28px;justify-content:center}.cc-p3.tx p{width:180px;margin:0!important;font-size:14px;line-height:1.4}
+/* home */
+.cc-top{display:flex;justify-content:space-between;gap:20px;align-items:center;background:linear-gradient(100deg,#1c2a5c,#141c33 60%)}.cc-tl{display:flex;gap:18px;align-items:center;min-width:0}.cc-tl>.tlogo svg,.cc-tl>.tlogo img{width:104px;height:104px}.cc-tl h2{font-size:36px}.cc-tl p{margin:4px 0 12px;font:400 22px/1 var(--px);color:#c3d0ee}.cc-tl p em{font-style:normal;color:#7fe0a5;margin-left:12px}.cc-tr{display:flex;gap:12px}
+.cc-nums{display:flex;gap:8px;flex-wrap:wrap}.cc-nums>span{background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;padding:7px 12px 5px;min-width:70px}.cc-nums small{display:block;font-size:12px;color:#b3c2de}.cc-nums b{font:400 25px/1 var(--px)!important;color:#fff}.cc-nums .bad b,.cc-warn{color:#ff8a96!important}.cc-warn{margin:6px 0}
+.cc-shelf{display:flex;gap:14px;flex-wrap:wrap}#cc .cc-pb{display:grid;justify-items:center;gap:4px;padding:12px 16px 10px;position:relative;min-width:128px}.cc-pb b{font:400 20px/1 var(--px)!important}.cc-pb em{position:absolute;right:6px;top:6px;font:400 20px/1 var(--px);background:var(--gold);color:#141c33;padding:2px 6px 1px}.cc-pk{width:64px;height:92px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.4))}.cc-pb .cc-pk{width:96px;height:138px;transition:transform .15s}.cc-pb:hover .cc-pk{transform:translateY(-4px) rotate(-2deg)}.cc-wait{box-shadow:0 0 0 2px #0b1020,0 0 0 4px var(--gold)}
+.cc-foes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#cc .cc-foe{display:grid;justify-items:center;gap:6px;padding:14px 10px;text-align:center;align-content:space-between}.cc-foe .tlogo svg,.cc-foe .tlogo img{width:62px;height:62px}.cc-foe .tlogo{margin:0}.cc-foe b{font:400 21px/1.05 var(--px)!important}.cc-foe small{color:var(--gold);font-size:13px!important}.cc-foe span{font-size:13.5px}.cc-foe strong{font:400 22px/1 var(--px);background:#2f62d8;box-shadow:inset 2px 2px 0 #7ea6ff,inset -2px -2px 0 #1a3a8a;padding:8px 24px 7px;color:#fff}
+.cc-opt{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.cc-opt label{flex:1 1 170px;display:grid;gap:4px;margin:0}.cc-opt small{color:#b3c2de;font-size:13px}.cc-opt select{width:100%;min-height:42px;margin:0}.cc-tip{margin:12px 0 0;color:#ffe27a;font-size:14.5px}
+.cc-rec{display:grid;gap:5px}.cc-rec>div{display:grid;grid-template-columns:44px 30px 1fr auto;gap:8px;align-items:center;background:#0f1730;padding:5px 12px;box-shadow:inset 4px 0 0 #7d8aa8}.cc-rec .w{box-shadow:inset 4px 0 0 #2f9e6e}.cc-rec .l{box-shadow:inset 4px 0 0 #c8414e}.cc-rec b,.cc-rec strong{font:400 21px/1 var(--px)!important}.cc-rec .tlogo svg,.cc-rec .tlogo img{width:26px;height:26px;display:block}.cc-rec .tlogo{margin:0}
+/* packs */
+.cc-store{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.cc-pr{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;padding:14px}.cc-pr .cc-pk{width:96px;height:138px}.cc-pr b{font:400 24px/1 var(--px)}.cc-pr p{margin:5px 0 8px;font-size:14px;line-height:1.4;color:#c3d0ee}.cc-odds{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin:0 0 10px}.cc-odds span{display:flex;justify-content:space-between;font-size:12.5px}.cc-odds i{font-style:normal}.cc-odds b{font:700 12.5px/1.3 system-ui,sans-serif}.od-b{color:#e6ac74}.od-s{color:#d5e0f0}.od-g{color:#ffd54a}.od-e{color:#cfa0ff}.od-l{color:#fff3b0}#cc .cc-pr button.off{opacity:.75}
+/* collection */
+.cc-prog{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#cc .cc-prog button{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:9px 12px;text-align:left}.cc-prog b{font:400 20px/1 var(--px)!important}.cc-prog span{font-size:13px}.cc-prog .cc-bar{grid-column:1/-1;width:auto;height:6px}.cc-prog button.on{outline:3px solid var(--gold)}.pg-b u{background:#c98a52}.pg-s u{background:#c9d6ea}.pg-g u{background:#ffcf3a}.pg-e u{background:#b27bff}.pg-l u{background:#fff3b0}
+.cc-fil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.cc-fil select,.cc-fil input{width:100%;margin:0;min-height:42px;box-sizing:border-box}.cc-cnt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+.cc-d.wide{width:min(860px,96vw)}.cc-d.wide,.cc-d{overflow:auto}.cc-vw{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}.cc-sub{font:400 21px/1 var(--px);color:#ffe27a;margin:0}.cc-lo{font-size:16px;line-height:1.45;margin:10px 0;color:#fff}.cc-bs{display:grid;gap:7px;margin:12px 0}.cc-bs>div{display:grid;grid-template-columns:100px 1fr 34px;gap:12px;align-items:center;font-size:14px}.cc-bs .cc-bar{width:auto}.cc-bs b{font:400 21px/1 var(--px);text-align:right}.cc-bs u.t-great{background:#47d089}.cc-bs u.t-good{background:#47b0ff}.cc-bs u.t-ok{background:#ffcf3a}.cc-bs u.t-weak{background:#f0485c}
+.cc-det{margin:8px 0 12px}.cc-det summary{cursor:pointer;min-height:30px;color:#9db8ff}.cc-det>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px;font-size:13px}.cc-det span{display:flex;justify-content:space-between}.cc-d .p2-btns{margin-top:16px;flex-wrap:wrap}
+/* lineup */
+.cc-units{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cc-row{display:flex;align-items:center;justify-content:center}.cc-sl{display:grid;gap:5px;justify-items:center}.cc-sl small{font:400 17px/1 var(--px);color:#b3c2de;white-space:nowrap}.cc-sl small.off{color:#ff9aa4}.cc-ln{flex:0 1 26px;height:6px;background:#3a4668;margin-top:22px}.cc-ln.n1{background:#ffcf3a}.cc-ln.n2{background:#5fe39a}.cc-ln.n3{background:#5fe39a;height:12px}.cc-put{position:sticky;top:50px;z-index:6;display:flex;align-items:center;gap:16px;background:#26376a;box-shadow:0 0 0 2px #0b1020,0 0 0 4px var(--gold);padding:10px 14px}.cc-put .cd{--u:.55}.cc-put p{flex:1;margin:0;font:400 22px/1.1 var(--px)}
+.cc-ps{display:flex;justify-content:space-between;gap:12px;align-items:center}.cc-ps select{width:auto!important;margin:0}.cc-pl{display:grid;gap:4px;margin-top:10px;max-height:56dvh;overflow:auto}.cc-pl button{display:grid;grid-template-columns:5px 48px 40px minmax(0,1fr) auto 34px 86px;gap:10px;align-items:center;text-align:left;padding:4px 10px 4px 4px!important;margin:0;min-height:56px}.cc-pl .fh canvas{width:48px;height:48px;image-rendering:pixelated;display:block}.cc-pl .ov{font:400 28px/1 var(--px)!important;text-align:center}.cc-pl span>b{font:700 15px/1.2 system-ui,sans-serif!important;display:block}.cc-pl small{font-size:12.5px!important;color:#b3c2de}.cc-pl .pl-c{display:flex;gap:7px;align-items:center}.cc-pl .pl-c svg,.cc-pl .pl-c img{width:24px;height:auto}.cc-pl .tlogo{margin:0;line-height:1}.cc-pl em{font-style:normal;color:#5fe39a;letter-spacing:-2px}.cc-pl em.ch0{color:#7d8aa8}.cc-pl .over{opacity:.72}.cc-pl .over>small{color:#ff9aa4}.rr{align-self:stretch;margin:-4px 0}.rr-b{background:#b0703c}.rr-s{background:#9fb0c8}.rr-g{background:#ffcf3a}.rr-e{background:#9b5cf0}.rr-l{background:#fff3b0}.rr-m{background:#f0485c}.rr-x{background:#2fc0dc}.cc-ul{line-height:1.7;margin:8px 0;padding-left:20px}
+/* results */
+.cc-sc{display:flex;gap:22px;justify-content:center;align-items:center}.cc-sc b{font:400 56px/1 var(--px);color:#fff}.cc-sc .tlogo svg,.cc-sc .tlogo img{width:64px;height:64px}.cc-d>.aw-line{text-align:center}.cc-rw{display:flex;gap:18px;align-items:center;margin:12px 0}.cc-rl{flex:1;display:grid;gap:4px}.cc-rl>span{display:flex;justify-content:space-between;gap:10px;font-size:15px;background:#0f1730;padding:6px 12px}.cc-rl .neg{color:#ff9aa4}.cc-rl .sum{font:400 24px/1 var(--px);background:#26376a;padding:9px 12px;color:#ffe27a}.cc-rl .sum>span{display:flex;gap:8px;align-items:center}.cc-tot{font:inherit}.cc-star{display:grid;gap:8px;justify-items:center;text-align:center;font-size:13px}.cc-xp{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font:400 20px/1 var(--px)}.cc-up{background:#26376a;box-shadow:inset 0 0 0 2px var(--gold);padding:10px 14px;margin:10px 0;line-height:1.4}.cc-up b{font:400 24px/1 var(--px);color:var(--gold);margin-right:10px}
+.cc-how{display:grid;gap:10px}.cc-how b{font:400 21px/1 var(--px);color:#ffe27a}.cc-how p{margin:3px 0 0;line-height:1.45}.cc-to{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#141c33;font:400 21px/1.15 var(--px);padding:11px 18px 10px;box-shadow:0 0 0 2px #0b1020,0 0 0 4px var(--gold);z-index:90;max-width:88vw;text-align:center;animation:ccto .18s steps(4)}@keyframes ccto{from{transform:translate(-50%,24px)}}
+/* pack show */
+#ccs{position:fixed;inset:0;z-index:80;background:#070a16;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}#ccs>canvas{position:absolute;inset:0;image-rendering:pixelated}.cs-ui{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:max(16px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));transition:opacity .2s}.cs-ui.off{opacity:0;pointer-events:none}.cs-ui:empty{display:none}.cs-h{text-align:center}.cs-h b{display:block;font:400 36px/1 var(--px);color:var(--gold);text-shadow:3px 3px 0 #0b1020}.cs-h span{color:#e8f0ff;font-size:15px}
+.cs-g{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-content:center;align-items:center;max-width:1000px;margin:0 auto;overflow:auto;padding:10px}.cs-g.n5,.cs-g.n6{max-width:640px}.cs-c{all:unset;position:relative;cursor:pointer;animation:csin .34s cubic-bezier(.2,1.3,.5,1) backwards;animation-delay:calc(var(--i)*70ms);perspective:900px}.cs-c:focus-visible{outline:3px solid #fff;outline-offset:5px}@keyframes csin{from{transform:translateY(-60vh) rotate(-14deg)}}.cs-i{display:grid;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,.1,.2,1.25)}.cs-i>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}.cs-fr{transform:rotateY(180deg);min-width:180px;min-height:252px}.cs-g .cd{--u:1.5}.cs-c.up .cs-i{transform:rotateY(180deg)}.cs-c:not(.up):hover .cs-i{transform:translateY(-8px)}.cs-g.many{gap:8px;max-width:1240px}.cs-g.many .cd{--u:.95}.cs-g.many .cs-fr{min-width:114px;min-height:160px}.cs-g.many .cs-c{animation-delay:calc(var(--i)*24ms)}.cs-g.n1 .cd{--u:2.2}.cs-g.n1 .cs-fr{min-width:264px;min-height:370px}
+.cs-sp{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font:400 17px/1 var(--px);background:#0b1020;color:#c3d0ee;padding:3px 8px 2px;font-style:normal}.cs-b{display:flex;gap:12px;justify-content:center;padding-top:10px}.cs-b button{font-size:22px!important;padding:10px 22px!important;margin:0}.cs-big{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;animation:csbig .3s steps(6);text-align:center}.cs-big p{max-width:34ch;font:400 25px/1.1 var(--px);color:#fff;text-shadow:2px 2px 0 #0b1020;margin:0}.cs-big small{color:#c3d0ee}@keyframes csbig{from{transform:scale(2.4);opacity:0}}
+@media(max-width:1000px){.cc-units{grid-template-columns:1fr}}
+@media(max-width:760px){.cc-m{padding:12px 10px calc(30px + env(safe-area-inset-bottom));gap:14px}.cc-s,.cc-top,.cc-un{padding:13px 12px}.cc-h{padding:8px 10px;gap:9px}.cc-h .tlogo svg,.cc-h .tlogo img{width:32px;height:32px}.cc-hn>b{font-size:20px}.cc-lv .cc-bar{width:70px}.cc-co{font-size:21px}.cc-nav{padding:0}.cc-nav button{font-size:20px!important;padding:12px 12px 11px!important}.cc-top{display:grid;gap:14px}.cc-tl>.tlogo svg,.cc-tl>.tlogo img{width:72px;height:72px}.cc-tl{gap:12px}.cc-tl h2{font-size:28px}.cc-tr{justify-content:center}.cc-tr{gap:9px}.cc-tr .cd{--u:.87}.cc-nums>span{min-width:0;padding:6px 9px 4px}.cc-hero{grid-template-columns:1fr;gap:10px;padding:0;justify-items:center}.cc-hero h2{font-size:34px}.cc-fan .cd{--u:.9}.cc-fan .cd:nth-child(2){--u:1.1}.cc-foes{gap:7px}#cc .cc-foe{padding:10px 4px}.cc-foe b{font-size:18px!important}.cc-foe strong{padding:7px 14px 6px}.cc-foe .tlogo svg,.cc-foe .tlogo img{width:46px;height:46px}.cc-grid{grid-template-columns:repeat(auto-fill,109px);gap:12px}.cc-grid .cd{--u:.9}.cc-prog{grid-template-columns:repeat(3,1fr)}.cc-fil{grid-template-columns:1fr 1fr}.cc-p3{gap:9px}.cc-p3 .cd.md{--u:.92}.cc-p3.tx p{width:110px;font-size:12px}.cc-vw{grid-template-columns:1fr;justify-items:center;gap:12px}.cc-vw .cd.lg{--u:1.5}.cc-vi{width:100%}.cc-ln{flex-basis:12px}.cc-sl .cd{--u:.86}.cc-pl button{grid-template-columns:5px 40px 32px minmax(0,1fr) 28px 58px;gap:7px}.cc-pl .fh,.cc-pl .fh canvas{width:40px!important;height:40px!important}.cc-pl .pl-c{display:none}.cc-pb .cc-pk{width:80px;height:115px}#cc .cc-pb{min-width:104px;padding:10px 8px}.cc-store{grid-template-columns:1fr}.cc-rw{flex-direction:column;align-items:stretch}.cc-star{order:2}.cs-g,.cs-g.n5,.cs-g.n6{gap:12px;max-width:380px}.cs-g .cd{--u:.95}.cs-fr{min-width:114px;min-height:160px}.cs-g.many{gap:5px;max-width:370px;padding:0;align-content:start}.cs-g.many .cd{--u:.68}.cs-g.many .cs-fr{min-width:82px;min-height:114px}.cs-g.n1 .cd{--u:2}.cs-g.n1 .cs-fr{min-width:240px;min-height:336px}.cs-big .cd.lg{--u:1.9}}
+@media(max-height:500px) and (orientation:landscape){.cs-g .cd{--u:.86}.cs-fr{min-width:103px;min-height:145px}.cs-g{gap:10px;flex-wrap:nowrap}.cs-g.many{flex-wrap:wrap;gap:4px}.cs-g.many .cd{--u:.6}.cs-g.many .cs-fr{min-width:72px;min-height:101px}.cs-h b{font-size:24px;display:inline;margin-right:10px}.cs-big .cd.lg{--u:1.35}.cs-big p{font-size:19px;max-width:60ch}.cs-g.n1 .cd{--u:1.3}.cs-g.n1 .cs-fr{min-width:156px;min-height:218px}.cs-b button{padding:6px 18px!important}}
+@media(prefers-reduced-motion:reduce){.cd-colh,.cs-c,.cs-big{animation:none!important}.cs-i{transition:none}}
+
+#cc .cc-pb small{font-size:13px!important;color:#b3c2de}
+/* ================= v96 ================= */
+.ld-tabs{grid-template-columns:repeat(6,1fr)}.ld-tabs .cc-bar u{background:var(--gold)}.ld-list{display:grid;gap:8px;margin-top:12px}.ld-r{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto 128px;gap:16px;align-items:center;background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;padding:8px 14px}.ld-r.next{box-shadow:inset 0 0 0 2px var(--gold)}.ld-r.boss{background:linear-gradient(90deg,#3a1420,#0f1730 70%)}.ld-r.lock{opacity:.5}.ld-r .tlogo{margin:0}.ld-r .tlogo svg,.ld-r .tlogo img{width:50px;height:50px;display:block}.ld-n b,.ch-r>b,.se-n b,.cc-lnx b,.tu-r div b{font:400 22px/1.05 var(--px)!important}.ld-n em{font:400 16px/1 var(--px);background:#c8414e;padding:2px 7px 1px;margin-left:9px;vertical-align:middle}.ld-n small,.se-n small,.cc-lnx small,.tu-r small{display:block;color:#b3c2de;font-size:13px;margin-top:3px}.ld-f{display:flex}.ld-f .fh+.fh{margin-left:-8px}.ld-s i{font-style:normal;font-size:24px;color:#39466f}.ld-s i.on{color:#ffcf3a}
+.cc-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cc-two .cc-foot{margin-top:12px;justify-content:flex-start}.cc-lnx{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center}.cc-lnx .tlogo{margin:0}.cc-lnx .tlogo svg,.cc-lnx .tlogo img{width:70px;height:70px;display:block}.cc-lnx button{min-height:46px}
+.ch-l{display:grid;gap:8px}.ch-r{display:grid;grid-template-columns:minmax(0,1fr) auto 90px;gap:3px 14px;align-items:center;background:#0f1730;padding:9px 14px}.ch-r>span:not(.cc-co){font-size:13px;color:#c3d0ee}.ch-r .cc-bar{grid-column:1/3;grid-row:2;margin:3px 2px}.ch-r .cc-co{grid-column:3;grid-row:1/3;justify-self:end}.ch-r.done{background:#123326}.ch-r.done .cc-bar u{background:#47d089}.ch-r.done .cc-co{opacity:.45}
+.se-t{margin-bottom:14px}.se-t button.on{background:#2f62d8!important;color:#fff!important}.se-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:9px}.se-r0{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;padding:9px 13px}.se-r0.due{box-shadow:inset 0 0 0 2px var(--gold)}.se-r0.full{background:#123326}.se-n .cc-bar.big{margin:7px 2px 2px;height:9px}.se-i{display:grid;place-items:center}.se-i .tlogo{margin:0}.se-i .tlogo svg,.se-i .tlogo img{width:46px;height:46px;display:block}.se-i .cd-fl svg{width:46px}.se-r{width:36px;height:48px;box-shadow:0 0 0 2px #0b1020,inset 3px 3px 0 rgba(255,255,255,.4)}
+.tr-v{display:flex;justify-content:center;align-items:center;gap:22px;margin:6px 0 14px}.tr-v>b{font:400 60px/1 var(--px);color:var(--gold)}.tu-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:9px;margin-top:10px}.tu-r{display:grid;grid-template-columns:auto auto auto 1fr auto;gap:10px;align-items:center;background:#0f1730;padding:10px 14px}.tu-r>b{font:400 30px/1 var(--px);color:#c3d0ee}.tu-c{display:grid;place-items:center;width:34px;height:46px;font:400 26px/1 var(--px);color:#0b1020;box-shadow:0 0 0 2px #0b1020,inset 3px 3px 0 rgba(255,255,255,.4)}
+@media(max-width:1000px){.cc-two{grid-template-columns:1fr}}
+@media(max-width:760px){.ld-tabs{grid-template-columns:repeat(3,1fr)}#cc .ld-tabs button{padding:8px;grid-template-columns:1fr}.ld-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px 11px;padding:10px}.ld-r .tlogo svg,.ld-r .tlogo img{width:42px;height:42px}.ld-f{display:none}.ld-s{grid-column:2;white-space:nowrap}.ld-r button{grid-column:3;grid-row:1/3}.se-l,.tu-l{grid-template-columns:1fr}.se-r0{grid-template-columns:42px minmax(0,1fr) auto;gap:10px;padding:9px}.se-i .tlogo svg,.se-i .tlogo img,.se-i .cd-fl svg{width:38px;height:auto}.se-n b,.ld-n b{font-size:19px!important}.tr-v{gap:9px}}
+/* ================= v97 ================= */
+.cc-nav button{padding:12px 12px 11px!important}
+.dr-ps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}.dr-p{display:grid;justify-items:center;gap:8px;background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;padding:12px 6px;align-content:space-between}.dr-p.top{box-shadow:inset 0 0 0 2px var(--gold)}.dr-p b{font:400 22px/1 var(--px)}.dr-p span:not(.cc-co){display:flex}.dr-p .cc-pk{width:48px;height:69px}.dr-p .cc-pk+.cc-pk{margin-left:-14px}.dr-p .cc-co{font-size:20px}
+.dr-o{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}#cc .dr-c{display:grid;justify-items:center;gap:10px;padding:16px 6px 12px;background:#0f1730;align-content:space-between}.dr-c .dr-k{display:flex;justify-content:center;gap:5px}.dr-o .cd{--u:1.35;pointer-events:none}.dr-o.n3 .cd{--u:.78}.dr-o.n2 .cd{--u:1.05}.dr-c em{font-style:normal;font-size:13.5px;color:#93a3c8}.dr-c em.up{color:#5fe39a}
+.dr-t{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:12px}.dr-u>small{font:400 19px/1 var(--px);color:#b3c2de}.dr-u>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}.dr-u .cd{--u:.72}.dr-u .cd-e0{display:grid;place-items:center;text-align:center!important}.dr-u .cd-e0 small{font:400 20px/1 var(--px);color:#5e72ab}.dr-u .cd-ch{font-size:11px;padding:1px 6px 0 3px}.dr-w{display:flex;gap:8px;margin-bottom:14px}.dr-w i{display:grid;place-items:center;width:46px;height:40px;background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;font:400 24px/1 var(--px)}.dr-w i.on{background:#1d6b45}.dr-w i.now{box-shadow:inset 0 0 0 3px var(--gold)}.dr-n{grid-template-columns:auto 1fr auto}.dr-n button{min-width:140px;font-size:24px!important}.dr-h{display:flex;justify-content:space-between;gap:16px;align-items:center}.dr-h h3{margin:0!important}
+.sp-b{display:grid;gap:12px}.sp-b>select{max-width:440px;min-height:42px;margin:0}.sp-l{display:grid;gap:6px}.sp-l h4{margin:10px 0 2px!important}.sp-r{display:grid;grid-template-columns:48px 36px minmax(0,1fr) auto;gap:12px;align-items:center;background:#0f1730;padding:4px 10px 4px 4px}.sp-r .fh canvas{width:48px;height:48px;image-rendering:pixelated;display:block}.sp-r .ov{font:400 27px/1 var(--px)}.sp-r small,.fr-w small{display:block;color:#b3c2de;font-size:13px}
+.fr-t{width:100%;box-sizing:border-box;min-height:96px;background:#0b1020;border:2px solid #3a4a78;color:#c3d0ee;font:13px/1.35 ui-monospace,monospace;padding:9px;word-break:break-all;resize:vertical}.fr-b{justify-content:flex-start!important;flex-wrap:wrap;margin-top:12px}.fr-w{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:#0f1730;box-shadow:inset 0 0 0 2px #2f3d68;padding:10px 13px}.fr-w>div{flex:1 1 150px;min-width:0}.fr-w b{font:400 21px/1.05 var(--px)}.fr-w .tlogo{margin:0}.fr-w .tlogo svg,.fr-w .tlogo img{width:44px;height:44px;display:block}.fr-x{display:flex;gap:26px;justify-content:center;align-items:center;margin:6px 0 12px}.fr-x>div{display:grid;gap:7px;justify-items:center}.fr-x>b{font:400 44px/1 var(--px);color:var(--gold)}.fr-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fr-l{display:grid;gap:3px;max-height:44dvh;overflow:auto;margin-top:7px;align-content:start}.fr-l button{display:grid;grid-template-columns:5px 30px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;padding:3px 10px 3px 3px!important;margin:0;min-height:40px}.fr-l button.on{background:#2f62d8!important}.fr-l b{font:400 22px/1 var(--px)!important}.fr-l input,.fr-2 input,.cc-d input{width:100%;box-sizing:border-box;margin:0;min-height:42px}
+@media(max-width:1000px){.dr-t{grid-template-columns:1fr}}
+@media(max-width:760px){.dr-ps{grid-template-columns:1fr}.dr-p{grid-template-columns:70px 1fr auto;justify-items:start;align-items:center;padding:8px 12px}.dr-p .cc-pk{width:36px;height:52px}.dr-o{gap:7px}#cc .dr-c{padding:9px 2px}.dr-o .cd{--u:.86}.dr-o.n3,.dr-o.n2{grid-template-columns:1fr}.dr-o.n3 .cd,.dr-o.n2 .cd{--u:.86}.dr-c em{font-size:11.5px}.dr-h,.dr-n{display:grid}.dr-n{grid-template-columns:auto 1fr}.dr-n button{grid-column:1/-1}.sp-r{grid-template-columns:40px 30px minmax(0,1fr) auto;gap:8px}.sp-r .fh,.sp-r .fh canvas{width:40px!important;height:40px!important}.fr-2{grid-template-columns:1fr}.fr-l{max-height:24dvh}.fr-x{gap:12px}}
+.se-l:has(.fr-w){grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -12890,10 +12964,935 @@ function coast94(real){if(!LV.face||LV.headless||LV.replay||SO.on||pracOn()||!LV
  c.append(el("b","","The draft isn’t open yet"),el("p","","It opens after the playoffs. Until then you can scout this year’s class and see who’s heading for the top picks."),el("div","",go1("Scout prospects","prospView"),go1("Lottery odds","lottoView")));V.prepend(c);
  const f=()=>{const on=/^No draft results yet/.test($("dlog").textContent.trim())&&/opens after/.test($("dmsg").textContent);if(c.hidden===on){c.hidden=!on;V.classList.toggle("no-dr",on)}};const M=new MutationObserver(f);M.observe($("dlog"),{childList:true,subtree:true});M.observe($("dmsg"),{childList:true,characterData:true,subtree:true});f()}
 
+// ================= v95: the 500 original players in the permanent card set =================
+const CC_SET=`Brady Gauthier|RW|34|FRA|5|R|70|161|0|b|27|vrvmlnqimnYkimakffnhqx3o0l
+Alex Carlson|C|32|USA|1|R|71|186|0|b|94|ebZkeenimqkqcctddnie0ckchp
+Marcus Kallio|D|31|FIN|9|R|75|220|0|b|16|ikZijqfgjmTXZivvpthggxZyVY
+Patrik Campbell|G|34|USA|10|R|75|215|0|b|35|lhlgg
+Emil Zajac|C|29|USA|0|R|75|203|0|s|28|uvrwwqtjzoomlhjhglosKaj71t
+Brady Kane|LW|32|CAN|0|R|70|181|0|s|61|sou6tw3sqqhqnkejknnpzYtiou
+Aleksi Morrison|RW|26|CAN|3|L|72|182|0|s|2|pmujqrqomsf640sopuuq2vWgkl
+Andre Zetterlund|D|23|SWE|6|L|74|191|0|g|48|v5x68z4svraq1u0rzx323iYqwh
+Jack Kane|LW|18|USA|1|L|71|179|0|g|42|tqxnwvoz84ryz0wqxsss3xkXSe
+Yuri Salminen|D|25|FIN|8|R|71|180|0|e|83|y4y1370+!-tz2u03575x7mgkhi
+Cole Savard|LW|30|SUI|2|L|71|182|1|b|24|huigikeelnTcdappnmmmhlujlc
+Aaron Lindqvist|D|27|SWE|8|L|73|193|1|b|29|hlhlnumuvyYlomcdrepmbtdwVg
+Joel Holm|D|20|SWE|8|L|71|172|1|b|85|ggogeaZttobqhqihfgnhkjjcld
+Quinn MacDonald|G|29|LAT|11|L|72|185|1|b|50|lrpml
+Dmitri Pelletier|C|30|CAN|1|L|68|142|1|s|83|wuvttun021yeZZfmnvtoU0t8xT
+Erik Walsh|RW|36|CAN|1|L|71|177|1|s|87|pwsuuqox3zoqnqpuqtrrzczX2i
+Roman Vachon|RW|24|CAN|0|R|73|196|1|s|41|lle1xuxrxohkpnnmiiqnlSoKfy
+Adam Kane|LW|27|CAN|3|L|74|208|1|g|16|y0xqsut0s!hx61v031vy7Pv!lr
+Erik Novotny|C|19|SVK|5|L|70|153|1|g|73|$5&v0zwvoourqjqkquxxuMdZqd
+Andre Abbott|D|35|USA|9|L|76|238|1|e|74|x2w#44zvw3dy53--##2z#QySmp
+Erik Smirnov|RW|20|RUS|3|L|71|187|2|b|41|geohjjtrwoi0xprptoqpgScZqb
+Hugo Lavoie|G|34|FRA|11|L|75|213|2|b|35|jhkkg
+Sam Savard|LW|33|CAN|4|L|76|230|2|b|52|ecYlimnkgnQfqttmrekiWvgrhp
+Dylan Brodeur|LW|26|CAN|3|R|75|201|2|b|22|knjgkfofkubqrqpolmtol8stap
+Owen Holm|C|29|SWE|5|L|70|162|2|s|10|6zzotrswtsruujikonqo2!whVg
+Caleb Kane|D|18|CAN|9|L|75|215|2|s|93|kidtonsqqoVqsu1821wv2ZmgfQ
+Dmitri Horvat|D|21|CAN|9|R|75|216|2|s|36|tmnmhjhhmkVqnuywstgh3ZXTlt
+Sam Anderson|C|36|AUT|5|R|68|152|2|g|75|0y!t20xyxx32vxvtwyvv-owexd
+Adam Aho|RW|26|FIN|1|R|72|173|2|g|19|uxzyxuvz71nz1wvpt2yyzy1ioc
+Yuri Savard|D|18|CAN|9|L|75|216|2|e|50|357799%2zyh89%7550!8x6hu1U
+Reid Hughes|C|20|USA|3|R|72|178|3|b|27|iifnnphoomptqqghjill0ivZfo
+Marcus Petrov|D|25|RUS|8|L|70|172|3|b|51|pnzdmjcmojNknlkfpmteprSv4y
+Travis Girard|RW|18|CAN|4|L|74|209|3|b|47|dlhjkjkdmaPmipojljhiRRrRUw
+Pavel Novotny|C|35|SVK|0|L|71|171|3|b|35|xlnsrqrohgpmhenkrlpnltm%ZV
+Brady Eklund|D|27|SWE|8|L|72|195|3|s|45|ssljlnmw21eqmmeigboon4w6ct
+Owen Johansson|G|33|SWE|11|L|74|199|3|s|1|swtqs
+Max Doyle|LW|22|SUI|2|L|73|196|3|s|92|ulpiymjeklXptmrqpvpltoSavN
+Anton Zajac|D|28|CZE|9|L|77|244|3|g|53|xuqxqurpplY12160wyvqWuqbgV
+Filip Zetterlund|LW|31|CAN|3|R|71|174|3|g|18|810soyr131r6#714183xnodiib
+Andre Orlov|RW|34|USA|3|R|72|186|3|e|68|y277418#5#y7$#!19368$ncYru
+Tomas Forsberg|LW|26|SWE|3|R|72|180|4|b|37|eafkskmtmkaw1zlllhlhgunhmy
+Simon Carlson|RW|34|CAN|1|L|71|164|4|b|30|ifkinjq0xtlmffderhnsg6k#cW
+Caleb Anderson|RW|33|CAN|5|L|69|150|4|b|20|kpsqpjournfigYUWirihejpi3e
+Arvid Horvat|G|21|CAN|11|L|74|199|4|b|39|moqmm
+Sam Lavoie|D|35|CAN|6|R|71|174|4|s|50|tt1tqpymilUkfmllsloptThfki
+Reid Kowalski|C|33|USA|0|L|74|190|4|s|74|voq12u2ptzyunmqwqwrqls38mR
+Jesse Barkley|D|25|CAN|6|L|74|203|4|s|60|ool51yyjhoQlysbbedlyhYyRXj
+Arvid MacLean|LW|19|CAN|2|R|75|224|4|g|75|z2xyzx30xzoswxx!22rs2onGqu
+Sam Sinclair|C|36|CAN|3|L|69|171|4|g|5|w1ysxuw020t144rmpzx2-Zt8VQ
+Quinn Makarov|D|22|RUS|6|L|72|179|4|e|88|83458%887zl244ttt7y2$NY5Yz
+Pavel Orlov|D|20|BLR|6|R|74|206|5|b|84|zyujkkjhbeQjhlokgijg3plUuo
+Ethan Laine|D|31|FIN|8|L|73|194|5|b|14|mopdiidnsmWmgfnotjpngslsnj
+Brock Reinhart|LW|20|USA|1|R|70|171|5|b|42|bdfklnny00imfamqrnplhifgbj
+Isaac McBride|RW|25|USA|5|L|69|147|5|b|48|rqxicdjeenbijfVfjffkY1qWll
+Caleb Petrov|RW|24|RUS|2|L|72|190|5|s|24|slkv0tymjpdpnpqxtxnmlo1Xkf
+Gavin Vachon|C|27|CAN|2|L|71|184|5|s|91|outyxzvlmlqukktu35w0c0iMr4
+Quinn Gauthier|C|31|CAN|1|L|72|187|5|s|11|nnmjnoly10uhmmmmnmnjgcvfic
+Kasper Richard|G|22|CAN|10|R|71|186|5|g|29|wuxz2
+Hugo Richard|LW|36|SUI|5|R|72|172|5|g|80|1w20t20tx2rt0utr1xqxieuo02
+Oskar Beaulieu|D|36|CAN|6|L|71|168|5|e|56|2z2$#9!068n06vw0221z!oSqyw
+Dylan Jensen|D|28|NOR|6|L|74|200|6|b|31|lmcoysrpnrVeidmvqlhjvQcw8W
+Wyatt Gagnon|C|20|CAN|2|L|74|221|6|b|28|phcnmpmhhmokovvuxxiri7cl1q
+Brock Koivu|RW|20|CAN|1|L|74|197|6|b|67|ggdgcZbrtwmkliptorjjzbWSng
+Patrik Lindqvist|LW|18|SWE|5|L|70|152|6|b|68|wwxnghipjmXmmlhiggilshiXbd
+Matti Nielsen|RW|21|NOR|5|R|70|150|6|s|83|549omlkzsqepmnhlxnllocegqp
+Aleksi Parker|D|19|USA|6|R|72|185|6|s|72|vqutx3xkjmRltiyvpvvvwsmVfv
+Aaron Martin|D|18|USA|8|R|75|209|6|s|29|31uorwss0ygtqwnkskxwj2RKip
+Jonas Pelletier|C|29|CAN|3|R|71|182|6|g|48|131nquoz22w9#4hipksr1wUqTu
+Andre Cameron|LW|29|USA|4|L|76|240|6|g|88|0#rzv3wyuqnv15&5$2w1rq4rvs
+Lars Nielsen|G|25|DEN|10|R|72|178|6|e|33|4!584
+Tyler Wilson|D|24|CAN|9|R|73|214|7|b|89|agdjliieniOegqjpokngmkVVib
+Emil Forsberg|C|22|SWE|3|R|69|155|7|b|46|ffuiolkjnqlnqocanhgiqQjlRu
+Simon Laine|G|22|FIN|10|L|75|211|7|b|70|kiikj
+Andre Hughes|RW|35|USA|5|L|70|165|7|b|25|npvujghnnhTdbedmlmnkxzPtno
+Oskar Volkov|D|18|RUS|6|R|71|179|7|s|61|&94owuvnhrTvokrtmlqxpa6Bmb
+Mathieu Backstrom|D|21|USA|9|L|73|206|7|s|37|kspomroikpVqmm2543qncyhhow
+Reid Sinclair|C|26|CAN|4|L|74|217|7|s|83|llguqoukqjosuwxxpvwrdemYeU
+Hugo Leclair|LW|29|CAN|1|L|69|154|7|g|93|tq0qrqr+9!suqjoxw3wxipPzlS
+Lars McBride|LW|18|CAN|1|R|72|181|7|g|26|0y5sxs6757xwytwvyyvz2y2Xmo
+Cole Volkov|RW|27|LAT|2|L|71|191|7|e|81|5915x3z50yo1xv4%$704pvsYpr
+Erik Volkov|RW|29|RUS|5|R|73|182|8|b|51|qmqckcfemjSVcUdaoiliNge0fw
+Patrik Backstrom|C|28|USA|5|L|70|167|8|b|92|niyegcZflfeoihcemlqeS3rY5k
+Logan Moreau|C|29|CAN|4|L|73|209|8|b|38|qlhdgiflimmVbbnmtvkmixYkmy
+Felix Lindqvist|LW|26|SWE|4|R|76|226|8|b|39|nqnghelnnnfoxr0wqrkh6mjccc
+Dylan MacDonald|LW|36|USA|0|R|71|178|8|s|64|ijhwus1posgngeirtohpbolxWh
+Blake Bouchard|D|27|CAN|8|L|72|185|8|s|22|sz0tknwvyzbolpqlosvo+ap2rx
+Ethan Anderson|D|21|USA|9|R|77|242|8|s|47|ntgrllqtnmRqjm442zlihf1ymq
+Mathieu Sandberg|RW|19|SWE|1|R|71|162|8|g|40|1s3wu03882u3101xy23y4qtW05
+Aleksi Dalton|D|23|USA|9|R|77|225|8|g|63|qpqz0z2svyYqtz+%!2yuaunp2t
+Sergei Beaulieu|G|18|SUI|10|L|75|212|8|e|35|81543
+Aaron Carlson|C|23|USA|4|L|73|208|9|b|4|iiollfemhkmopj6tuyghkldZhP
+Dylan Martin|C|30|USA|5|L|72|174|9|b|81|splfpftedfhomjlgnnnondSpo$
+Rasmus Kowalski|D|19|USA|8|L|72|192|9|b|15|lkminlk4xyXmjikfgiji8z5fmp
+Jesse Fortin|D|36|FRA|8|R|74|197|9|b|64|nnplmdftvvbgjljnmmqklicVba
+Isaac Smirnov|RW|34|RUS|1|R|74|191|9|s|88|omqlktrwwynitunoml0pnhg13h
+Gavin Parker|LW|35|USA|1|L|73|181|9|s|91|tntkjjwn0oZehdjjsprm4f1p3p
+Arvid Novak|G|18|CZE|11|L|71|185|9|s|40|tnlop
+Jack Abbott|RW|28|CAN|5|L|72|173|9|g|14|-&$t21wrsqmumspzs20r8thxuh
+Henrik Virtanen|LW|34|FIN|1|R|72|178|9|g|57|yuyut1w969vt1rsy0wtxxurn6w
+Tyler Kane|D|33|USA|6|L|74|195|9|e|56|12578+&620o7*$z5z0280gbdsp
+Reid Olsen|D|29|NOR|6|L|72|190|10|b|89|kihmorsloqUlmgvomjqqXsdtsq
+Roman Dubois|LW|25|CAN|0|R|75|206|10|b|79|hkdwkqlmtoXprsecaakoYQjpal
+Jack Virtanen|C|25|SWE|4|R|73|211|10|b|85|kfnekhcnfkhlhjzuvsfglYocgk
+Roman Sokolov|D|34|LAT|6|L|73|201|10|b|34|hehwuqwiZcKijnpihhjhe1Z2ka
+Roman Fischer|RW|22|SUI|0|R|74|202|10|s|81|suvsutukujajilmounskUmffgh
+Emil Beaulieu|RW|33|CAN|2|R|74|218|10|s|96|pvoqzosxsphurt&5x7roupkmnY
+Rasmus Beaulieu|C|26|CAN|1|L|68|144|10|s|69|menhmejuqwuffZpgtlrouarWoi
+Alex Hakala|LW|34|USA|1|L|73|181|10|g|6|w47trxq658t6ywowusr0tVNnSQ
+Zach Schmidt|D|30|GER|8|R|74|196|10|g|68|u3ruxux!92ptxvtmmswy8xrqye
+Derek Walsh|G|22|USA|10|R|74|195|10|e|33|16510
+Owen Bergstrom|D|27|CAN|9|R|76|209|11|b|83|UbTklnimvpceihmicjhmYcr50a
+Mason Walsh|LW|21|CAN|2|L|76|223|11|b|71|mhkuggkpnnaYae5011flxTmjql
+Joel Keller|RW|34|SUI|4|L|76|230|11|b|16|jmfgckblnkXjmlttpnglftp4kl
+Zach Nielsen|D|26|DEN|7|R|76|228|11|b|8|jfgcbbdjifPnsqsfZgfiqnsqm4
+Filip Sundin|G|25|CAN|11|R|75|215|11|s|30|qqmqp
+Max Dalton|LW|25|LAT|4|R|75|225|11|s|19|kmilmhmonrev340yw2onrjpVpb
+Tomas Kuznetsov|C|29|KAZ|3|L|70|163|11|s|32|krqsrqimpsi2tvuivmol%pYpZt
+Ben Weber|D|21|USA|8|L|75|211|11|g|78|zyvkorlx20f7svprptrt0mrRYh
+Rasmus Sundin|C|36|SWE|2|L|72|193|11|g|47|x2zw3316zxt1z54yy6602TYlaV
+Tomas Gauthier|RW|34|CAN|2|R|74|214|11|e|93|0118745696rx73-7#9!5xnnpXU
+Henrik Sokolov|RW|36|RUS|3|R|73|185|12|b|54|nkhqhiqpgiU0xusmpujntOnwNT
+Wyatt Olsen|D|20|DEN|8|L|72|193|12|b|74|t11ioirhpkTnksnnpirillSSdY
+Marcus Walsh|LW|34|USA|3|R|74|191|12|b|9|lmjflcevplVy1qkpnvjnivloks
+Dylan Koivu|D|31|FIN|7|R|73|191|12|b|7|hkcjjcggmfNttqvqpslj3UhZxT
+Aaron Zetterlund|C|25|SWE|1|L|73|191|12|s|84|nflusqvrzvusrwjjpmqr8xlftv
+Joel Weber|C|26|AUT|5|L|71|174|12|s|47|912yooppmuvux4fqopuv$aNftd
+Brock Schmidt|RW|23|AUT|4|L|76|229|12|s|51|tppsoprmlmYtsvzzxqrksspgZe
+Riley Svoboda|D|35|CZE|7|L|72|191|12|g|26|vpy03sutqrS911zzyurxlihkvz
+Simon Schmidt|G|22|AUT|11|L|74|190|12|g|35|uuzwr
+Tomas McBride|LW|33|AUT|1|R|70|174|12|e|46|zz&661y--*43sw4z1y2x47vX1O
+Erik Doyle|LW|24|USA|3|L|72|175|13|b|96|njqjlhlquqawuxgcljknok7q2f
+Owen Wilson|C|18|USA|0|L|70|171|13|b|94|jjlkqzqmhefVTUedepihqvhQYp
+Derek Koivu|LW|22|FIN|1|L|72|169|13|b|60|kjimkmkuvvkmifWYjaiptjgc2q
+Nolan Tremblay|C|26|CAN|3|R|70|174|13|b|97|flljkjfrkiooschnpkjjguqkhm
+Travis Sinclair|G|32|CAN|11|L|71|178|13|s|40|rtytw
+Erik Carlson|D|20|CAN|8|L|74|195|13|s|2|7vyxwtv0vuXsrqkorlp1b7QXod
+Sam Fortin|RW|34|CAN|4|L|76|227|13|s|41|xwugqglohcTuyy022ymqum5gXg
+Logan Hakala|RW|25|FIN|5|L|71|162|13|g|4|93$6w2509wlszxpzy0uuuldv5d
+Max Moreau|D|22|CAN|8|L|72|193|13|g|9|vu3stqx288oyw02uv5uu8ekRqd
+Andre Bergstrom|D|25|SWE|7|R|73|201|13|e|43|52wwxw315yc5-$2zyv10!kispu
+Blake MacLean|C|31|USA|2|L|72|195|14|b|61|qkjfgeoadafkkg0y5vkonpi0mh
+Gavin Barkley|G|29|CAN|10|L|73|195|14|b|29|njpkn
+Aleksi Laine|RW|35|FIN|0|L|73|183|14|b|73|oipluuyphkclehXajehllsazX0
+Ivan Fischer|C|24|SUI|2|L|74|204|14|b|97|gXZlmpkehgjmlgrtoweog4likw
+Kyle Leclair|D|32|USA|7|L|74|202|14|s|83|jnjdhjZlrqTovrrsquyizocmTc
+Brady Marchand|D|21|CAN|8|L|75|203|14|s|40|0xygpqinljWlprljnkuklcvvrn
+Yuri Olsen|D|18|NOR|9|L|73|213|14|s|64|norkiqpsttYuqr6#9%stZ3UKyu
+Adam Weber|LW|21|SUI|4|L|76|225|14|g|66|ypyryxyvs1luxy#9+#3z0aejpj
+Isaac Dubois|LW|24|CAN|5|R|68|137|14|g|18|2740y1zvvxksmnekotzvvpgWTd
+Anton Kowalski|RW|24|CAN|5|R|69|151|14|e|37|$$&72#3%*93856ttxx865ou5uc
+Henrik Zajac|RW|28|SVK|3|L|72|190|15|b|44|hekmmfgbhlXwomcflgelefosTk
+Kasper Abbott|C|32|USA|2|R|72|197|15|b|49|fbdfkhdsmqrdZdppjrelVma5wc
+Erik Dubois|G|26|CAN|11|L|72|187|15|b|40|jkjkn
+Tyler Brodeur|LW|19|CAN|3|L|71|174|15|b|29|qgsrtkkhpjevrrcljllsuspXOc
+Jack Koivu|D|19|FIN|9|L|74|208|15|s|22|tytunlorxzaspp42zzwswamgrg
+Ethan Aho|LW|19|FIN|5|L|70|169|15|s|87|6y3rpxnypugrommyvzxxqadjPi
+Marcus Grant|C|23|CAN|0|L|72|194|15|s|75|msxwtv1tttx0yohmrrsljp2jpX
+Oskar Smirnov|RW|18|KAZ|3|L|72|189|15|g|79|tntvnop4x1g&34w0t2t3yjSRz2
+Lucas Beaulieu|D|29|CAN|9|L|76|225|15|g|33|opf4y5ystwcx2x5913wwyn0tVb
+Liam Marchand|D|24|CAN|9|R|74|210|15|e|72|w06!5#956#n+!-363&81z3cuq7
+Marcus Novotny|D|23|CZE|8|L|75|207|16|b|63|liggeZfpkmSimlhkiihnbsq6vu
+Chase Fortin|C|34|CAN|5|L|70|150|16|b|15|qmtjnpwfiollsfefpmlonYbXjv
+Elias Walsh|C|21|SUI|0|L|71|176|16|b|49|ehgqrzwonpnlhejeqkfoln0aWu
+Lars Richard|LW|31|CAN|5|L|70|158|16|b|24|pjoikhoisfRfeYYcejmiXnfu2h
+Andre Laine|LW|30|FIN|1|L|73|186|16|s|61|unnqsvv41uinplpnktyqq2v7rO
+Lucas Svoboda|D|26|CZE|6|R|74|191|16|s|77|nih!3#3nooUyxqttvsqwmvw7v9
+Jack Cameron|RW|29|USA|5|L|70|160|16|s|14|sqpqrtnvtqjlerdXcclooxfioX
+Travis Bergstrom|D|27|USA|6|L|73|187|16|g|96|uuqz%94yrqVwontwxxux3lfYnb
+Boris Lindqvist|RW|27|SWE|5|L|71|161|16|g|81|!50z00zz14tqtiwvzy0t5n1ilm
+Lars Martin|G|20|CAN|11|R|77|223|16|e|40|21113
+Joel Stewart|G|24|USA|11|R|75|213|17|b|30|pjpmq
+Boris Dubois|RW|32|FRA|3|L|70|163|17|b|17|efmjihimsfUwtmbcaemeqaUWPo
+Brady Grant|LW|36|CAN|5|L|73|174|17|b|52|vrohjjjZfeMkjfiggdqmooU7c#
+Liam Sundin|D|23|SWE|7|L|74|206|17|b|29|ZdapwihjkcOyqvjllgeilefyrO
+Lars Campbell|LW|34|CAN|5|R|69|156|17|s|46|wwyxzqvkmmalhncbkopmVhUxVZ
+Damien Horvat|C|25|CAN|0|R|73|200|17|s|23|rqtyywytptojxmqrsmupoyoYop
+Emil Dalton|D|21|USA|6|L|72|180|17|s|18|00z3nnolhmUpookojmrkuqqYnx
+Emil Marchand|D|29|CAN|8|R|71|184|17|g|53|%5!v0ux13vjzxvnrxs10wdgmz5
+Tyler Volkov|RW|22|RUS|5|L|69|156|17|g|63|688xruzuvrb25oyvz593xs4HxZ
+Hugo Sokolov|C|33|RUS|0|L|72|178|17|e|67|404!+#%64#8+781364!23ddkis
+Alex Abbott|RW|25|CAN|4|L|74|221|18|b|89|ioktklopmnZtsrvrommpeTTvct
+Kyle Svoboda|D|21|CZE|6|R|72|179|18|b|82|mmrtnppelgLhXbikgreewucak7
+Owen Petrov|LW|33|KAZ|0|L|74|197|18|b|33|mmljttjlrsamfkdgbdfhiiW3ug
+Henrik Novotny|D|36|CZE|6|L|70|173|18|b|55|uoqgpjvljkNgbVltpvlbXazbfi
+Luc Stewart|G|31|GBR|10|L|74|205|18|s|35|snpmo
+Reid Backstrom|LW|22|SWE|4|L|78|241|18|s|51|p1vslpuurvnq3u5287yrdpgbcj
+Brock Moreau|D|23|SUI|7|L|74|199|18|s|96|phjrpmpxqxa404vwrxttnT0mgb
+Liam Vachon|RW|31|CAN|0|L|70|181|18|g|40|z303z3xstqivprr0z38xqmxxTq
+Tomas Bergstrom|C|33|FIN|5|L|71|160|18|g|92|188350zzwzxv2qnlrsx0%hwlja
+Chase Walsh|C|19|USA|3|R|74|207|18|e|63|#9#30655678#--717713+mlu0h
+Luc Laine|D|29|CAN|9|L|76|229|19|b|87|eggslmljfdIoll1xvukhYdil1o
+Mason Smirnov|LW|21|KAZ|2|L|75|228|19|b|56|cYUjnpghpjcnkntnxudrmsgTun
+Isaac Makarov|D|22|KAZ|7|L|75|215|19|b|97|jfcehjdqsmWtsrmsmlhtPZzMf7
+Owen Svoboda|C|24|CZE|0|L|73|198|19|b|41|hhfxwptfhjgkglfhjfkgUnhsXr
+Simon Hansen|C|32|NOR|5|L|70|151|19|s|80|xw4spwrolstkqlqtqtllmPX$ho
+Nolan Berg|D|31|SWE|6|R|73|199|19|s|17|totwzytsvqbuunv3oust5Xfwpx
+Dmitri Gagnon|RW|24|CAN|5|R|68|146|19|s|39|1z6yxqvttpYsviVcjfpncoqkke
+Carter Kuznetsov|RW|25|KAZ|3|R|75|201|19|g|7|y1xqwuwzyxh359zpwzvr7dmocn
+Nolan Volkov|G|27|RUS|11|L|74|200|19|g|50|ywx2w
+Jakub Laine|LW|21|FIN|2|L|72|193|19|e|61|txv02682y3s350$9$*68*jOK5k
+Isaac Horvat|C|34|USA|1|L|70|160|20|b|36|mdndZihjpjlhgdagmcmhSrqjmx
+Roman Salminen|LW|31|FIN|5|R|72|172|20|b|19|srvjglclcmXgccgffhnmToincn
+Lars Backstrom|G|24|SWE|10|L|74|191|20|b|29|oikml
+Travis Brodeur|D|22|CAN|8|L|76|208|20|b|85|jkfjiohsvxemjlmrdiomgkZZg2
+Blake Cameron|RW|31|CAN|2|R|74|204|20|s|26|nrm4t0xnrmYtnq05x5mraz8rfe
+Jakub Sundin|C|31|SWE|4|R|74|219|20|s|83|yxvstprqs2sxyw6z44pshrUbrr
+Mathieu Volkov|D|24|RUS|9|R|75|231|20|s|48|urnniljovtVokn4432qvizaXop
+Jesse Petrov|D|25|LAT|8|L|73|199|20|g|16|%-%32zyzzyf10uvlymty01Rybf
+Aleksi Walsh|RW|18|USA|3|L|74|191|20|g|94|lnt6wz1371p$--x2v253$l8Ss1
+Tyler Olsen|LW|32|NOR|4|L|75|219|20|e|93|539647!4x0p78$-%--07ZcvvXa
+Henrik Roy|RW|31|CAN|1|R|71|182|21|b|23|ognfjgeqsogZWWmibhbeRvv6aY
+Sergei Svoboda|C|27|CAN|1|R|71|181|21|b|46|lhflgdilsvoglmjeefjfZt5vwN
+Anton Volkov|D|23|RUS|6|R|73|202|21|b|75|ehpnnovnqgUqrteaibmohn4yct
+Max Forsberg|C|22|SWE|3|R|71|169|21|b|53|immeiionmikmxqfimdeeMtwxeN
+Carter Barkley|G|24|USA|11|L|74|194|21|s|70|vurpw
+Liam Novak|D|19|CZE|7|R|74|200|21|s|17|pqinotwtmmb02xrmuonsblygnm
+Filip Makarov|D|18|RUS|6|R|72|176|21|s|45|nwv1582mtqRvtphouvqqwmZKi0
+Erik Pelletier|LW|30|CAN|3|L|73|192|21|g|65|v30tx21101w#$%776$y63yyxl0
+Gavin Richard|LW|25|USA|1|L|70|168|21|g|31|rx0prox334q3x3m0tysr16kxis
+Nikita Richard|RW|26|CAN|5|R|71|171|21|e|60|!--z803!75x305223324zmy1gc
+Liam Grant|D|36|USA|7|L|75|224|22|b|92|ghZigoklllQq1qidiZkqwkZfle
+Matti Jensen|C|26|DEN|3|R|73|201|22|b|23|flgkmigslopztxgjffotv3Ybg2
+Liam Pelletier|G|22|USA|10|R|74|197|22|b|35|kjokl
+Dylan Eklund|RW|26|SWE|0|R|73|193|22|b|75|efmmrlikhnXgggcaeZjlyYTedv
+Zach Bouchard|LW|18|CAN|4|L|74|223|22|s|37|prxmosxoqsdyy5002rps2uuwey
+Brock Grant|LW|22|USA|1|R|70|168|22|s|4|uipqijlt30pikohnolllx#aRhr
+Reid Vachon|D|22|CAN|7|L|75|207|22|s|44|lkjiqnmnnrTxqvoonhsrm1jdv1
+Patrik Gagnon|D|27|CAN|6|L|74|199|22|g|61|0x0-8&*wy9fy2x4u2w3wrlm4qg
+Jesse Aho|C|19|FIN|3|R|74|196|22|g|73|1z3uyy8uxy18$$1wt222&2Rlmh
+Felix Sundin|RW|21|CAN|0|L|71|184|22|e|27|150$!735y1qw2x0yzy42tZmj8Y
+Jesse Makarov|RW|24|LAT|1|R|71|166|23|b|96|smshhebnzqfskjdjhjnpps8Rk0
+Dmitri Nyquist|D|27|SWE|7|L|76|220|23|b|60|qpjcaYZtupeprypqtlrraaOP7j
+Lars Sundin|D|26|SWE|8|R|73|188|23|b|6|jdghccnpuzcglffXbcifqaafse
+Erik Savard|C|20|CAN|3|L|72|192|23|b|15|onifgmknuifzwymnmsjlso9ZiY
+Lars Fortin|LW|29|SUI|4|L|76|221|23|s|5|nsgmjsnppqaptz9!330r3l$5y0
+Arvid Richard|D|18|CAN|8|L|75|201|23|s|19|yrpotvl758hlsorsmsswvZzcqb
+Brock Roy|C|21|CAN|0|L|71|178|23|s|73|irqxx18hipluvvmpktquVZgj12
+Brock Kuznetsov|G|22|RUS|10|L|73|196|23|g|70|v33zy
+Gavin Girard|RW|34|USA|3|R|70|165|23|g|54|wysuvw50tzi$+5xx142ymgjo4Q
+Gavin Campbell|LW|22|USA|4|L|76|232|23|e|33|w4t2066485n2018997535kiLjv
+Boris Gagnon|C|35|CAN|2|L|72|202|24|b|15|mjlqrtoefigmnuszwtrq41Xznq
+Max Brodeur|D|36|CAN|6|L|70|174|24|b|11|dbjmpmlrjpWibZmjkokfgjgslf
+Alex Virtanen|LW|25|CAN|0|L|73|190|24|b|28|kcbnnnkjipTilhgnZgmlWacRic
+Tyler Larsson|RW|23|CAN|3|L|71|170|24|b|68|ngnqsmujnlaz5sclqonljorI7m
+Derek Girard|RW|36|CAN|0|L|74|200|24|s|96|ompuzvyszplmssurxo2srx5pmm
+Liam Berg|C|34|SWE|5|L|70|165|24|s|70|y490rqwnpmlqlrlklmpw7ix616
+Arvid Gauthier|G|30|CAN|10|L|71|181|24|s|50|quxtr
+Ben Leclair|D|35|FRA|6|L|75|199|24|g|66|xy36!!5rvqftqq427733#lmk0o
+Oskar Tremblay|D|26|USA|6|R|72|190|24|g|23|2v34388711l5z1touqzu-m9mWT
+Patrik Smirnov|LW|21|LAT|0|R|75|209|24|e|6|3029!8%616p08!0210944jbQ26
+Brady Jensen|LW|33|NOR|0|R|69|173|25|b|94|hdkosxwjogcvscfghnijrtvsqT
+Rasmus Kuznetsov|LW|32|BLR|5|L|68|144|25|b|8|ut6klntmmnWgifdeikliZrfpdi
+Simon Gagnon|RW|23|SUI|5|L|71|160|25|b|38|qprgdaYoneZbfVjghkhgSshSns
+Nolan Pelletier|D|35|CAN|9|L|76|231|25|b|41|nqmjlrrgphMgtnq0oollggi#b0
+Caleb Carlson|RW|35|USA|0|L|72|192|25|s|46|sxq6664oqtjnnlqn4tmqZgb4zg
+Erik Hughes|C|29|USA|1|R|74|194|25|s|22|qnmmplot113ngjfkomro6veyZn
+Derek Volkov|D|35|RUS|7|R|72|203|25|s|32|dgkfmnnzq0fzoqmmnron9pj53o
+Pavel Smirnov|C|24|KAZ|2|L|76|228|25|g|25|s7r531ztwtqvvw8595172SXVrU
+Kasper Dalton|D|20|USA|6|R|70|172|25|g|45|z148497ospZ4ut1vwvwy6znqsj
+Roman Barkley|G|18|CAN|11|L|74|189|25|e|1|6z336
+Tyler Walsh|LW|35|USA|1|L|70|155|26|b|9|lknefjglnvesjdZdmokfbnkgzi
+Anton Barkley|C|19|USA|2|L|72|193|26|b|73|hjqkgjqhlqjnpgztw2oktjymg4
+Max Kowalski|RW|31|SVK|4|R|78|256|26|b|59|ZiZfpftsuwjvs0x00opmUWspcl
+Cole Zetterlund|D|26|FIN|7|R|74|214|26|b|47|nlfsqlkokkVsvojmnfgp9TOnax
+Kasper Svoboda|C|29|CZE|4|R|73|206|26|s|63|nomqnpnpsloiptutxwonZ4j#2x
+Elias Koivu|G|34|FIN|11|R|75|210|26|s|35|lpqlr
+Patrik Girard|LW|32|CAN|3|R|73|184|26|s|87|pjosqpltmucy01kkkruunj$Snn
+Gavin Makarov|D|25|RUS|9|L|73|217|26|g|54|0z1tzsv9z2i3v$!!$34zzmjevk
+Derek Pelletier|D|20|CAN|6|L|72|192|26|g|18|mnt2xyv70znrxqqtruyz9pfcsh
+Rasmus Bennett|RW|33|USA|0|L|72|182|26|e|97|34x79621xzq728uyw1v4zk7rRX
+Dylan Backstrom|LW|36|SWE|4|L|75|227|27|b|95|YnYhnipnkrdqmssqjoqiXumnhq
+Quinn Dahl|LW|32|USA|2|L|73|203|27|b|16|jcbhhojnfnWiditp3qfjauN0VS
+Boris Zajac|RW|18|SVK|5|L|73|182|27|b|9|xqqhmkiefyQimjehgjhmxW3OuU
+Boris Dalton|G|19|CAN|10|L|75|198|27|b|33|jqkpp
+Mathieu Johansson|D|19|SWE|6|L|75|204|27|s|4|xx2jmotnpnTollxvmzvt07mQmk
+Max Zajac|D|36|CZE|7|R|72|193|27|s|68|lrqhtinxqwXx1yspsnvqaQgkoW
+Sergei Aho|C|22|FIN|3|R|69|173|27|s|19|pvutpw0ttnr31wnmvuxtmtNeik
+Isaac Brodeur|C|36|USA|0|L|70|163|27|g|2|yw1zw2z24xznklpw220viQj-tg
+Oskar Kane|RW|30|USA|2|L|73|213|27|g|75|sut01xv1tsozw6--*&20vWZvhi
+Sergei Virtanen|D|26|USA|8|L|73|197|27|e|35|-+%31x07+!kuyx910349+fY10h
+Kasper Holm|LW|34|CAN|5|L|70|159|28|b|9|twuqkrtonqcfqdZkoeifgrbevq
+Luc Pelletier|C|18|CAN|1|L|72|172|28|b|91|hrdmigfqvmsomcbfiohjccrPiX
+Henrik Fischer|LW|35|GER|3|R|71|181|28|b|38|gkokoqklouavyzdfupppaihpuw
+Quinn Novak|D|18|USA|7|R|74|210|28|b|33|qkqeoeommiOrrsnoolhpeqnP4s
+Logan Brodeur|D|33|FRA|7|L|73|201|28|s|66|nqnidhkkopT230olnnotkTQsjd
+Filip Backstrom|RW|24|SWE|3|L|72|177|28|s|45|rlvlwjl3rnh530jimtvo3bVail
+Dmitri Ward|G|33|USA|11|R|77|219|28|s|1|uwrvs
+Brock Nyquist|D|29|CAN|9|L|76|231|28|g|27|iqi3u3u$0zkw027-52xy7xvk20
+Matti Weber|C|32|GER|0|R|72|191|28|g|57|1xx3#10z5wxz2wqotvv0-xjlhd
+Pavel Vachon|RW|36|SUI|3|L|71|184|28|e|32|55!1436%70u9!7v056380zqhfU
+Hugo Tremblay|RW|26|CAN|4|R|76|242|29|b|91|cjZqljnpmqWioosronrqKjaion
+Nolan Kane|C|28|USA|5|R|73|174|29|b|86|sppaejgfgggntfdZkfgkaWwuY8
+Tyler McBride|D|35|USA|9|L|74|217|29|b|46|aZaphhqbcdLhinripqjjmsxjem
+Pavel Walsh|D|28|CAN|6|R|73|192|29|b|5|nljmntlijnOgqkhnlhnglfjfYQ
+Dmitri Fortin|G|30|CAN|11|L|73|197|29|s|29|ttrmu
+Cole Fischer|D|25|GER|9|R|74|207|29|s|72|!5wquuknnrYlorwwvwusfYZXcm
+Aaron Berg|RW|20|SWE|0|R|73|202|29|s|52|pxxzupyyrromphtrtxqsfjpHLe
+Owen Richard|C|22|CAN|4|L|73|208|29|g|10|32zxrss254722x46!50yxmiLRt
+Mason Barkley|LW|21|CAN|1|L|74|188|29|g|28|z12yz0y31!vyx3wwr3xuvlaigc
+Joel Moreau|LW|20|CAN|1|L|71|180|29|e|54|58%r0u0$75x3844x3444rhPloi
+Oskar Martin|D|32|USA|7|R|73|197|30|b|62|hdkhljhWYdCxsqkjmhseqonYm!
+Quinn Kallio|RW|27|FIN|5|R|70|180|30|b|11|pjwjiqpfhhSsrrgkeggsTlU5kb
+Aaron McBride|D|23|USA|9|R|75|231|30|b|60|aggZcainlmOejiqvrshaamRa2v
+Jakub Zajac|G|25|CAN|11|R|72|180|30|b|29|mrmmo
+Aaron Orlov|D|26|RUS|6|R|76|204|30|s|79|vwq!3zytsvZlq0mprotv6llpnr
+Mathieu Cameron|C|32|USA|1|L|69|159|30|s|52|wwtrpsuzx13mukdfkqpuyzohrv
+Travis Hansen|LW|36|USA|3|L|73|201|30|s|19|trtntqrtrqly0xt0pxprw6RzXk
+Yuri Novotny|C|32|CZE|4|L|75|221|30|g|2|04zvytrvxqsyv5++&7ywocTRtZ
+Patrik Dubois|RW|27|CAN|1|L|68|156|30|g|32|tr1rttt8%8uwyqsxv1u2&npUpr
+Caleb Savard|LW|21|CAN|0|L|71|182|30|e|10|6x0y67!w10o8#4wxt2819m6p0y
+Patrik Kowalski|LW|34|SVK|0|L|70|171|31|b|38|hgululigjbVkplVcggjblf1m31
+Roman Horvat|RW|28|SLO|5|R|68|144|31|b|54|quzonrrhfhSpgifhkikmv0p8kn
+Derek Campbell|D|30|CAN|9|R|78|240|31|b|76|fhiVZaXbZgLdhn8ppmeoxubynn
+Gavin Svoboda|C|35|SVK|0|R|72|189|31|b|24|lokpmikdigjWUbdajhmfVmt%cv
+Carter Dahl|D|18|USA|8|R|73|194|31|s|37|stjpyvqw1xjsmphimmrloWiPlj
+Oskar Walsh|G|34|CAN|10|L|75|199|31|s|33|wruqv
+Caleb MacDonald|D|24|CAN|9|L|74|211|31|s|88|okkvruxovvUtwtxsqxszqRkdwx
+Jesse Morrison|LW|27|CAN|1|R|71|175|31|g|28|2w4zuw4785nvstsxu1tvyNag5T
+Brady Cormier|C|18|CAN|1|L|68|160|31|g|84|vs4ntos3x4zqlrphtpqsvi2Vim
+Matti Dahl|RW|32|SWE|2|R|75|211|31|e|82|30499410z6m125*---964Ygfsi
+Matti Hakala|D|23|CAN|7|R|74|199|32|b|14|hifijknZbWG61tdejfffZYpso!
+Ethan Fischer|RW|35|USA|0|L|74|205|32|b|91|rkbspolljhXfmkabdjpgymR$gh
+Alex Kuznetsov|G|20|RUS|10|L|75|209|32|b|31|ljjhj
+Gavin Backstrom|LW|18|SWE|3|L|72|176|32|b|65|kkdmgnniihXwqtekirgm2ucFxu
+Jakub Olsen|D|31|NOR|6|L|76|203|32|s|39|092suurqvuamtjxwnxtu1XZlkh
+Patrik Horvat|C|18|SLO|1|L|73|184|32|s|72|ojnjpiou3vxdlckpqkjpuyOQzh
+Owen Orlov|C|26|KAZ|4|R|73|210|32|s|21|ovmsinqyvxtsty17y5uwdiiOvM
+Chase Cormier|D|24|CAN|9|L|76|219|32|g|55|w4xppusx5wl3ww#!y80vr4tnfa
+Mathieu Vachon|LW|36|CAN|2|L|74|201|32|g|20|szv11vy3uuruw122v000pdxhtX
+Brady Hughes|RW|22|USA|0|L|71|172|32|e|63|866##911tyh10wsz45u3*l3di1
+Sergei Anderson|G|26|CAN|10|L|75|215|33|b|29|omjjn
+Patrik Berg|C|21|NOR|0|R|73|187|33|b|92|jgcvrlqrrqpdeUfjlmllfRwOpe
+Joel Abbott|RW|31|CAN|2|R|71|192|33|b|79|hjklkfkediXeefmnmpmhloxVoT
+Aleksi Vachon|C|34|CAN|2|L|73|209|33|b|37|kmjtqjmfitjtkkqpouoibjU-eb
+Sergei Brodeur|LW|28|CAN|5|R|71|175|33|s|2|4z1tyssxoxcojirm0oqtlbTipl
+Yuri Zajac|LW|20|SVK|0|L|70|163|33|s|32|sox43013qtmjqgemnmnrozneZZ
+Ben Sinclair|D|29|USA|7|L|74|210|33|s|14|nroqtolnmtV0!1rtsxpztYmpZe
+Tyler Gauthier|D|19|CAN|6|L|74|195|33|g|10|1u04x23trwb420pqpuyz8yRlii
+Dmitri MacDonald|RW|21|USA|1|L|71|167|33|g|19|10x3xtt415otxtsknwwxuwyhkb
+Matti Hansen|D|30|DEN|7|L|74|212|33|e|13|063zy1000zm*#*9628w5ojUyrq
+Jakub Reinhart|C|32|GBR|4|L|75|222|34|b|83|cfgZpbegmjfcdnmohkseUPy2ar
+Jonas Dubois|D|31|CAN|6|L|72|175|34|b|53|qnjooyzjjoMgkgeolngohqNvXb
+Marcus Cameron|G|25|USA|10|L|74|199|34|b|31|skpnk
+Ethan Petrov|RW|21|RUS|0|R|71|185|34|b|52|kmitmupomjXrsrZgjbkmq4nazy
+Arvid Reinhart|LW|22|CAN|1|L|69|167|34|s|17|kn0lnkjwsjZutnclniok#x4T1y
+Wyatt Johansson|D|29|SWE|6|L|75|207|34|s|90|mnqsqqxpspRhmkl5kphnzbgwiZ
+Joel Hakala|RW|26|FIN|5|L|71|158|34|s|7|uxwnpntxrskwkkgkhfsuomkUdm
+Boris Richard|D|25|CAN|9|R|75|222|34|g|93|wrwwx80pxxYr2483y34tnjhgvt
+Brock Bennett|LW|23|CAN|1|L|73|185|34|g|48|z01quso807vxuulmqyxrztjGkj
+Chase Petrov|C|29|LAT|0|L|73|192|34|e|95|#99*&$-x602u30394973#qnpWt
+Felix Jensen|D|29|DEN|9|L|78|232|35|b|13|foYlmgnjneNjnoqpqljdjhs%ck
+Felix Kane|LW|19|USA|0|R|71|182|35|b|38|gfirpqthskXflkdhfeln1nXi2m
+Lucas Berg|G|21|SWE|11|L|73|194|35|b|31|hjohl
+Jack Novotny|C|19|CZE|0|L|71|178|35|b|89|gmozt3tkljghkgZcfgfpVgiIXd
+Yuri Smirnov|LW|28|USA|5|R|69|166|35|s|35|tq1uxusm1oitsuhqsrspjsfkn7
+Reid Forsberg|RW|35|USA|0|L|70|161|35|s|86|noq0usrvsrilfgpgjnorpZ8ym9
+Travis Dahl|D|22|CAN|6|R|73|190|35|s|78|injvvrvyzuaspqrqjqxkio0J13
+Tyler Carlson|D|26|CAN|8|L|75|205|35|g|61|2#9xzwzsz0Xv5wywz2wy*6rTsb
+Jakub Kuznetsov|C|24|BLR|5|R|70|161|35|g|27|6670yt1vvxt*45lhjiyttnhevm
+Wyatt Salminen|RW|24|FIN|1|L|71|167|35|e|67|y243#98#--9zzz5616896nmfqi
+Jonas Holm|LW|36|SWE|2|L|74|210|36|b|64|jkdegikkhhUcddruslhfprgY28
+Wyatt Novotny|C|25|CZE|2|R|75|211|36|b|59|hhflojjijrnnhh4y3utlZfX5Qq
+Tomas Johansson|RW|27|SWE|4|L|75|226|36|b|37|gbaqmlmqgkXfnmpsvqkgDligsn
+Lucas Wilson|C|20|CAN|4|R|75|228|36|b|41|fjgmkmkptoqmowxwmqkhjlfVS8
+Hugo Berg|D|24|SWE|6|L|73|182|36|s|67|trr0x31tomQslxtvnqurqWgvlO
+Oskar Campbell|G|26|GBR|11|L|73|193|36|s|35|tvrqs
+Ben Hakala|D|36|FIN|7|L|76|217|36|s|42|yoimfhrrqoay0yqmgmnrmTdnVT
+Ivan Lindqvist|RW|21|SWE|1|L|72|185|36|g|3|wrnxwy1&$8uxusvxtsxw8deiSe
+Damien Fortin|D|34|CAN|8|R|74|197|36|g|52|stqtqu7367kwvxs1wztzod4vgT
+Carter Bennett|LW|28|USA|5|R|73|182|36|e|86|!990542ptvcy6v312z52!qTYww
+Brock Dubois|RW|29|CAN|5|R|69|144|37|b|34|tw2jqjrjhdarpeZgdlhfaurgrX
+Aaron Sandberg|D|27|SWE|8|L|74|207|37|b|50|qroabjalmpVdlcnilgliUe9Wzj
+Owen Backstrom|G|24|SWE|10|L|74|206|37|b|35|onphk
+Cole Svoboda|C|22|CAN|0|R|74|193|37|b|67|plfrotpifaihgneniihlbXbdnf
+Nikita Larsson|C|26|SWE|2|R|71|185|37|s|63|npqiwqrirrjmkkytsygmjyfrZs
+Sergei Horvat|RW|24|CAN|3|L|72|180|37|s|16|lomlqrmtmvavsynntqjroYvQsy
+Mason Forsberg|LW|30|CAN|1|L|73|181|37|s|4|vqtsomn$00nkmiieoglogv5uug
+Kasper Wilson|LW|33|CAN|2|R|71|198|37|g|96|zu8z9y3uvxi17626y5xxuxeobm
+Aaron Zajac|D|29|SVK|8|L|73|197|37|g|92|z0zztyu!14izyu2vux317ijpyj
+Brady Pelletier|D|23|CAN|8|R|73|199|37|e|80|2yy140w%*!pz4z2wzs3zu4gkQe
+Jesse Roy|RW|22|CAN|2|L|75|215|38|b|88|lghknnnZhdQono0y0porWhsiye
+Sergei Wilson|LW|32|FRA|0|R|71|181|38|b|60|ljmquirmleZlihjlkqoqzgu3zh
+Sergei Backstrom|RW|36|SWE|1|R|71|173|38|b|77|oooomgsmuuinikejklolQua4jn
+Roman Doyle|C|26|USA|1|L|71|176|38|b|92|khdddfkmpmlpljaakdlhSazXmp
+Kyle Virtanen|D|27|CAN|8|R|73|191|38|s|62|rmntqsnt2vblslrznorphqonqU
+Nikita Lavoie|D|34|CAN|9|L|75|212|38|s|90|nrjksrjqssUquqtsvyqkcrkrwk
+Cole Dubois|C|27|CAN|3|L|73|191|38|s|22|molhogjkrnjxuwupppvrqemqog
+Cole Abbott|D|20|CAN|7|L|73|194|38|g|18|rmu0wwtuqmX913oxunvr2lmqsq
+Logan Novak|G|27|CZE|10|L|73|202|38|g|33|z2003
+Caleb Reinhart|LW|23|USA|5|L|68|139|38|e|14|*--662!004q861tzy13!-juiWZ
+Carter Keller|D|22|USA|6|L|72|188|39|b|19|gkmlpokiiwXiegshomlom72Rsw
+Dmitri Virtanen|LW|24|USA|5|R|73|186|39|b|42|rqmihygmjoajkcnnjoheWo1Ysi
+Travis Forsberg|D|24|SWE|9|L|78|233|39|b|4|eeWdjlfmjhKlnqvolrjemSNTSi
+Zach Hakala|RW|31|USA|1|R|71|172|39|b|22|nbggggpuqocjncXgghlhlxdrtp
+Jonas Grant|C|34|CAN|3|L|71|172|39|s|77|goponxrlvqo34wiippm0ntiicn
+Jakub Lindqvist|D|35|SWE|6|L|73|195|39|s|57|jkx2w2wsikTuntousnwp1shcdV
+Lucas Gauthier|C|27|CAN|4|R|73|202|39|s|49|ryztloopqpqrpr354yqsmdLjyh
+Aleksi Cameron|RW|27|USA|3|L|69|163|39|g|73|2y3qrup5vqk5!4srouq0ohoifi
+Patrik Hansen|LW|23|NOR|0|R|73|192|39|g|24|syr24y3plph322uruvyvpxfniZ
+Damien Virtanen|G|21|FIN|10|L|73|192|39|e|50|01007
+Blake Campbell|C|28|USA|0|R|72|189|40|b|42|ifkpsqrjemijdiugogfjWoZZwW
+Rasmus Makarov|D|28|RUS|6|R|75|209|40|b|6|lsqohkiinkJageggmjijy2Wqga
+Sam Fischer|LW|25|SUI|1|L|71|170|40|b|50|smliimjmrvhhjeiutotkukigch
+Derek Novak|D|20|CZE|9|L|77|237|40|b|73|oqeghjekjiXlplsxlrejfctogY
+Filip Fortin|C|35|CAN|2|L|73|199|40|s|5|otoszxpqrqlotp1!16nn4kf8RX
+Mikko Holm|RW|34|SWE|0|R|73|187|40|s|89|phivqu1mhqefnenfnhsrottqo5
+Elias Lindqvist|D|20|SWE|6|L|75|210|40|s|30|koq3x2wlptRakfyrqtkvvsoUhr
+Travis Cameron|G|29|USA|10|L|74|201|40|g|1|x12w0
+Tyler Keller|LW|24|USA|3|R|72|190|40|g|12|tzttrox1zvn240qy0xwqxhapqW
+Jesse Jensen|RW|33|DEN|0|R|73|198|40|e|44|0z3796#72yswvt03trx1ujYqgg
+Roman Orlov|D|36|USA|8|L|74|209|41|b|53|yvxoimfmflNigehiibnlblVzZm
+Rasmus Abbott|G|18|CAN|10|L|74|203|41|b|29|lgnng
+Sam Lindqvist|LW|25|SWE|5|L|72|176|41|b|32|nosmnjqlpjbnlkcferqnqd7wcP
+Patrik Walsh|LW|25|USA|5|L|71|176|41|b|11|nrrehkmotmjhhiciloitmkkgrw
+Sergei Kallio|RW|28|FIN|5|L|67|142|41|s|71|w17nkplfopTjjcacifprjTa8ZY
+Travis Smirnov|D|28|BLR|8|L|71|178|41|s|60|2twjlgiiokQotjgbgnouzXe$Yv
+Marcus Fraser|RW|20|USA|0|L|72|188|41|s|4|tpvyvusmmqTZfepnuoph0fmlhi
+Jack Tremblay|D|33|CAN|6|R|71|175|41|g|30|5!5!443y3#iysxvx1txyull2dm
+Isaac Bouchard|C|22|CAN|0|L|74|200|41|g|8|kmn%46$tu0108s51wwvyrOooVr
+Aleksi Kuznetsov|C|28|RUS|5|L|70|178|41|e|49|4482307411285!tz50xwuxf1zN
+Yuri Nielsen|RW|21|NOR|3|R|73|198|42|b|55|gjoejicfcfQsx4ZdWXojYiXgvl
+Simon MacDonald|RW|23|USA|4|L|75|220|42|b|15|dblogllrljdghvtrqnjednveda
+Matti Gagnon|LW|29|CAN|4|L|76|237|42|b|24|ekiijliehfanowttqpnhY9ugkw
+Lars Fraser|C|23|USA|2|L|74|201|42|b|57|pqhoonomimiekipuxxjkvqkKmr
+Mikko Weber|LW|21|GER|5|L|71|174|42|s|40|ot0zyryroif1yvfjfj9n*Ybcpr
+Dmitri Ivanov|C|30|RUS|2|L|76|224|42|s|33|mnlvpzzsppqngj03w1xo*mmm5Y
+Victor Orlov|D|29|RUS|6|R|73|184|42|s|29|qrpt1vvltlVmjmhltkvuw0Pqek
+Victor Makarov|G|24|USA|10|R|75|213|42|g|39|yx205
+Lars Forsberg|D|32|CAN|8|R|75|213|42|g|72|xztw9v356*g3z535x1uu1og9pc
+Jonas Doyle|D|18|CAN|8|L|71|179|42|e|93|-8%12z5751m1032vx031$8sgym
+Erik Martin|D|22|CAN|8|L|74|194|43|b|87|kkdjeelltqXdoecpheieMeiUa0
+Zach Horvat|D|31|USA|9|R|74|214|43|b|9|iofikeenloVlklpminehVtprbw
+Zach Walsh|LW|22|CAN|2|R|72|204|43|b|64|nhhikebkdgPgihyjspfhkoPam0
+Ivan Orlov|D|31|BLR|8|R|76|222|43|b|74|lqelofnmssYelgacTXfmZsiqvg
+Zach Girard|RW|30|USA|2|R|75|226|43|s|13|nknsijnhkaWoxp97x1qv05na0u
+Pavel Ivanov|G|26|RUS|11|L|71|181|43|s|70|qrqwr
+Damien Svoboda|C|36|CZE|5|R|69|160|43|s|24|072ffghlsnqtrmplusojqxspnj
+Liam Cormier|RW|19|SUI|0|L|74|189|43|g|51|por6678rtsczqurrrpqumxshOs
+Aleksi Savard|C|24|USA|3|R|70|180|43|g|31|2x8vstzuwyq874tx0024o8ahpm
+Victor Nyquist|LW|36|FIN|0|L|73|187|43|e|58|418-*$#2z1wyyyv114064mjhy3
+Kasper Sandberg|D|22|SWE|8|R|70|175|44|b|30|pkocUdamikTjlkcbfclnhlZhdb
+Mason Leclair|LW|22|CAN|1|L|72|183|44|b|66|khiYegfqtnikabacicmpkVmJhx
+Victor Moreau|C|34|CAN|0|L|73|201|44|b|8|tjjswmurllognmooeelni5donv
+Quinn Gagnon|D|34|FRA|6|R|72|183|44|b|2|gelmsrnhilRcafkidblnkqNtWk
+Mason Novak|G|29|CZE|11|L|75|209|44|s|29|tqsvq
+Joel Kuznetsov|RW|20|USA|5|L|73|189|44|s|21|4v14pqqojnbqktjjhkmnkyjKu6
+Caleb Nielsen|C|23|DEN|1|R|73|189|44|s|19|trvuoxv22yusuujpprrlnZYMdd
+Sergei Weber|LW|27|GER|2|L|75|220|44|g|61|14z24yzzytjrmw*8y6r0lrzXky
+Henrik Weber|D|36|GER|7|R|74|197|44|g|58|y0wxz1usv2Z0753432y5t4q8qq
+Owen Kowalski|RW|19|USA|2|R|72|205|44|e|80|qqv%9!#uwui715998#765ZcbWq
+Felix Johansson|D|29|SWE|7|L|73|200|45|b|26|eXciglngZYIqvvggngbem3oovd
+Dmitri McBride|D|35|USA|7|L|71|190|45|b|55|jefchjmcabFvmveYZZjqONpzin
+Caleb Larsson|RW|30|SWE|4|L|75|218|45|b|40|nnillkfZhpQtqpuqpjfjenj2in
+Brock Kane|C|24|USA|0|R|72|194|45|b|71|hkhvlntohgjrjpljislkRz1eXV
+Marcus MacLean|RW|34|USA|0|L|71|170|45|s|66|qmuotrxvwlhhnblvouljxegh!o
+Matti Doyle|C|32|USA|5|L|72|176|45|s|29|xz0lmpqwwnv0svpkspxnrRc-3W
+Andre Eklund|D|23|SWE|7|L|73|195|45|s|44|qnujreftnvb124xq10wugrp1h4
+Jack Lavoie|G|27|CAN|10|R|72|183|45|g|33|xvyyz
+Dylan Carlson|LW|25|USA|1|L|70|167|45|g|82|zx6yxt0145ltssvrt2svmaPlPN
+Travis Barkley|LW|33|CAN|1|R|71|172|45|e|61|0zw06!4*22t490vw4y13xeziXo
+Chase Gauthier|RW|29|CAN|5|R|72|182|46|b|38|qrlkfwofhlbpnkhjkdiluuojaR
+Mikko Salminen|G|36|FIN|10|L|74|207|46|b|1|mmjgf
+Mason Cameron|RW|25|CAN|5|R|67|140|46|b|18|qswkilfkohTfhbgkgjfgWdh#km
+Aaron Girard|LW|28|CAN|2|R|73|214|46|b|11|UcdhlhmjlpTqjmmnlwej3rssZa
+Filip Martin|LW|20|USA|4|L|75|220|46|s|4|uqoxnrtwqwgmtoy0s03tgwkeWc
+Henrik Wilson|C|27|USA|5|R|72|180|46|s|60|2t3oolorjrqjgmilurqlobWnyh
+Lucas Volkov|D|33|RUS|7|R|75|204|46|s|91|onounvomlmSv2xsnppwngsznix
+Blake Hakala|C|34|USA|1|L|71|178|46|g|43|qrwy8z162&90zsov0wvspQUzcs
+Sam Nyquist|D|25|CAN|9|L|77|233|46|g|63|vul2xxy1xqcwy3%939tvtzjwsi
+Filip McBride|D|26|CAN|8|L|72|176|46|e|37|-&-2z6z9$4oz5x778#1&-qsbpZ
+Matti Larsson|C|21|FIN|1|R|72|177|47|b|62|lihhdddutmkdbZYRVWasudbSjv
+Adam Carlson|LW|24|CAN|5|R|71|157|47|b|39|jopcfcjmjjeebYZhgkjlhqSwMk
+Aaron Bergstrom|LW|36|SWE|3|L|71|179|47|b|90|gdhhlnmvqmfnvrcegnklZn31tm
+Kyle Lindqvist|D|21|USA|9|L|75|215|47|b|88|mlmhsiejgkRuqwplpnkcjnpfXS
+Joel Bouchard|RW|24|CAN|4|L|75|219|47|s|20|rpkpsnqpssfoqy3v20qqrjVysj
+Riley Petrov|D|32|RUS|9|L|75|229|47|s|15|ghgzuw3mpjVvqtytuppssdoysi
+Filip Novotny|C|29|CZE|5|L|68|140|47|s|87|3x3krnrkpgoqmggirokoeeuzwm
+Anton Larsson|RW|28|USA|0|L|71|170|47|g|76|ttz3784yxxk040t2wvu11R9kut
+Max Orlov|G|31|RUS|11|L|72|183|47|g|33|11212
+Yuri MacDonald|D|26|CAN|9|L|78|238|47|e|9|tvu48z5027oz%5+!-%267ztulz
+Augustin Frostvale|C|27|CAN|1|L|71|196|-1|l|9|#$#+#%7-7-3$$%&+-96!8syfRg
+Bobby Two-Rivers|RW|28|USA|0|L|73|199|-1|l|16|86%--%%559t$22!39127uOq3mk
+Ilmari Raudasoja|LW|29|FIN|5|L|67|148|-1|l|11|-----&-5$9s-!6z0*!9-8wajjq
+Anatoly Zimorodov|C|30|RUS|0|L|72|187|-1|l|25|670----$8883y48**7-$4s1aiV
+Gus Hammersley|D|31|CAN|9|R|77|244|-1|l|4|3625!16+-%r!#---%-76wmxj1Y
+Torvald Isbrann|D|32|SWE|7|L|74|210|-1|l|5|+$!x20x420n&8-89#!38-vyVlZ
+Matyas Kralicek|LW|33|CZE|1|L|73|196|-1|l|12|--$7&8*---#-#$7738#%$llpUu
+Rene Boisclair-Roux|D|27|CAN|6|R|73|184|-1|l|2|---*&&%!#!m&$493%6&73YeqxY
+Hank Dunmore|RW|28|USA|2|L|73|201|-1|l|18|933$$!$488t!7!----4-uxhkVZ
+Otto Winterhalder|G|29|GER|10|R|73|192|-1|l|1|$-&#*
+Leopold St. Amand|G|30|CAN|11|L|77|225|-1|l|30|%&7%%
+Sixten Ljungkvarn|C|31|SWE|3|L|72|184|-1|l|21|868!70!*%#&--$6$!94!!kepwc
+Mick Garrity|LW|32|USA|4|R|75|232|-1|l|24|2$8563771#u!!&&%--744wswrg
+Juraj Strazan|D|33|SVK|8|L|72|190|-1|l|3|459$-6&---1%++&*%%%%6X2ovj
+Eetu Lumikangas|G|27|FIN|10|L|73|198|-1|l|35|99#&#
+Percy Blackwood|C|28|CAN|2|R|72|205|-1|l|7|1078%6!78*#6&3--+-#$t2RxZw
+Vasil Morozenko|RW|29|RUS|5|L|73|190|-1|l|17|--+#8---+$1-$*$-*+%#-lu$hw
+Clyde Farraday|LW|30|CAN|3|L|71|176|-1|l|14|-*-6!8899*z---#7-&-7y2stxn
+Wendell Pike|D|31|USA|7|L|74|213|-1|l|6|-8558334#9o--+$!!757z4Uiai
+Lucien Desrivages|RW|32|CAN|0|L|69|174|-1|l|10|568#+-&2z9v&4#05z6#90wnufL`;
+
+// ================= v95: Card Club — collect cards, open packs, build a team, play for more =================
+const CC={on:false,d:null,prev:null,s0:null,tab:"home",world:null,run:null,S:[],by:{},T:{}};
+const CC_R={b:{n:"Bronze",i:0,sell:25,make:300},s:{n:"Silver",i:1,sell:75,make:900},g:{n:"Gold",i:2,sell:250,make:3500},e:{n:"Elite",i:3,sell:1000,make:14000},l:{n:"Legend",i:4,sell:5000,make:60000},m:{n:"Moment",i:4,sell:0,make:0},x:{n:"League star",i:4,sell:0,make:0}},CC_O=["b","s","g","e","l"];
+const CC_KEYS=GROUPS.flatMap(G=>SUBS[G].map(x=>x[0])),CC_TY=Object.keys({...TYPES.F,...TYPES.D,...TYPES.G}),CC_AB="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+-";
+const ccHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
+const ccRng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// ---------- the set ----------
+const ccRow=(row,id)=>{const a=row.split("|"),v=[...a[11]].map(c=>CC_AB.indexOf(c)+30);return{id,name:a[0],pos:a[1],age:+a[2],nat:a[3],type:CC_TY[+a[4]],hand:a[5],ht:+a[6],wt:+a[7],tid:+a[8],r:a[9],num:+a[10],v}};
+CC_SET.split("\n").forEach((r,i)=>{const c=ccRow(r,"c"+i);CC.S.push(c);CC.by[c.id]=c});
+const CC_LORE={"Augustin Frostvale":"Won nine straight scoring titles. Never once looked down at the puck.","Bobby Two-Rivers":"Learned to shoot on a frozen river. Scored 80 the year they widened the nets for everyone else.","Ilmari Raudasoja":"They timed him once. Then they checked the stopwatch.","Anatoly Zimorodov":"Said eleven words to reporters in twenty years. All of them were “goal.”","Gus Hammersley":"Rang church bells two towns over with open-ice hits.","Torvald Isbrann":"Went four seasons without being beaten to the outside.","Matyas Kralicek":"Passed through a closing door once, for a bet.","Rene Boisclair-Roux":"Fourth forward, first defender back. Usually on the same shift.","Hank Dunmore":"Parked in front of the net in October. Left in June.","Otto Winterhalder":"Twelve shutouts in one winter, and complained about the thirteenth.","Leopold St. Amand":"Made the glove save they still draw on school desks.","Sixten Ljungkvarn":"Killed penalties like he was late for a train.","Mick Garrity":"Undefeated. Also led his club in goals, which people forget.","Juraj Strazan":"Could start a rush from behind his own net with his eyes shut. Did, twice.","Eetu Lumikangas":"Smiled at breakaways.","Percy Blackwood":"Played a final on one skate blade. Won the last draw, too.","Vasil Morozenko":"Two strides, gone.","Clyde Farraday":"Every coach's favorite. Every winger's nightmare.","Wendell Pike":"Blocked so many shots the club bought him his own ice machine.","Lucien Desrivages":"Aimed for the water bottle. Never missed the water bottle."};
+const CC_BL={"Sniper":["Needs half a second and a square foot of net.","Shoots first, asks for the puck back second.","The far corner belongs to him.","Quiet until the red light goes on."],"Playmaker":["Finds teammates who didn't know they were open.","Sees the pass two passes early.","Makes any winger look good.","Slows the game down until it suits him."],"Power forward":["Goes to the net the short way: through people.","Wins the corner, then wins the crease.","Hard to move, harder to forget.","Lives in the blue paint."],"Two-way forward":["First on the forecheck, first one home.","Takes the big draw and the big assignment.","Coaches sleep better when he's out there.","Turns other people's rushes into his own."],"Enforcer":["Keeps everyone else polite.","Finishes every check. Every one.","The bench stands taller when he hops over.","Settles arguments quickly."],"Speedster":["Gone before the pass arrives.","Turns a loose puck into a breakaway.","Defenders back up when he looks at them.","Two gears more than anyone needs."],"Offensive defenseman":["Lives at the blue line with his stick in the air.","The power play runs through him.","Joins the rush, then leads it.","A fourth forward in disguise."],"Shutdown defenseman":["Your best line's worst night.","Takes away the middle and gives nothing back.","Has a bruise for every blocked shot.","The puck comes to him to die."],"Puck mover":["One pass and it's going the other way.","Never seems to be in a hurry. Never seems to be caught.","Makes the first pass look easy.","Skates out of trouble instead of shooting out of it."],"Bruiser":["Makes the front of the net unpleasant.","Heavy stick, heavier shoulder.","You hear him before you see him.","Clears the crease the old way."],"Butterfly goalie":["Nothing along the ice. Ever.","Down early, sealed tight.","Gives you the top corner, then takes it away.","Calm in a storm of rebounds."],"Hybrid goalie":["Comes out to meet you.","Reads the shooter, not the shot.","Makes the save nobody taught him.","Plays the puck like a third defender."]};
+const ccLore=c=>c.lore||CC_LORE[c.name]||(CC_BL[c.type]||["Ready for the next shift."])[ccHash(c.id+c.name)%4];
+const ccC=id=>CC.by[id]||(CC.d&&CC.d.sp&&CC.d.sp[id])||null;
+const ccOvr=c=>c.ovr||(c.ovr=ccP(c.id).ovr);
+// a card as a player on the ice: its printed ratings, plus training, plus tonight's chemistry
+function ccP(id,up){const c=typeof id==="string"?ccC(id):id;if(!c)return null;const p={id:900000+(ccHash(c.id)%99991),name:c.name,pos:c.pos,age:c.age,type:c.type,nat:c.nat,hand:c.hand,ht:c.ht,wt:c.wt,peak:27,num:c.num,ac:1,cc:c.id,tendN:{}};
+ if(c.face!=null)p.face=c.face;const R=ccRng(ccHash(c.id+"t"));for(const[k]of TEND[c.pos==="G"?"g":"sk"])p.tendN[k]=Math.round(R()*30-15);
+ if(c.pos==="G")p.attrs=c.v.slice(0,5);else{p.r={};CC_KEYS.forEach((k,i)=>p.r[k]=c.v[i]??65)}
+ recalc(p);if(up)adjust(p,up);p.pot=p.ovr;return p}
+// ---------- the save ----------
+const CC_NEW=()=>({v:1,name:"",tid:0,coins:0,xp:0,own:{},line:null,packs:[],st:{gp:0,w:0,l:0,ot:0,gf:0,ga:0,run:0,best:0,so:0},rec:[],pity:0,opened:0,day:"",set:null,opt:{diff:"pro",plen:3,as:"team"},sp:{},seen:{},ts:Date.now()});
+async function ccLoad(){let d=null;try{if(DB.ok){const j=await idbGet("cards:1");if(j)d=JSON.parse(j)}}catch(e){console.warn(e)}if(!d)try{d=JSON.parse(localStorage.getItem("fh_cards")||"null")}catch(e){}
+ if(d&&d.own){CC.d=Object.assign(CC_NEW(),d);ccFix()}else CC.d=null;return CC.d}
+let ccT=null;function ccSave(now){if(!CC.d)return;CC.d.ts=Date.now();clearTimeout(ccT);const f=()=>{const j=JSON.stringify(CC.d);if(DB.ok)idbPut("cards:1",j).catch(e=>console.warn(e));else try{localStorage.setItem("fh_cards",j)}catch(e){}};now?f():ccT=setTimeout(f,150)}
+// a save edited, merged or carried over from an older version never breaks the mode
+function ccFix(){const D=CC.d;for(const id in D.own){const o=D.own[id];if(!ccC(id)||!o){delete D.own[id];continue}o.n=Math.max(1,Math.floor(+o.n)||1);o.lv=Math.max(0,Math.min(ccMaxUp(ccC(id)),Math.floor(+o.lv)||0))}D.coins=Math.max(0,Math.floor(+D.coins)||0);D.xp=Math.max(0,Math.floor(+D.xp)||0);if(!ID.T[D.tid])D.tid=0;if(!Array.isArray(D.packs))D.packs=[];D.packs=D.packs.filter(p=>p&&CC_PK[p.k]);if(D.line){const u=new Set();D.line=Array.from({length:19},(_,i)=>{const id=D.line[i];if(!id||!D.own[id]||u.has(id)||ccGrp(ccC(id))!==ccSlotG(i))return null;u.add(id);return id})}}
+const ccMaxUp=c=>({b:12,s:9,g:6,e:4,l:2,m:2,x:2})[c.r]||0;
+const ccOwn=id=>CC.d.own[id],ccLv=id=>(CC.d.own[id]||{}).lv||0,ccNow=id=>ccP(id,ccLv(id)).ovr,ccSpare=id=>Math.max(0,((CC.d.own[id]||{}).n||0)-1);
+const ccOvrs=new Map(),ccO=(id,lv)=>{const k=id+":"+(lv||0);if(!ccOvrs.has(k)||!CC.by[id])ccOvrs.set(k,ccP(id,lv).ovr);return ccOvrs.get(k)};
+function ccGain(id){const o=CC.d.own[id];if(o){o.n++;return false}CC.d.own[id]={n:1,lv:0,t:Date.now(),gp:0,g:0,a:0,w:0,sv:0,so:0};return true}
+// club level: experience from games raises the cap your lineup has to fit under
+const ccLvNeed=l=>140+l*30;
+function ccLevel(xp=CC.d.xp){let l=1;while(l<40&&xp>=ccLvNeed(l)){xp-=ccLvNeed(l);l++}return{l,xp,need:ccLvNeed(l)}}
+const ccCap=()=>Math.min(200,90+(ccLevel().l-1)*5+(CC.capX||0));
+const ccCost=o=>o<=64?1:Math.round(1+Math.pow(o-64,1.45)/7);
+// ---------- lineup and chemistry ----------
+const CC_SLOT=["LW","C","RW","LW","C","RW","LW","C","RW","LW","C","RW","LD","RD","LD","RD","LD","RD","G"],ccSlotG=i=>i<12?"F":i<18?"D":"G",ccGrp=c=>c.pos==="G"?"G":c.pos==="D"?"D":"F",ccUnit=i=>i<12?Math.floor(i/3):i<18?4+Math.floor((i-12)/2):7;
+const CC_PAIR=["Sniper+Playmaker","Playmaker+Power forward","Power forward+Sniper","Speedster+Playmaker","Speedster+Two-way forward","Enforcer+Sniper","Enforcer+Playmaker","Two-way forward+Sniper","Offensive defenseman+Shutdown defenseman","Puck mover+Bruiser","Puck mover+Shutdown defenseman","Offensive defenseman+Bruiser","Butterfly goalie+Shutdown defenseman","Hybrid goalie+Puck mover","Butterfly goalie+Bruiser","Hybrid goalie+Offensive defenseman"],CC_PS=new Set(CC_PAIR.flatMap(x=>{const[a,b]=x.split("+");return[a+"+"+b,b+"+"+a]}));
+function ccLink(a,b){let n=0;const w=[];if(!a||!b)return{n,w};if(a.tid>=0&&a.tid===b.tid){n+=2;w.push("Same club")}if(a.nat===b.nat){n+=1;w.push("Same country")}if(CC_PS.has(a.type+"+"+b.type)){n+=1;w.push("Styles fit")}if(a.r==="l"||b.r==="l"){n+=1;w.push("Legend")}return{n,w}}
+const ccMates=i=>i<12?[0,1,2].map(k=>Math.floor(i/3)*3+k).filter(k=>k!==i):i<18?[i%2?i-1:i+1]:[12,13];
+function ccChem(line){const C=line.map(id=>id?ccC(id):null),b=[],off=[];for(let i=0;i<19;i++){const c=C[i];if(!c){b.push(0);off.push(false);continue}const pts=ccMates(i).reduce((s,k)=>s+ccLink(c,C[k]).n,0),two=i<12||i===18,o=i<12&&c.pos!==CC_SLOT[i];let v=two?(pts>=5?3:pts>=3?2:pts>=1?1:0):(pts>=4?3:pts>=2?2:pts>=1?1:0);if(o)v=Math.max(0,v-1);b.push(v);off.push(o)}
+ return{b,off,pct:Math.round(b.reduce((a,x)=>a+x,0)/57*100)}}
+function ccTeam(line=CC.d.line||[],lv=ccLv){const ch=ccChem(Array.from({length:19},(_,i)=>line[i]||null)),n=line.filter(Boolean).length;let cost=0,w=0,s=0;for(let i=0;i<19;i++){const id=line[i];if(!id)continue;const o=ccO(id,lv(id)),W=i===18?3:i<3?1.35:i<6?1.15:i<9?.9:i<12?.65:i<14?1.25:i<16?1:.75;cost+=ccCost(o);s+=(o+ch.b[i])*W;w+=W}return{cost,n,full:n===19,ovr:w?Math.round(s/w):0,ch}}
+// the strongest lineup that fits under the cap: start from the best, then trade down where it costs least
+function ccAuto(pool=Object.keys(CC.d.own),cap=ccCap(),lv=ccLv){const O=pool.map(id=>({id,c:ccC(id),o:ccO(id,lv(id))})).filter(x=>x.c),line=Array(19).fill(null),used=new Set(),wt=i=>i===18?3:i<3?1.35:i<6?1.15:i<9?.9:i<12?.65:i<14?1.25:i<16?1:.75;
+ const fits=(x,i)=>ccGrp(x.c)===ccSlotG(i);const val=(x,i)=>x.o+(i<12&&x.c.pos!==CC_SLOT[i]?-1.5:0),name=new Set();
+ const order=[18,0,1,2,12,13,3,4,5,14,15,6,7,8,16,17,9,10,11];for(const i of order){let b=null;for(const x of O)if(!used.has(x.id)&&!name.has(x.c.name)&&fits(x,i)&&(!b||val(x,i)>val(b,i)))b=x;if(b){line[i]=b;used.add(b.id);name.add(b.c.name)}}
+ const tot=()=>line.reduce((s,x)=>s+(x?ccCost(x.o):0),0);for(let g=0;g<400&&tot()>cap;g++){let B=null;for(let i=0;i<19;i++){const x=line[i];if(!x)continue;for(const y of O){if(used.has(y.id)||!fits(y,i)||name.has(y.c.name)&&y.c.name!==x.c.name)continue;const dc=ccCost(x.o)-ccCost(y.o);if(dc<=0)continue;const r=(val(x,i)-val(y,i))*wt(i)/dc;if(!B||r<B.r)B={i,y,r}}}if(!B)break;const x=line[B.i];used.delete(x.id);name.delete(x.c.name);line[B.i]=B.y;used.add(B.y.id);name.add(B.y.c.name)}
+ // then swap equals around for chemistry, without going over the cap
+ const ids=line.map(x=>x?x.id:null),sc=l=>{const t=ccTeam(l,lv);return t.cost>cap&&t.cost>=tot()+1?-1:t.ch.b.reduce((a,v,i)=>a+v*wt(i)-(t.ch.off[i]?.6:0),0)+l.reduce((a,id,i)=>a+(id?ccO(id,lv(id))*wt(i):0),0)};let best=sc(ids);for(let pass=0;pass<4;pass++){let ch=false;for(let i=0;i<18;i++)for(let k=i+1;k<18;k++){if(ccSlotG(i)!==ccSlotG(k))continue;[ids[i],ids[k]]=[ids[k],ids[i]];const v=sc(ids);if(v>best+.01){best=v;ch=true}else[ids[i],ids[k]]=[ids[k],ids[i]]}if(!ch)break}
+ return ids}
+// ---------- packs ----------
+const CC_PK={
+ start:{n:"Starter pack",c:0,col:["#2f62d8","#7ea6ff","#16306e"],d:"A full team: 12 forwards, 6 defensemen and a goalie."},
+ rook:{n:"Rookie pack",c:400,col:["#a8642f","#e0a066","#5c3214"],d:"5 cards, one silver or better.",s:[["a",4],["b",1]]},
+ pro:{n:"Pro pack",c:1200,col:["#7d8ea8","#d5e0f0","#3f4c66"],d:"6 cards, one gold or better.",s:[["c",4],["d",1],["e",1]],pity:1},
+ star:{n:"All-Star pack",c:3500,col:["#c9971c","#ffe27a","#6e4c06"],d:"6 cards, all silver or better, three gold or better.",s:[["f",3],["g",2],["h",1]],pity:1},
+ fwd:{n:"Forward pack",c:1500,col:["#c8414e","#ff9aa0","#66161f"],d:"4 forwards, one gold or better.",s:[["d",3],["e",1]],g:"F",pity:1},
+ def:{n:"Defense pack",c:1500,col:["#2f8f5b","#8fe0b0","#11442a"],d:"4 defensemen, one gold or better.",s:[["d",3],["e",1]],g:"D",pity:1},
+ gol:{n:"Goalie pack",c:1500,col:["#1f8a9e","#8fe6f2","#0c3f4a"],d:"2 goalies, one gold or better.",s:[["d",1],["e",1]],g:"G",pity:1},
+ elite:{n:"Elite pack",c:0,col:["#7b3fd0","#cfa0ff","#35126a"],d:"3 cards, one elite or better. Earned, never sold.",s:[["g",2],["i",1]]},
+ leg:{n:"Legend pack",c:0,col:["#141c33","#ffcf3a","#000000"],d:"One legend. Earned, never sold.",s:[["j",1]]}};
+const CC_OD={a:[.72,.24,.036,.0038,.0002],b:[0,.85,.135,.014,.001],c:[.42,.46,.105,.014,.001],d:[0,.6,.36,.037,.003],e:[0,0,.88,.112,.008],f:[0,.66,.3,.036,.004],g:[0,0,.86,.13,.01],h:[0,0,.65,.32,.03],i:[0,0,0,.93,.07],j:[0,0,0,0,1]};
+const CC_BYR={};CC.S.forEach(c=>(CC_BYR[c.r]=CC_BYR[c.r]||[]).push(c));
+const ccOdds=k=>{const P=CC_PK[k],o=[1,1,1,1,1];(P.s||[]).forEach(([t,n])=>CC_OD[t].forEach((p,i)=>o[i]*=Math.pow(1-p,n)));return o.map(x=>1-x)};
+// one card of a rarity; packs lean toward cards you don't have yet (one second look)
+function ccDraw(r,g,not,R=Math.random){const L=CC_BYR[r].filter(c=>(!g||ccGrp(c)===g)&&!(not&&not.has(c.id)));if(!L.length)return ccDraw(r==="l"?"e":r==="e"?"g":r==="g"?"s":"b",g,null,R);let c=L[Math.floor(R()*L.length)];if(CC.d&&CC.d.own[c.id])c=L[Math.floor(R()*L.length)];return c}
+function ccRoll(k){const P=CC_PK[k],out=[],got=new Set();if(k==="start")return ccStarter();for(const[t,n]of P.s)for(let i=0;i<n;i++){let x=Math.random(),r=4;for(let q=0;q<5;q++){x-=CC_OD[t][q];if(x<0){r=q;break}}while(r>0&&!CC_OD[t][r])r--;const c=ccDraw(CC_O[r],P.g,got);got.add(c.id);out.push(c.id)}
+ if(P.pity){const hit=out.some(id=>CC_R[ccC(id).r].i>=3);if(hit)CC.d.pity=0;else if(++CC.d.pity>=10){CC.d.pity=0;const c=ccDraw("e",P.g,got);out[out.length-1]=c.id}}
+ return out.sort((a,b)=>CC_R[ccC(a).r].i-CC_R[ccC(b).r].i||ccOvr(ccC(a))-ccOvr(ccC(b)))}
+function ccStarter(){const got=new Set(),out=[],want=[["LW",4],["C",4],["RW",4],["D",6],["G",1]];for(const[pos,n]of want)for(let i=0;i<n;i++){const r=i===0||pos==="D"&&i<2?"s":"b",L=CC_BYR[r].filter(c=>c.pos===pos&&!got.has(c.id)),c=L[Math.floor(Math.random()*L.length)];got.add(c.id);out.push(c.id)}return out}
+// open a pack you have: the cards are yours before the show starts, so closing the page never loses them
+function ccOpenPack(i){const D=CC.d,p=D.packs[i];if(!p)return null;D.packs.splice(i,1);const ids=ccRoll(p.k),out=ids.map(id=>({id,nu:ccGain(id)}));D.opened++;ccEv("pack",{k:p.k});ccSave(true);return{k:p.k,cards:out}}
+const ccPack=(k,from)=>{CC.d.packs.push({k,from:from||""})};
+function ccBuy(k){const P=CC_PK[k],D=CC.d;if(!P.c||D.coins<P.c)return false;D.coins-=P.c;ccPack(k,"Bought");ccSave(true);return true}
+const CC_HOOK=[];function ccEv(t,o){for(const f of CC_HOOK)try{f(t,o||{})}catch(e){console.warn("cards",e)}}
+function ccSell(id,n=1){const o=ccOwn(id),c=ccC(id);n=Math.min(n,ccSpare(id));if(!o||n<=0)return 0;o.n-=n;const v=n*CC_R[c.r].sell;CC.d.coins+=v;ccEv("sell",{n});return v}
+// ---------- the rink world: a throwaway league so card games never touch your own ----------
+function ccEnterWorld(){if(CC.on)return;CC.on=true;if(league){try{save()}catch(e){}}CC.prev=league;CC.s0=save;save=()=>{if(CC.d&&league&&league===CC.world){CC.d.set={...league.set};ccSave()}}}
+function ccLeave(){if(!CC.on)return;ccSave(true);CC.on=false;save=CC.s0;CC.s0=null;league=CC.prev;CC.prev=null;CC.world=null;const b=$("cc");if(b)b.hidden=true;document.body.classList.remove("cc-open");CFG_T=null;try{if(league){nextId=1+Math.max(nextId,...league.teams.flatMap(t=>[...t.players,...(t.minors||[])].map(p=>p.id)))}}catch(e){}showMenu()}
+function ccWorld(){if(CC.world)return league=CC.world;const keep=CC.prev&&CC.prev.set?{...CC.prev.set}:null;league=null;try{openSetup();$("pickteam").value=[...$("pickteam").options].map(o=>o.value).find(v=>v!==""&&v!=="rnd")||"0";newLeague();league.mode="owner"}finally{if($("setup").open)$("setup").close()}
+ const S=CC.d.set||keep;if(S)league.set={...S};Object.assign(league.set,{coaching:0,igc:0,injuries:0,simple:0,cap:league.set.cap,plen:20});delete league.pcar;league.me=0;CC.world=league;return league}
+const CC_FILL=(()=>{let i=0;return pos=>{const c=CC_BYR.b.filter(x=>x.pos===pos);return c[i++%c.length]}})();
+// put nineteen cards on a club of the throwaway league
+function ccDress(ti,T){const t=league.teams[ti],P=T.p.slice(),g2=ccP(CC_BYR.b.find(c=>c.pos==="G"&&c.name!==P[18].name));g2.id=950000+ti;const ids=new Set();[...P,g2].forEach(p=>{while(ids.has(p.id))p.id+=7;ids.add(p.id);p.id+=ti*200000;p.inj=null});
+ Object.assign(t,{name:T.name,tid:T.tid,players:[...P,g2],lines:[...P,g2].map(p=>p.id),caps:{},titles:{},ret:{},fam:null});if(T.idv)t.idv=T.idv;else delete t.idv;delete t.lines2;delete t.coach;delete t.sp;delete t.sp2;const lead=[...P.slice(0,18)].sort((a,b)=>b.r.ldr+b.ovr-a.r.ldr-a.ovr);t.caps={major:{C:lead[0].id,A:[lead[1].id,lead[2].id]}};if(t.minors)t.minors.forEach(m=>{if(ids.has(m.id))m.id+=300000});return t}
+const ccMine=()=>{const D=CC.d,ch=ccChem(D.line);return{name:D.name,tid:D.tid,p:D.line.map((id,i)=>ccP(id,ccLv(id)+ch.b[i]))}};
+// a themed opponent built from the same 500 cards, tuned to an exact strength
+function ccFoe(o){const R=ccRng(ccHash(o.key||o.name)),f=o.f||(()=>true),line=[],used=new Set(),pickC=(pos,tgt)=>{let L=CC.S.filter(c=>c.pos===pos&&!used.has(c.name)&&f(c));if(L.length<2)L=CC.S.filter(c=>c.pos===pos&&!used.has(c.name)&&(!o.f2||o.f2(c)));if(!L.length)L=CC.S.filter(c=>c.pos===pos&&!used.has(c.name));const c=L.map(c=>({c,d:Math.abs(ccOvr(c)-tgt)+R()*5})).sort((a,b)=>a.d-b.d)[0].c;used.add(c.name);return c};
+ for(let i=0;i<19;i++){const top=i===18?1:i<3?3:i<6?1:i<9?-1:i<12?-3:i<14?2:i<16?0:-2,tgt=o.ovr+top,pos=i<12?CC_SLOT[i]:i<18?"D":"G",c=pickC(pos,tgt),d=Math.max(-24,Math.min(24,tgt-ccOvr(c)));let p=ccP(c.id,d);for(let k=0;k<4&&Math.abs(p.ovr-tgt)>=1;k++)adjust(p,Math.sign(tgt-p.ovr));line.push(p)}
+ return{name:o.name,tid:o.tid!=null?o.tid:Math.floor(R()*ID.T.length),p:line,ovr:o.ovr,idv:o.idv,lad:o.lad}}
+// ---------- playing ----------
+const ccDiffM={rookie:.6,semi:.8,pro:1,allstar:1.3,super:1.6};
+function ccPlay(foe,o){if(LV&&$("live").open)return;const D=CC.d;ccWorld();o=Object.assign({},D.opt,o);league.set.pcDiff=o.diff;league.set.pcDiffSk="same";league.set.pcDiffG="same";CFG_T=null;ccDress(0,o.mine||ccMine());const F=foe.p?foe:ccFoe(foe);if(F.tid===(o.mine||D).tid&&!foe.keep)F.tid=(F.tid+7)%ID.T.length;ccDress(1,F);
+ const L=buildLive(0,1,o.label||"Card Club",false);L.sides.forEach((s,i)=>{const t=league.teams[i];s.g=t.players[18];s.g2=t.players[19]});Object.assign(L,{exh:true,_planned:true,pcAsked:true,riv:0,cc:1,lf:1,sys:null,plan:null,rivL:"",rev:[],fx:[{},{}]});CC.run={L,o,foe:F,skip:0,t0:Date.now(),my:o.mine?(o.my||0):ccTeam().ovr};openLive(L);LV.ig=null;
+ if(o.dev)p2Start(LV.L,0,o.plen,o.two||"co",o.dev);else if(o.as==="goalie")gkStart(LV.L,0,o.plen);else tcStart(LV.L,0,o.plen);if(!$("fcHelp"))LV.run=true;CC.run.L=LV.L;ccEv("start",o)}
+{const R0=runUntil;runUntil=function(){if(CC.run&&LV&&LV.L===CC.run.L&&!LV.final)CC.run.skip++;return R0.apply(this,arguments)}}
+// what happened, in numbers the rewards and challenges can use
+function ccTally(L){const g=si=>L.ev.filter(e=>e.type==="goal"&&e.side===si),s=si=>L.ev.filter(e=>e.side===si&&(e.type==="goal"||e.type==="save"||e.type==="sog")).length,hw=L.so&&L.so.winner!=null?L.so.winner===0:L.x>L.y,by=new Map(),A=(p,k)=>{if(!p)return;const id=p.cc;if(!id)return;const o=by.get(id)||{g:0,a:0};o[k]++;by.set(id,o)};g(0).forEach(e=>{A(e.shooter,"g");(e.helpers||[]).forEach(p=>A(p,"a"))});
+ const shots=[0,1].map(si=>L.ev.filter(e=>e.side===si).length);return{win:hw,ot:!!(L.ot||L.so),gf:g(0).length+(L.so&&hw?0:0),ga:g(1).length,x:L.x,y:L.y,shots,sv:Math.max(0,shots[1]-g(1).length),hits:(L.hitL||[]).filter(h=>h[1]===0).length,by,pp:g(0).filter(e=>e.pp).length,dg:g(0).filter(e=>e.shooter&&e.shooter.pos==="D").length,hat:[...by.values()].some(v=>v.g>=3),comeback:(()=>{let a=0,b=0,w=0;[...L.ev].filter(e=>e.type==="goal").forEach(e=>{e.side===0?a++:b++;w=Math.max(w,b-a)});return hw&&w>=2})()}}
+const ccToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function ccReward(run){const D=CC.d,L=run.L,o=run.o,T=ccTally(L),row=[],add=(n,v)=>{v=Math.round(v);if(v)row.push([n,v])},len=Math.min(1.6,Math.sqrt(o.plen/3)),opp=run.foe.ovr?Math.max(.7,Math.min(1.5,1+(run.foe.ovr-(run.my||run.foe.ovr))*.05)):1,m=ccDiffM[o.diff]||1;
+ add(T.win?"Win":T.ot?"Overtime loss":"Game played",(T.win?300:T.ot?180:120)*len);add(`Goals (${T.gf})`,Math.min(8,T.gf)*12);if(T.win&&!T.ga)add("Shutout",80);if(T.hat)add("Hat trick",60);let sum=row.reduce((a,x)=>a+x[1],0);const k=m*opp;if(Math.abs(k-1)>.01)add(`${NG_N[NG_L.indexOf(o.diff)]}${opp>1.02?", tougher opponent":opp<.98?", easier opponent":""}`,sum*(k-1));if(run.skip){sum=row.reduce((a,x)=>a+x[1],0);add("Skipped ahead",-sum/2)}
+ if(T.win&&D.day!==ccToday()&&!run.skip){D.day=ccToday();add("First win today",300)}
+ const coins=Math.max(20,row.reduce((a,x)=>a+x[1],0)),xp=Math.round((T.win?100:60)*len*Math.max(.8,m)*(run.skip?.5:1)),L0=ccLevel(),was=ccCap();D.coins+=coins;D.xp+=xp;const L1=ccLevel(),ups=[];for(let l=L0.l+1;l<=L1.l;l++){const k=l%10===0?"elite":l%5===0?"star":l%2===0?"pro":"rook";ccPack(k,`Level ${l}`);ups.push([l,k])}
+ const S=D.st;S.gp++;S.gf+=T.x;S.ga+=T.y;if(T.win){S.w++;S.run++;S.best=Math.max(S.best,S.run);if(!T.ga)S.so++}else{T.ot?S.ot++:S.l++;S.run=0}
+ if(!o.mine)D.line.forEach((id,i)=>{const w=ccOwn(id),b=T.by.get(id)||{g:0,a:0};if(!w)return;w.gp=(w.gp||0)+1;w.g=(w.g||0)+b.g;w.a=(w.a||0)+b.a;if(T.win)w.w=(w.w||0)+1;if(i===18){w.sv=(w.sv||0)+T.sv;if(!T.ga&&T.win)w.so=(w.so||0)+1}});
+ D.rec.unshift({n:run.foe.name,tid:run.foe.tid,x:T.x,y:T.y,w:T.win?1:0,ot:T.ot?1:0,k:o.kind||"",t:Date.now()});D.rec.length=Math.min(D.rec.length,20);
+ const R={T,row,coins,xp,L0,L1,ups,cap:[was,ccCap()],run};ccEv("game",R);ccSave(true);return R}
+$("live").addEventListener("close",()=>{const r=CC.run;if(!r)return;CC.run=null;if(!CC.on)return;const L=r.L;setTimeout(()=>{ccShow();if(L.done&&(L.x!==L.y||L.so)){ccResult(ccReward(r))}else{ccEv("quit",r);ccToast("That game wasn't finished, so it doesn't count.")}},60)});
+
+// ================= v95: Card Club screens =================
+// ---------- card art: every frame is drawn as a tiny picture and scaled up, so the pixels stay square ----------
+const CC_PAL={b:["#3a2012","#7a4522","#b0703c","#e6ac74"],s:["#2a3344","#5c6b84","#9fb0c8","#eef4ff"],g:["#4a3204","#9c7210","#e2b32a","#fff0a0"],e:["#1e0d40","#5426a0","#9b5cf0","#e6ccff"],l:["#050608","#1c2030","#4b4326","#ffcf3a"],m:["#3a0812","#9a1c30","#f0485c","#ffd0d4"],x:["#04283a","#0b6a86","#2fc0dc","#d4fbff"]};
+const CC_BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],CC_AC=new Map();
+function ccArt(r,club,back){const key=r+(club||"")+(back?"B":"");if(CC_AC.has(key))return CC_AC.get(key);const W=60,H=84,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),P=CC_PAL[r]||CC_PAL.b,px=(x,y,f,w=1,h=1)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=x-38,dy=y-26,a=Math.atan2(dy,dx),d=Math.hypot(dx,dy*1.1);let v=back?1.25-Math.abs(((x+y)%16)-8)/11-d/120:1.75-d/38+(Math.sin(a*(r==="l"?16:r==="b"?0:12))>.2?.34:0);v+=(CC_BAY[(y%4)*4+x%4]/16-.5)*.55;const i=v<.45?0:v<1.15?1:2;px(x,y,P[i])}
+ if(!back){if(club){for(let y=0;y<58;y++){px(3,y+3,club);if(y%2)px(4,y+3,club)}}px(3,56,P[0],W-6,25);px(3,56,P[3],W-6,1);for(let x=3;x<W-3;x+=2)px(x,57,P[2]);if(r==="l"||r==="m"||r==="x")for(let i=0;i<26;i++){const h=ccHash(r+i);px(6+h%48,5+(h>>8)%48,P[3])}}
+ // frame: dark edge, bright bevel, stepped corners
+ px(0,0,P[0],W,1);px(0,H-1,P[0],W,1);px(0,0,P[0],1,H);px(W-1,0,P[0],1,H);px(1,1,P[3],W-2,1);px(1,1,P[3],1,H-2);px(1,H-2,P[2],W-2,1);px(W-2,1,P[2],1,H-2);px(2,2,P[1],W-4,1);px(2,2,P[1],1,H-4);px(2,H-3,P[0],W-4,1);px(W-3,2,P[0],1,H-4);
+ [[0,0,1,1],[W-1,0,-1,1],[0,H-1,1,-1],[W-1,H-1,-1,-1]].forEach(([x,y,a,b])=>{for(let i=0;i<3;i++)for(let j=0;j<3-i;j++)g.clearRect(x+a*i,y+b*j,1,1);for(let i=0;i<4;i++)px(x+a*i,y+b*(3-i),P[3])});
+ const u=c.toDataURL();CC_AC.set(key,u);return u}
+const CC_LCK={p:"#15181f",s:"#ffcf3a"},ccKit=c=>{if(c.r==="l"&&!(c.tid>=0))return CC_LCK;const t=ID.T[c.tid]||ID.T[0];return{p:t.p,s:t.s}};
+const ccLogo=c=>{const s=el("span","tlogo");if(c.idv){try{s.innerHTML=ID.logo(idEff({tid:Math.max(0,c.tid),idv:c.idv}))}catch(e){}return s}if(!(c.tid>=0)){s.className="tlogo cd-star";s.textContent="★";return s}s.innerHTML=ID.logo(ID.T[c.tid]);return s};
+const ccFlag=n=>{const s=el("span","cd-fl");s.innerHTML=flagSvg(n);return s},ccNat=n=>(NAT[n]||[n])[0];
+const CC_GA=["REF","POS","REB","PUK","STA"],CC_SA=["SKA","SHO","PLA","DEF","PHY"];
+function ccCard(id,o){o=o||{};const c=ccC(id);if(!c)return el("span","cd");const lv=o.lv!=null?o.lv:CC.d?ccLv(id):0,p=ccP(id,lv),own=CC.d&&ccOwn(id),b=el(o.on?"button":"div",`cd cd-${c.r} ${o.sz||""}${o.no?" no":""}${o.cls?" "+o.cls:""}`),k=ccKit(c);if(o.on){b.type="button";b.onclick=o.on}b.dataset.id=id;b.style.backgroundImage=`url(${ccArt(c.r,c.tid>=0?k.p:"")})`;b.setAttribute("aria-label",`${c.name}, ${c.pos}, ${p.ovr} overall, ${CC_R[c.r].n}`+(o.no?", not owned":""));
+ const f=faceTag(p,null,96,{kit:k});f.classList.add("cd-f");b.append(f,el("span","cd-o",el("b","",String(p.ovr)),el("i","",c.pos)),el("span","cd-col",ccFlag(c.nat),ccLogo(c)),el("span","cd-n"+(c.name.length>15?" lg":""),c.name),el("span","cd-t",c.type));
+ b.append(el("span","cd-r",...p.attrs.slice(0,5).map((v,i)=>el("span","",el("i","",(c.pos==="G"?CC_GA:CC_SA)[i]),el("b","",String(v))))));
+ if(lv)b.append(el("span","cd-lv","+"+lv));if(o.n!==false&&own&&own.n>1)b.append(el("span","cd-x","×"+own.n));if(o.nu)b.append(el("span","cd-nu","New"));if(o.chem!=null)b.append(el("span","cd-ch c"+o.chem,"▲".repeat(o.chem)||"–"));if(CC_R[c.r].i>=3)b.append(el("span","cd-sh"));return b}
+const ccBack=(k,hint)=>{const b=el("div","cd cd-back"+(hint?" h-"+hint:""));b.style.backgroundImage=`url(${ccArt({rook:"b",start:"x",pro:"s",star:"g",fwd:"m",def:"x",gol:"x",elite:"e",leg:"l"}[k]||"s","",true)})`;b.append(el("span","cd-bk","5"));return b};
+// a foil pack, drawn once per kind
+const CC_PC=new Map();function ccPackArt(k){if(CC_PC.has(k))return CC_PC.get(k);const W=64,H=92,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),[m,hi,lo]=CC_PK[k].col,px=(x,y,f,w=1,h=1)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const w=Math.sin(x*.16+y*.05)+Math.sin(y*.11-x*.07)*.6,v=w+(CC_BAY[(y%4)*4+x%4]/16-.5)*.9+(x<8?.5:x>55?-.7:0);px(x,y,v>.75?hi:v<-.7?lo:m)}
+ for(let x=0;x<W;x++){const z=x%4<2?0:1;for(let y=0;y<9;y++)px(x,y,y<z?"rgba(0,0,0,0)":y===8?lo:x%2?hi:m);g.clearRect(x,0,1,z);for(let y=H-9;y<H;y++)px(x,y,y===H-9?lo:x%2?hi:m);g.clearRect(x,H-z,1,z)}
+ px(5,24,lo,54,44);px(6,25,"#0b1020",52,42);px(7,26,m,50,1);px(7,65,m,50,1);g.textAlign="center";g.fillStyle=hi;
+ // crossed sticks and a puck
+ for(let i=0;i<22;i++){px(18+i,30+i,"#d9a566",2,1);px(45-i,30+i,"#d9a566",2,1)}px(38,51,"#d9a566",8,3);px(18,51,"#d9a566",8,3);px(40,52,"#26303f",6,2);px(18,52,"#26303f",6,2);px(27,56,"#0b0d14",11,5);px(27,55,"#5b6a86",11,2);px(27,55,hi,11,1);
+ const S={rook:1,pro:2,star:3,fwd:2,def:2,gol:2,elite:4,leg:5,start:1}[k]||1;for(let i=0;i<S;i++){const x=32-(S*8-2)/2+i*8;px(x+2,74,hi,2,6);px(x,76,hi,6,2);px(x+1,75,hi,4,4)}
+ const u={url:c.toDataURL(),cv:c};CC_PC.set(k,u);return u}
+const ccPackEl=(k,cls)=>{const i=el("img","cc-pk"+(cls?" "+cls:""));i.src=ccPackArt(k).url;i.alt=CC_PK[k].n;i.draggable=false;return i};
+// ---------- sounds ----------
+function ccSfx(n){try{if(!cfg0("sfx",1))return;const c=audio();if(!c)return;const t=c.currentTime+.01,o=SFX.out,T=(f,s,d,ty,v,f2)=>{const x=c.createOscillator(),g=c.createGain();x.type=ty||"square";x.frequency.setValueAtTime(f,t+s);if(f2)x.frequency.exponentialRampToValueAtTime(f2,t+s+d);g.gain.setValueAtTime(v||.12,t+s);g.gain.exponentialRampToValueAtTime(.001,t+s+d);x.connect(g);g.connect(o);x.start(t+s);x.stop(t+s+d+.02)},N=(s,d,v,hp)=>{const L=Math.floor(c.sampleRate*d),b=c.createBuffer(1,L,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<L;i++)a[i]=(Math.random()*2-1)*(1-i/L);const x=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type="highpass";f.frequency.value=hp||1200;g.gain.value=v;x.buffer=b;x.connect(f);f.connect(g);g.connect(o);x.start(t+s)};
+ ({flip:()=>{T(420,0,.05,"square",.07,640);N(0,.05,.08,3000)},tear:()=>{N(0,.34,.3,1800);T(180,.05,.3,"sawtooth",.08,900)},coin:()=>{T(988,0,.07);T(1319,.07,.22)},good:()=>[523,659,784].forEach((f,i)=>T(f,i*.08,.16)),gold:()=>[523,659,784,1047].forEach((f,i)=>T(f,i*.09,.24,"square",.12)),big:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>T(f,i*.08,.34,"square",.12));T(131,0,.9,"sawtooth",.14);T(196,0,.9,"sawtooth",.1)},drum:()=>{T(90,0,.22,"triangle",.4,45);N(0,.06,.1,400)},no:()=>T(160,0,.16,"square",.1,110),lvl:()=>[440,554,659,880].forEach((f,i)=>T(f,i*.1,.2)),click:()=>T(660,0,.03,"square",.05)})[n]()}catch(e){}}
+const cfg0=(k,d)=>{try{if(CC.d&&CC.d.set&&CC.d.set[k]!=null)return CC.d.set[k];if(league)return cfg()[k]??d}catch(e){}return d};
+// ---------- the page ----------
+const CC_TABS=[["home","Home",()=>ccHome()],["packs","Packs",()=>ccPacks()],["cards","Collection",()=>ccColl()],["lines","Lineup",()=>ccLines()]];
+const ccB=(t,c,f,dis)=>pcB(t,c,()=>{f()},dis),ccMon=n=>el("span","cc-co",el("i","cc-ci"),n.toLocaleString("en-US"));
+const ccClub=(tid,idv)=>{const s=el("span","tlogo");s.innerHTML=ID.logo(idEff({tid,idv}));return s};
+function ccBox(){let b=$("cc");if(!b){b=el("div","");b.id="cc";b.hidden=true;document.body.append(b)}return b}
+async function ccOpen(tab){if(LV&&$("live").open)return;if(!CC.d)await ccLoad();ccEnterWorld();if(tab)CC.tab=tab;ccShow()}
+function ccShow(tab){if(!CC.on)return;if(tab){if(tab!==CC.tab)CC.top=0;CC.tab=tab}const b=ccBox(),y=tab?0:b.scrollTop;b.hidden=false;$("menu").hidden=true;document.body.classList.add("cc-open");if(!CC.d||!CC.d.line)return ccNew();
+ const D=CC.d,T=CC_TABS.find(t=>t[0]===CC.tab)||CC_TABS[0],L=ccLevel(),bad=ccDots();
+ const head=el("header","cc-h",el("button","cc-x","‹ Menu"),ccClub(D.tid,D.idv),el("div","cc-hn",el("b","",D.name),el("div","cc-lv",el("span","",`Level ${L.l}`),el("i","cc-bar",el("u","")))),ccMon(D.coins));head.firstChild.type="button";head.firstChild.onclick=()=>ccLeave();head.querySelector("u").style.width=Math.round(L.xp/L.need*100)+"%";head.querySelector(".cc-lv").title=`${L.xp} of ${L.need} experience to level ${L.l+1}`;
+ const nav=el("nav","cc-nav",...CC_TABS.map(t=>{const x=ccB(t[1],t===T?"on":"",()=>{ccSfx("click");ccShow(t[0])});if(bad[t[0]])x.append(el("em","",bad[t[0]]===true?"!":String(bad[t[0]])));if(t===T)x.setAttribute("aria-current","page");return x}));
+ let body;try{body=T[2]()}catch(e){console.error("cards",e);body=el("p","aw-line","This page couldn't be drawn. Try another tab.");CC.err=String(e.stack||e)}b.replaceChildren(head,nav,el("main","cc-m",...[].concat(body)));b.scrollTop=y;const on=nav.querySelector(".on");if(on)nav.scrollLeft=on.offsetLeft-nav.clientWidth/2+on.clientWidth/2}
+let ccDots=()=>{const D=CC.d,t=ccTeam();return{packs:D.packs.length||0,lines:!t.full||t.cost>ccCap()}};
+function ccToast(t){const b=ccBox(),x=el("div","cc-to",t);b.append(x);setTimeout(()=>x.remove(),3600)}
+const ccSec=(h,...k)=>el("section","cc-s",el("h3","",h),...k);
+function ccDlg(title,...kids){const D=pcDlg(title,...kids);D.classList.add("cc-d");return D}
+// ---------- first time ----------
+function ccNew(){const b=ccBox(),st=CC.nw=CC.nw||{tid:Math.floor(Math.random()*ID.T.length),name:""},D=CC.d;
+ if(D&&!D.line&&Object.keys(D.own).length)return ccCaptain();
+ const T=()=>ID.T[st.tid],inp=el("input","");inp.maxLength=24;inp.value=st.name||`${T().c} ${T().n}`;inp.setAttribute("aria-label","Club name");inp.oninput=()=>st.name=inp.value;const pv=el("div","cc-pv"),dr=()=>{pv.replaceChildren(ccClub(st.tid),el("i","cc-sw"),el("i","cc-sw"));pv.children[1].style.background=T().p;pv.children[2].style.background=T().s};dr();
+ const grid=el("div","cc-lg",...ID.T.map((t,i)=>{const x=ccB("",i===st.tid?"on":"",()=>{const o=!st.name||ID.T.some(q=>q.c+" "+q.n===inp.value);st.tid=i;if(o)inp.value=st.name=`${t.c} ${t.n}`;grid.querySelectorAll("button").forEach((y,k)=>y.classList.toggle("on",k===i));dr()});x.append(ccClub(i));x.title=`${t.c} ${t.n}`;x.setAttribute("aria-label",x.title);return x}));
+ b.replaceChildren(el("header","cc-h",ccB("‹ Menu","cc-x",()=>ccLeave()),el("div","cc-hn",el("b","","Card Club"))),el("main","cc-m cc-new",el("div","cc-hero",el("div","cc-fan",...["c479","c20","c497"].map((id,i)=>ccCard(["c9","c480","c19"][i],{lv:0,n:false}))),el("div","",el("h2","","Build a club from cards"),el("p","","Open packs, collect 500 original players and put your best lineup on the ice. You play the games. Every card is earned by playing: nothing here costs money."),el("ul","",el("li","","Fit your team under the cap, so depth and chemistry matter as much as stars."),el("li","","Win games for coins, buy packs, finish sets, and train your favorites."),el("li","","Your other saves are never touched.")))),
+  ccSec("Your club",el("div","cc-nm",pv,inp),el("p","aw-line","Pick a crest and colors. You can change them later."),grid,el("div","cc-go",ccB("Get my starter pack","primary",()=>{CC.d=CC_NEW();CC.d.name=(inp.value.trim()||`${T().c} ${T().n}`).slice(0,24);CC.d.tid=st.tid;CC.d.coins=400;ccPack("start","Welcome");ccSave(true);const o=ccOpenPack(0);ccScene(o,()=>ccShow())})),el("p","cc-re",ccB("I have a backup file","",()=>ccRestore())))));b.scrollTop=0}
+// your first star: one of three gold cards, for free
+function ccCaptain(){const b=ccBox(),D=CC.d;if(!D.pick3){const g=["F","D","F"],got=new Set();D.pick3=g.map((x,i)=>{const L=CC_BYR.g.filter(c=>ccGrp(c)===x&&!got.has(c.id)&&(i!==2||c.pos==="C")),c=L[Math.floor(Math.random()*L.length)];got.add(c.id);return c.id});ccSave(true)}
+ b.replaceChildren(el("header","cc-h",ccClub(D.tid),el("div","cc-hn",el("b","",D.name))),el("main","cc-m cc-cap",el("h2","","Pick your first star"),el("p","aw-line","One of these three gold players is yours to keep. Your club gets built around him."),el("div","cc-p3",...D.pick3.map(id=>ccCard(id,{sz:"md",lv:0,n:false,on:()=>{ccGain(id);delete D.pick3;D.line=ccAuto();ccSfx("gold");ccPack("rook","Welcome");ccSave(true);ccShow("home")}}))),el("div","cc-p3 tx",...D.pick3.map(id=>el("p","aw-line",ccLore(ccC(id)))))));b.scrollTop=0}
+// ---------- home ----------
+const ccFoes=()=>{const D=CC.d,my=ccTeam().ovr,k=D.st.gp+":"+Math.round(my/2);if(CC.fo&&CC.foK===k)return CC.fo;CC.foK=k;const R=ccRng(ccHash("q"+k+D.name)),u=new Set([D.tid]);return CC.fo=[-4,0,4].map((d,i)=>{let t;do t=Math.floor(R()*ID.T.length);while(u.has(t));u.add(t);return{key:"q"+k+i,name:ID.T[t].c+" "+ID.T[t].n,tid:t,ovr:Math.max(60,Math.min(94,my+d)),lab:["Easier","Even match","Tougher"][i]}})};
+function ccOptRow(){const D=CC.d,O=D.opt,sel=(k,o,l)=>{const s=el("select");o.forEach(([v,t])=>s.append(new Option(t,v)));s.value=String(O[k]);s.setAttribute("aria-label",l);s.onchange=()=>{O[k]=k==="plen"?+s.value:s.value;ccSave();ccShow()};return el("label","",el("small","",l),s)};return el("div","cc-opt",sel("as",[["team","The whole team"],["goalie","Your goalie"]],"Play as"),sel("diff",NG_L.map((v,i)=>[v,`${NG_N[i]} (coins ×${ccDiffM[v]})`]),"Difficulty"),sel("plen",[1,2,3,4,5,8,10].map(m=>[m,m+" min"]),"Period length"))}
+function ccReady(){const t=ccTeam();if(!t.full){ccToast("Fill every spot in your lineup first.");ccShow("lines");return false}if(t.cost>ccCap()){ccToast("Your lineup is over the cap.");ccShow("lines");return false}return true}
+function ccHome(){const D=CC.d,t=ccTeam(),S=D.st,cap=ccCap(),F=ccFoes(),out=[];
+ out.push(el("section","cc-top",el("div","cc-tl",ccClub(D.tid,D.idv),el("div","",el("h2","",D.name),el("p","",`${S.w}-${S.l}-${S.ot}`,S.run>1?el("em","",`${S.run} wins in a row`):""),el("div","cc-nums",el("span","",el("small","","Strength"),el("b","",String(t.ovr))),el("span",t.cost>cap?"bad":"",el("small","","Cap"),el("b","",`${t.cost}/${cap}`)),el("span","",el("small","","Chemistry"),el("b","",t.ch.pct+"%")),el("span","",el("small","","Cards"),el("b","",`${Object.keys(D.own).filter(id=>CC.by[id]).length}/500`))))),el("div","cc-tr",...[...D.line].filter(Boolean).sort((a,b)=>ccNow(b)-ccNow(a)).slice(0,3).map(id=>ccCard(id,{n:false,on:()=>ccView(id)})))));
+ if(D.packs.length)out.push(el("section","cc-s cc-wait",el("h3","",D.packs.length===1?"A pack is waiting":`${D.packs.length} packs are waiting`),ccShelf()));
+ out.push(ccSec("Play a game",el("div","cc-foes",...F.map(f=>{const x=ccB("","cc-foe",()=>{if(ccReady())ccPlay(f,{kind:"quick",label:"Card Club"})});x.append(el("small","",f.lab),ccClub(f.tid),el("b","",f.name),el("span","",`Strength ${f.ovr}`),el("strong","","Play"));return x})),ccOptRow(),D.day!==ccToday()?el("p","cc-tip","Your first win today pays 300 extra coins."):""));
+ for(const f of CC_HOME)try{const x=f();if(x)out.push(x)}catch(e){console.warn(e)}
+ if(D.rec.length)out.push(ccSec("Last games",el("div","cc-rec",...D.rec.slice(0,6).map(r=>el("div",r.w?"w":r.ot?"o":"l",el("b","",r.w?"W":r.ot?"OTL":"L"),ccClub(r.tid),el("span","",r.n),el("strong","",`${r.x}-${r.y}`))))));
+ out.push(el("p","cc-foot",ccB("Club name and crest","",()=>ccIdent()),ccB("Back up your cards","",()=>ccBackup()),ccB("How it works","",()=>ccHow())));return out}
+const CC_HOME=[];
+const ccShelf=()=>{const D=CC.d,G=new Map();D.packs.forEach((p,i)=>{const g=G.get(p.k)||{n:0,i,p};g.n++;G.set(p.k,g)});return el("div","cc-shelf",...[...G].map(([k,g])=>{const x=ccB("","cc-pb",()=>ccGo(g.i));x.append(ccPackEl(k),el("b","",CC_PK[k].n),g.n>1?el("em","","×"+g.n):"",el("small","",g.p.from||""));x.setAttribute("aria-label",`Open ${CC_PK[k].n}`);return x}))};
+function ccGo(i){const o=ccOpenPack(i);if(o)ccScene(o,()=>ccShow())}
+function ccPacks(){const D=CC.d,out=[];if(D.packs.length)out.push(ccSec("Yours to open",ccShelf()));
+ const pc=v=>v>=.995?"every pack":v>=.1?Math.round(v*100)+"%":(v*100).toFixed(v>=.01?1:2)+"%";
+ out.push(ccSec("Pack store",el("div","cc-store",...Object.keys(CC_PK).filter(k=>CC_PK[k].c).map(k=>{const P=CC_PK[k],o=ccOdds(k),can=D.coins>=P.c,buy=ccB("",can?"primary":"",()=>{if(!ccBuy(k)){ccSfx("no");return ccToast(`You need ${(P.c-D.coins).toLocaleString("en-US")} more coins.`)}ccSfx("coin");ccGo(D.packs.length-1)});buy.append(ccMon(P.c));if(!can)buy.classList.add("off");return el("div","cc-pr",ccPackEl(k),el("div","",el("b","",P.n),el("p","",P.d),el("div","cc-odds",...CC_O.map((r,i)=>o[i]>0?el("span","od-"+r,el("i","",CC_R[r].n),el("b","",pc(o[i]))):"").filter(Boolean)),buy))})),
+  el("p","aw-line",`The percentages are the chance of at least one card of that kind in a pack. Packs lean toward cards you don't have yet. Every tenth Pro, All-Star or position pack in a row without an elite card gets one anyway (${10-D.pity} to go).`)));return out}
+// ---------- collection ----------
+const CC_F={q:"",r:"",pos:"",nat:"",tid:"",own:"own",so:"ovr",n:60};
+function ccColl(){const D=CC.d,f=CC_F,all=[...CC.S,...Object.values(D.sp||{})],list=el("div","cc-grid"),cnt=el("p","aw-line"),more=el("p","cc-more"),out=[];
+ const draw=()=>{const q=f.q.trim().toLowerCase();let L=all.filter(c=>(f.own==="all"||(f.own==="own"?D.own[c.id]:f.own==="need"?!D.own[c.id]:f.own==="spare"?ccSpare(c.id)>0:true))&&(!f.r||c.r===f.r)&&(!f.pos||(f.pos==="F"?ccGrp(c)==="F":c.pos===f.pos))&&(!f.nat||c.nat===f.nat)&&(f.tid===""||c.tid===+f.tid)&&(!q||(c.name+" "+c.type).toLowerCase().includes(q)));const ov=c=>D.own[c.id]?ccNow(c.id):ccOvr(c);L.sort({ovr:(a,b)=>ov(b)-ov(a),name:(a,b)=>a.name.split(" ").pop().localeCompare(b.name.split(" ").pop()),new:(a,b)=>((D.own[b.id]||{}).t||0)-((D.own[a.id]||{}).t||0),pts:(a,b)=>{const p=c=>{const o=D.own[c.id]||{};return(o.g||0)+(o.a||0)};return p(b)-p(a)}}[f.so]);
+  cnt.textContent=`${L.length} card${L.length===1?"":"s"}`;list.replaceChildren(...L.slice(0,f.n).map(c=>ccCard(c.id,{no:!D.own[c.id],on:()=>ccView(c.id)})));if(!L.length)list.append(el("div","em94",el("b","","Nothing here yet"),el("p","","Try other filters, or open a pack.")));more.replaceChildren(L.length>f.n?ccB(`Show ${Math.min(60,L.length-f.n)} more`,"",()=>{f.n+=60;draw()}):"")};
+ const s=(k,o,l)=>{const x=el("select");o.forEach(([v,t])=>x.append(new Option(t,v)));x.value=f[k];x.setAttribute("aria-label",l);x.onchange=()=>{f[k]=x.value;f.n=60;draw()};return x},nats=[...new Set(CC.S.map(c=>c.nat))].sort((a,b)=>ccNat(a).localeCompare(ccNat(b))),q=el("input","");q.placeholder="Find a name or style";q.value=f.q;q.setAttribute("aria-label","Find a card");q.oninput=()=>{f.q=q.value;f.n=60;draw()};
+ const got=r=>CC_BYR[r].filter(c=>D.own[c.id]).length;out.push(el("section","cc-prog",...CC_O.map(r=>{const x=ccB("","pg-"+r+(f.r===r?" on":""),()=>{f.r=f.r===r?"":r;ccShow()}),b=el("i","cc-bar",el("u",""));b.firstChild.style.width=got(r)/CC_BYR[r].length*100+"%";x.append(el("b","",CC_R[r].n),el("span","",`${got(r)}/${CC_BYR[r].length}`),b);return x})));
+ out.push(el("div","cc-fil",s("own",[["own","My cards"],["all","All cards"],["need","Missing"],["spare","Spares"]],"Which cards"),s("pos",[["","All positions"],["F","Forwards"],["LW","Left wing"],["C","Center"],["RW","Right wing"],["D","Defense"],["G","Goalie"]],"Position"),s("nat",[["","All countries"],...nats.map(n=>[n,ccNat(n)])],"Country"),s("tid",[["","All clubs"],...ID.T.map((t,i)=>[String(i),`${t.c} ${t.n}`]).sort((a,b)=>a[1].localeCompare(b[1]))],"Club"),s("so",[["ovr","Best first"],["new","Newest first"],["pts","Most points"],["name","By name"]],"Sort"),q));
+ const sp=Object.keys(D.own).reduce((a,id)=>a+(CC_R[ccC(id).r].i<2?ccSpare(id):0),0);out.push(el("div","cc-cnt",cnt,sp?ccB(`Sell ${sp} spare bronze and silver`,"",()=>{let v=0,n=0;const ids=Object.keys(D.own).filter(id=>CC_R[ccC(id).r].i<2&&ccSpare(id));const tot=ids.reduce((a,id)=>a+ccSpare(id)*CC_R[ccC(id).r].sell,0);if(!confirm(`Sell ${sp} spare card${sp===1?"":"s"} for ${tot.toLocaleString("en-US")} coins? You keep one of each.`))return;ids.forEach(id=>{const k=ccSpare(id);n+=k;v+=ccSell(id,k)});ccSave(true);ccSfx("coin");ccShow();ccToast(`Sold ${n} for ${v.toLocaleString("en-US")} coins.`)}):""),list,more);draw();return out}
+// one card, up close
+const CC_ACT=[];
+function ccView(id){const c=ccC(id),D=CC.d,o=ccOwn(id),p=ccP(id,ccLv(id)),nm=c.pos==="G"?GOALIE:GROUPS.slice(0,5),R=CC_R[c.r],again=()=>{dl.close();ccShow();ccView(id)};
+ const bars=el("div","cc-bs",...nm.map((n,i)=>{const b=el("i","cc-bar",el("u","t-"+tier(p.attrs[i])));b.firstChild.style.width=p.attrs[i]+"%";return el("div","",el("span","",n),b,el("b","t-"+tier(p.attrs[i]),String(p.attrs[i])))}));
+ const more=c.pos==="G"?"":el("details","cc-det",el("summary","","Every rating"),el("div","",...GROUPS.slice(0,5).flatMap(G=>SUBS[G].map(([k,n])=>el("span","",n,el("b","",String(p.r[k])))))));
+ const act=[];if(o){if(D.line&&!D.line.includes(id))act.push(ccB("Put him in the lineup","primary",()=>{dl.close();CC.put=id;ccShow("lines")}));if(ccSpare(id)&&R.sell)act.push(ccB(`Sell a spare (${R.sell} coins)`,"",()=>{ccSell(id);ccSave(true);ccSfx("coin");again()}))}CC_ACT.forEach(f=>{const x=f(id,again,()=>dl.close());if(x)act.push(...[].concat(x))});
+ const dl=ccDlg(c.name,el("div","cc-vw",ccCard(id,{sz:"lg",no:!o}),el("div","cc-vi",el("p","cc-sub",`${R.n} · ${c.pos} · ${c.type}`),el("p","cc-lo",ccLore(c)),el("p","aw-line",`${c.tid>=0?ID.T[c.tid].c+" "+ID.T[c.tid].n+" · ":""}${ccNat(c.nat)} · ${c.age} · ${ftin(c.ht)}, ${c.wt} lb · ${c.pos==="G"?"catches":"shoots"} ${c.hand==="L"?"left":"right"}${c.from?" · "+c.from:""}`),bars,more,el("div","cc-nums",el("span","",el("small","","Cap cost"),el("b","",String(ccCost(p.ovr)))),el("span","",el("small","","You have"),el("b","",String(o?o.n:0))),...(o&&o.gp?[el("span","",el("small","","Games"),el("b","",String(o.gp))),c.pos==="G"?el("span","",el("small","","Shutouts"),el("b","",String(o.so||0))):el("span","",el("small","","Goals, assists"),el("b","",`${o.g||0}, ${o.a||0}`))]:[])))),el("div","p2-btns",...act,ccB("Close","",()=>dl.close())));dl.classList.add("wide")}
+// ---------- lineup ----------
+function ccLines(){const D=CC.d,line=D.line,t=ccTeam(),cap=ccCap(),over=t.cost>cap,out=[],put=CC.put&&D.own[CC.put]&&!line.includes(CC.put)?CC.put:null;CC.put=put;
+ const bar=el("i","cc-bar big"+(over?" over":""),el("u",""));bar.firstChild.style.width=Math.min(100,t.cost/cap*100)+"%";
+ out.push(el("section","cc-s cc-lt",el("div","cc-nums",el("span","",el("small","","Strength"),el("b","",String(t.ovr))),el("span","",el("small","","Chemistry"),el("b","",t.ch.pct+"%")),el("span",over?"bad":"",el("small","","Cap used"),el("b","",`${t.cost}/${cap}`))),bar,el("p",over?"cc-warn":"aw-line",over?`You're ${t.cost-cap} over the cap. Swap a big name for someone cheaper, or press Best lineup.`:!t.full?`${19-t.n} spot${t.n===18?"":"s"} still open.`:"Cards that share a club or country, or have styles that fit, lift each other: green arrows are extra points tonight."),el("div","p2-btns",ccB("Best lineup under the cap","primary",()=>{D.line=ccAuto();CC.put=null;ccSave(true);ccSfx("good");ccShow()}),ccB("How chemistry works","",()=>ccChemHelp()))));
+ if(put)out.push(el("div","cc-put",ccCard(put,{n:false}),el("p","",`Tap a ${ccGrp(ccC(put))==="F"?"forward":ccGrp(ccC(put))==="D"?"defense":"goalie"} spot for ${ccC(put).name}.`),ccB("Never mind","",()=>{CC.put=null;ccShow()})));
+ const slot=i=>{const id=line[i],ok=put&&ccGrp(ccC(put))===ccSlotG(i),f=()=>{if(put){if(!ok)return ccToast("He doesn't play there.");line[i]=put;CC.put=null;ccSave(true);ccSfx("good");return ccShow()}ccPickFor(i)},x=id?ccCard(id,{n:false,chem:t.ch.b[i],on:f}):ccB("+","cd cd-e0",f);x.classList.toggle("tgt",!!ok);const lk=el("div","cc-sl",el("small",t.ch.off[i]?"off":"",CC_SLOT[i]+(t.ch.off[i]?" · off his side":"")),x);if(!id)x.setAttribute("aria-label",`Empty ${CC_SLOT[i]} spot`);return lk};
+ const link=(a,b)=>{const l=line[a]&&line[b]?ccLink(ccC(line[a]),ccC(line[b])):{n:0,w:[]},e=el("i","cc-ln n"+Math.min(3,l.n));e.title=l.w.join(", ")||"No link";return e};
+ const unit=(name,s)=>el("section","cc-un",el("h4","",name),el("div","cc-row r"+s.length,...s.flatMap((i,k)=>k?[link(s[k-1],i),slot(i)]:[slot(i)])));
+ out.push(el("div","cc-units",unit("First line",[0,1,2]),unit("Second line",[3,4,5]),unit("Third line",[6,7,8]),unit("Fourth line",[9,10,11]),unit("First pair",[12,13]),unit("Second pair",[14,15]),unit("Third pair",[16,17]),unit("Goalie",[18])));return out}
+function ccPickFor(i){const D=CC.d,cur=D.line[i],g=ccSlotG(i),L=Object.keys(D.own).filter(id=>ccGrp(ccC(id))===g&&id!==cur),base=ccTeam(),box=el("div","cc-pl"),st={o:"best"};
+ const rows=L.map(id=>{const at=D.line.indexOf(id),n=D.line.slice();n[i]=id;if(at>=0)n[at]=cur;const dup=n.some((x,k)=>x&&k!==i&&ccC(x).name===ccC(id).name),t=ccTeam(n);return{id,at,n,t,dup,o:ccNow(id),d:t.ovr-base.ovr,over:t.cost>ccCap()}}).filter(r=>!r.dup),dr=()=>{rows.sort((a,b)=>(a.over-b.over)||(st.o==="chem"?b.t.ch.pct-a.t.ch.pct:0)||(st.o==="cheap"?ccCost(a.o)-ccCost(b.o):0)||b.o+b.t.ch.b[i]-a.o-a.t.ch.b[i]);box.replaceChildren(...rows.slice(0,80).map(r=>{const c=ccC(r.id),b=ccB("",r.over?"over":"",()=>{D.line=r.n;ccSave(true);ccSfx("click");dl.close();ccShow()}),f=faceTag(ccP(r.id),null,48,{kit:ccKit(c)});b.append(el("i","rr rr-"+c.r),f,el("b","ov",String(r.o)),el("span","",el("b","",c.name),el("small","",`${c.pos} · ${c.type}${r.at>=0?` · now ${CC_SLOT[r.at]} on ${ccUnitN(r.at)}`:""}`)),el("span","pl-c",ccFlag(c.nat),ccLogo(c)),el("em","ch"+r.t.ch.b[i],r.t.ch.b[i]?"▲".repeat(r.t.ch.b[i]):"–"),el("small","",`cap ${ccCost(r.o)}${r.over?" · over":""}`));return b}))};dr();
+ const so=el("select");[["best","Best first"],["chem","Best chemistry"],["cheap","Cheapest first"]].forEach(([v,t])=>so.append(new Option(t,v)));so.setAttribute("aria-label","Sort");so.onchange=()=>{st.o=so.value;dr()};const dl=ccDlg(`${{F:"Forward",D:"Defense",G:"Goalie"}[g]}: ${ccUnitN(i)}`,el("div","cc-ps",cur?el("p","aw-line",`Now: ${ccC(cur).name}, ${ccNow(cur)}`):el("p","aw-line","This spot is open."),so),rows.length?box:el("p","aw-line","You don't have anyone else for this spot. Open a pack!"),el("div","p2-btns",cur?ccB("See his card","",()=>{dl.close();ccView(cur)}):"",ccB("Close","",()=>dl.close())));dl.classList.add("wide")}
+const ccUnitN=i=>i<12?["first line","second line","third line","fourth line"][Math.floor(i/3)]:i<18?["first pair","second pair","third pair"][Math.floor((i-12)/2)]:"in net";
+function ccChemHelp(){const dl=ccDlg("Chemistry",el("p","","Players on the same line or pair lift each other. Count the links each one has with his linemates:"),el("ul","cc-ul",el("li","",el("b","","Same club: "),"2"),el("li","",el("b","","Same country: "),"1"),el("li","",el("b","","Styles that fit: "),"1"),el("li","",el("b","","A legend: "),"1 with everybody")),el("p","",`One link is worth ▲, a few are worth ▲▲, a tight group ▲▲▲. Each arrow is one point on every rating, in that game. The goalie links with your first pair. A forward off his natural side loses an arrow.`),el("h4","","Styles that fit"),el("p","aw-line",CC_PAIR.map(x=>x.replace("+"," and ").toLowerCase()).join(" · ")),el("div","p2-btns",ccB("Close","",()=>dl.close())))}
+// ---------- after a game ----------
+const CC_RES=[];
+function ccResult(R){const T=R.T,D=CC.d,tot=el("b","cc-tot","0"),b=el("i","cc-bar big",el("u",""));let n=0;b.firstChild.style.width=(R.L1.l>R.L0.l?0:R.L0.xp/R.L0.need*100)+"%";const top=[...T.by].sort((a,b)=>b[1].g*2+b[1].a-a[1].g*2-a[1].a)[0],ex=CC_RES.flatMap(f=>{try{return[].concat(f(R)||[])}catch(e){console.warn(e);return[]}});
+ const dl=ccDlg(T.win?"You win!":T.ot?"Lost in overtime":"Tough one",el("div","cc-sc",ccClub(D.tid,D.idv),el("b","",`${T.x} - ${T.y}`),ccClub(R.run.foe.tid,R.run.foe.idv)),el("p","aw-line",`Against ${R.run.foe.name} · shots ${T.shots[0]}-${T.shots[1]} · ${T.hits} hit${T.hits===1?"":"s"}`),el("div","cc-rw",el("div","cc-rl",...R.row.map(([a,v])=>el("span",v<0?"neg":"",a,el("b","",(v>0?"+":"")+v))),el("span","sum","Coins",el("span","",el("i","cc-ci"),tot))),top?el("div","cc-star",el("small","","Your best tonight"),ccCard(top[0],{n:false}),el("small","",`${top[1].g} goal${top[1].g===1?"":"s"}, ${top[1].a} assist${top[1].a===1?"":"s"}`)):""),el("div","cc-xp",el("span","",`Level ${R.L1.l}`),b,el("span","",`+${R.xp}`)),...(R.ups.length?[el("div","cc-up",el("b","",`Level ${R.L1.l}!`),el("span","",`Your cap goes up to ${R.cap[1]}, and you get ${R.ups.map(u=>"a"+(/^[AE]/.test(CC_PK[u[1]].n)?"n ":" ")+CC_PK[u[1]].n).join(" and ")}.`))]:[]),...ex,el("div","p2-btns",D.packs.length?ccB(`Open packs (${D.packs.length})`,R.ups.length?"primary":"",()=>{dl.close();ccShow("packs")}):"",ccB("Continue",R.ups.length?"":"primary",()=>dl.close())));
+ dl.addEventListener("close",()=>ccShow());ccSfx(R.ups.length?"lvl":T.win?"good":"click");const t0=performance.now(),st=()=>{if(!dl.isConnected)return;const k=Math.min(1,(performance.now()-t0)/900);tot.textContent=Math.round(R.coins*k).toLocaleString("en-US");if(k<1)requestAnimationFrame(st);else ccSfx("coin")};st();setTimeout(()=>b.firstChild.style.width=R.L1.xp/R.L1.need*100+"%",250)}
+// ---------- club, backup, help ----------
+function ccIdent(){const D=CC.d,inp=el("input","");inp.value=D.name;inp.maxLength=24;inp.setAttribute("aria-label","Club name");let tid=D.tid;const g=el("div","cc-lg",...ID.T.map((t,i)=>{const x=ccB("",i===tid?"on":"",()=>{tid=i;g.querySelectorAll("button").forEach((y,k)=>y.classList.toggle("on",k===i))});x.append(ccClub(i));x.title=`${t.c} ${t.n}`;x.setAttribute("aria-label",x.title);return x})),dl=ccDlg("Club name and crest",inp,g,el("div","p2-btns",ccB("Cancel","",()=>dl.close()),ccB("Save","primary",()=>{D.name=inp.value.trim().slice(0,24)||D.name;D.tid=tid;delete D.idv;ccSave(true);dl.close();ccShow()})));dl.classList.add("wide")}
+function ccBackup(){const D=CC.d,dl=ccDlg("Back up your cards",el("p","","Your collection lives in this browser. Save a file now and then, so clearing the browser or changing devices never costs you a card."),el("div","p2-btns",ccB("Restore from a file","",()=>{dl.close();ccRestore()}),ccB("Close","",()=>dl.close()),ccB("Save a backup file","primary",()=>{download(JSON.stringify({kind:"five-hole-cards",v:1,d:D}),`card club ${ccToday()}.json`);dl.close()})))}
+function ccRestore(){const i=el("input","");i.type="file";i.accept=".json,application/json";i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.kind!=="five-hole-cards"||!j.d||!j.d.own)throw 0;if(CC.d&&CC.d.line&&!confirm("Replace the cards you have here with the ones in this file?"))return;CC.d=Object.assign(CC_NEW(),j.d);ccFix();if(!CC.d.line)CC.d.line=ccAuto();ccSave(true);CC.fo=null;ccShow("home");ccToast("Your cards are back.")}catch(e){alert("That file isn't a Card Club backup.")}};i.click();CC.fi=i}
+function ccHow(){const dl=ccDlg("How Card Club works",el("div","cc-how",...[["Play","Pick an opponent on Home. You control your lineup, or play in net. Harder opponents and higher difficulty pay more. Skipping ahead halves the coins."],["Open","Coins buy packs. The odds are printed on every pack. Coins only come from playing: there's nothing to buy with money."],["Build","19 spots, one cap. Better cards cost more of it, so you can't just stack stars. Every club level raises the cap by 5 and brings a pack."],["Mix","Cards that share a club or country, or have styles that fit, play better together."],...CC_HOWX].map(([a,b])=>el("div","",el("b","",a),el("p","",b)))),el("div","p2-btns",ccB("Close","primary",()=>dl.close())))}
+const CC_HOWX=[];
+// ---------- the door on the main menu ----------
+{const m0=showMenu;showMenu=function(){const r=m0.apply(this,arguments);try{const g=document.querySelector("#menuIn .mn-grid");if(g&&!g.querySelector(".mn-cc")){const b=el("button","mn-opt mn-cc",el("span","mn-ic","🃏"),el("span","",el("b","","Card Club",el("span","mn-badge","New")),el("small","","Open packs, collect 500 players, build a team under the cap and play with it.")));b.type="button";b.onclick=()=>ccOpen();g.prepend(b)}}catch(e){console.warn(e)}return r}}
+
+// ================= v95: opening a pack, as a little 16-bit show =================
+const CCS={on:null};
+function ccScene(o,done){if(CCS.on)CCS.on.end(true);const box=el("div","");box.id="ccs";box.setAttribute("role","dialog");box.setAttribute("aria-label",`Opening a ${CC_PK[o.k].n}`);const cv=document.createElement("canvas"),g=cv.getContext("2d"),ui=el("div","cs-ui"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,tall=()=>innerHeight>innerWidth;let W=384,H=216;box.append(cv,ui);document.body.append(box);
+ const size=()=>{const s=Math.max(2,Math.round(Math.max(innerWidth/400,innerHeight/(tall()?460:240))));W=Math.ceil(innerWidth/s);H=Math.ceil(innerHeight/s);cv.width=W;cv.height=H;cv.style.width=W*s+"px";cv.style.height=H*s+"px";S.k=s;S.bg=null};
+ const S={ph:"idle",t:0,k:2,P:[],bg:null,lite:1,shake:0,wk:null,flash:0,beam:0},best=Math.max(...o.cards.map(c=>CC_R[ccC(c.id).r].i)),pc=ccPackArt(o.k).cv,hc=["#c98a52","#c9d6ea","#ffd54a","#b27bff","#fff3b0"][best],R=()=>Math.random();size();addEventListener("resize",size);
+ // the building: seats, lights, ice
+ const bg=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const q=c.getContext("2d"),hz=Math.round(H*.62),px=(x,y,f,w=1,h=1)=>{q.fillStyle=f;q.fillRect(x,y,w,h)};px(0,0,"#070a16",W,H);for(let y=0;y<hz;y+=4)for(let x=(y/4%2)*2;x<W;x+=4){const h=ccHash(x+"."+y),l=y/hz;if(h%9<5)px(x,y,["#141b38","#1a2246","#10162e","#20294f"][h%4],3,2);if(h%97===0)px(x+1,y,"#3b4a80")}for(let y=hz-10;y<hz;y++)px(0,y,y===hz-10?"#ffcf3a":y>hz-4?"#0b1020":"#dfe8f6",W,1);
+  for(let y=hz;y<H;y++)for(let x=0;x<W;x++){const v=(y-hz)/(H-hz)+(CC_BAY[(y%4)*4+x%4]/16-.5)*.4-Math.abs(x-W/2)/W*.8;px(x,y,v>.55?"#b9cdea":v>.2?"#8ea8d2":v>-.1?"#5d76a8":"#3b4f7d")}q.strokeStyle="#c8414e";q.lineWidth=2;q.beginPath();q.ellipse(W/2,hz+(H-hz)*.55,W*.2,(H-hz)*.32,0,0,6.3);q.stroke();return c};
+ const cone=(x,a,w,col,al)=>{g.save();g.globalAlpha=al;g.fillStyle=col;g.beginPath();g.moveTo(x-3,0);g.lineTo(x+3,0);g.lineTo(x+Math.sin(a)*H+w,H*.8);g.lineTo(x+Math.sin(a)*H-w,H*.8);g.fill();g.restore()};
+ const spark=(x,y,n,col,v=90)=>{for(let i=0;i<n;i++){const a=R()*6.28,s=v*(.25+R());S.P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-v*.4,c:Array.isArray(col)?col[Math.floor(R()*col.length)]:col,l:.6+R()*.9,z:R()<.3?2:1,g:160})}},conf=n=>{for(let i=0;i<n;i++)S.P.push({x:R()*W,y:-R()*H*.6,vx:(R()-.5)*30,vy:35+R()*50,c:["#ffcf3a","#c8414e","#2f62d8","#ffffff","#2f8f5b"][i%5],l:3+R()*2,z:2,g:8,w:R()*6})};
+ const py=()=>Math.round(H*(tall()?.4:.44)),txt=(s,x,y,z,c,a=1)=>{g.globalAlpha=a;g.font=`${z}px "Jersey 10",system-ui`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#0b1020";for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[1,2]])g.fillText(s,x+i,y+j);g.fillStyle=c;g.fillText(s,x,y);g.globalAlpha=1};
+ let last=performance.now(),raf=0,dead=false;
+ const draw=n=>{if(dead)return;raf=requestAnimationFrame(draw);const dt=Math.min(.05,(n-last)/1000);last=n;S.t+=dt;if(!S.bg)S.bg=bg();const sh=S.shake>0?Math.round((R()-.5)*6*S.shake):0;S.shake=Math.max(0,S.shake-dt*2.4);S.flash=Math.max(0,S.flash-dt*2.6);const lt=S.ph==="walk"?.16:S.ph==="cards"?.5:1;S.lite+=(lt-S.lite)*Math.min(1,dt*7);g.setTransform(1,0,0,1,sh,sh>>1);g.imageSmoothingEnabled=false;g.drawImage(S.bg,0,0);g.fillStyle=`rgba(4,6,14,${(1-S.lite)*.86})`;g.fillRect(-9,-9,W+18,H+18);
+  const sw=n/1000;if(S.ph!=="walk")[[.18,.5],[.5,0],[.82,-.5]].forEach(([x,a],i)=>cone(W*x,a+Math.sin(sw*.8+i*2)*.12,W*.07,i===1?hcol():"#9db8ff",.1*S.lite+.02));
+  if(S.ph==="idle"||S.ph==="tear"){const T=S.ph==="tear"?S.t:0,x=Math.round(W/2-32),y=Math.round(py()-46+Math.sin(sw*2.2)*3)+(T>.45?Math.round((T-.45)*260):0),j=T>0&&T<.35?Math.round((R()-.5)*3):0;g.fillStyle="rgba(4,8,20,.35)";g.beginPath();g.ellipse(W/2,py()+66,26+Math.sin(sw*2.2)*2,5,0,0,6.3);g.fill();
+   if(T>.12){const b=Math.min(1,(T-.12)/.3);g.save();g.globalAlpha=.75*b*(T>.7?Math.max(0,1-(T-.7)*3):1);g.fillStyle=hc;g.beginPath();g.moveTo(x+8,y+12);g.lineTo(x+56,y+12);g.lineTo(x+56+60*b,-10);g.lineTo(x+8-60*b,-10);g.fill();g.restore()}
+   g.drawImage(pc,0,12,64,80,x+j,y+12,64,80);if(T<=.12)g.drawImage(pc,0,0,64,12,x+j,y,64,12);else{const u=T-.12;g.save();g.translate(x+32+u*150,y+4-u*170+u*u*330);g.rotate(u*5);g.drawImage(pc,0,0,64,12,-32,-6,64,12);g.restore()}
+   if(S.ph==="idle"){const gl=(sw*.7%2)*90-20;g.save();g.beginPath();g.rect(x,y+1,64,90);g.clip();g.globalAlpha=.28;g.fillStyle="#fff";g.beginPath();g.moveTo(x+gl,y);g.lineTo(x+gl+10,y);g.lineTo(x+gl-14,y+92);g.lineTo(x+gl-24,y+92);g.fill();g.restore();txt(CC_PK[o.k].n,W/2,py()+(tall()?92:82),22,"#ffcf3a");if(Math.floor(sw*2)%4)txt(tall()||matchMedia("(pointer:coarse)").matches?"Tap to tear it open":"Click or press Space to tear it open",W/2,py()+(tall()?112:100),14,"#e8f0ff")}
+   if(T>.95)deal()}
+  if(S.ph==="walk")walkDraw(dt);
+  S.P=S.P.filter(p=>{p.l-=dt;p.vy+=p.g*dt;p.x+=p.vx*dt+(p.w!=null?Math.sin(sw*4+p.w)*.4:0);p.y+=p.vy*dt;if(p.l<=0||p.y>H+4)return false;g.globalAlpha=Math.min(1,p.l*2);g.fillStyle=p.c;g.fillRect(p.x|0,p.y|0,p.z,p.w!=null&&Math.floor(sw*6+p.w)%2?1:p.z);return true});g.globalAlpha=1;if(S.flash>0){g.fillStyle=`rgba(255,255,255,${S.flash})`;g.fillRect(-9,-9,W+18,H+18)}};
+ const hcol=()=>S.ph==="idle"?"#ffffff":hc;
+ const tear=()=>{if(S.ph!=="idle")return;S.ph="tear";S.t=0;ccSfx("tear");S.shake=.6;spark(W/2,py()-36,still?10:46,[hc,"#fff",CC_PK[o.k].col[1]],120);setTimeout(()=>{if(!dead)S.flash=still?0:.8},420)};
+ // the cards land face down; the brightest is last
+ let grid=null,left=0,busy=false;const cells=[];
+ const deal=()=>{if(S.ph==="cards")return;S.ph="cards";S.t=0;const many=o.cards.length>8;grid=el("div","cs-g"+(many?" many":"")+" n"+o.cards.length);o.cards.forEach((c,i)=>{const r=ccC(c.id).r,cell=el("button","cs-c");cell.type="button";cell.setAttribute("aria-label","Face-down card");cell.style.setProperty("--i",i);const inn=el("span","cs-i",ccBack(o.k,CC_R[r].i>=2?r:""),el("span","cs-fr"));cell.append(inn);cell.onclick=()=>flip(i,true);cells.push({cell,inn,c,r,up:false});grid.append(cell)});left=cells.length;
+  const all=el("div","cs-b",ccB(many?"Turn them all over":"Reveal all","primary",()=>revealAll()));ui.replaceChildren(el("div","cs-h",el("b","",CC_PK[o.k].n),el("span","",many?"Your first team":"Tap a card to turn it over")),grid,all);cells[0].cell.focus({preventScroll:true});if(many)setTimeout(()=>revealAll(),500)};
+ const show=i=>{const q=cells[i];if(q.up)return;q.up=true;left--;const own=!q.c.nu;q.inn.lastChild.replaceChildren(ccCard(q.c.id,{lv:0,n:false,nu:q.c.nu,sz:o.cards.length===1?"md":""}));q.cell.classList.add("up","r-"+q.r);q.cell.setAttribute("aria-label",ccC(q.c.id).name);if(own)q.cell.append(el("em","cs-sp","Spare"));const v=CC_R[q.r].i;ccSfx(v>=3?"big":v===2?"gold":"flip");if(v>=2){const b=q.cell.getBoundingClientRect();spark((b.left+b.width/2)/S.k,(b.top+b.height/2)/S.k,still?6:v>=3?60:26,v===2?["#ffcf3a","#fff0a0"]:v===3?["#b27bff","#e6ccff"]:["#ffcf3a","#fff","#ff9aa0"],80)}if(!left)fin()};
+ const flip=(i,mine)=>new Promise(res=>{const q=cells[i];if(q.up)return res();if(busy)return res();if(CC_R[q.r].i>=3){busy=true;walk(q,()=>{busy=false;show(i);res()})}else{show(i);setTimeout(res,o.cards.length>8?70:190)}});
+ let ra=false;const revealAll=async()=>{if(ra)return;ra=true;for(let i=0;i<cells.length&&!dead;i++)await flip(i);ra=false};
+ const fin=()=>{const nw=o.cards.filter(c=>c.nu).length,b=ui.querySelector(".cs-b"),D=CC.d,nx=D.line?D.packs.findIndex(p=>p.k===o.k):-1,go=f=>()=>{end();f()};ui.querySelector(".cs-h span").textContent=`${nw} new card${nw===1?"":"s"}`+(o.cards.length-nw?`, ${o.cards.length-nw} spare${o.cards.length-nw===1?"":"s"}`:"");b.replaceChildren(...(nx>=0?[ccB("Open the next one","",go(()=>ccGo(nx)))]:[]),ccB("Continue","primary",go(done)));const p=b.querySelector(".primary");if(p)p.focus({preventScroll:true})};
+ // a star comes out: lights down, his country, his position, his crest, then the card
+ const walk=(q,then)=>{const c=ccC(q.c.id),fl=new Image(),lg=new Image(),mk=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace("<svg ",s.includes("xmlns=")?"<svg ":'<svg xmlns="http://www.w3.org/2000/svg" '));const fs=flagSvg(c.nat);fl.src=mk(fs);const lh=ccLogo(c),ls=lh.querySelector("svg");if(ls)lg.src=mk(ls.outerHTML);S.wk={c,fl,lg:ls?lg:null,t:0,n:0,then,r:q.r};S.ph="walk";ui.classList.add("off");ccSfx("drum");if(still)S.wk.t=2.6};
+ const walkDraw=dt=>{const w=S.wk;if(!w)return;w.t+=dt;const T=w.t,cx=W/2,cy=py(),col=w.r==="l"?"#ffcf3a":w.r==="m"?"#ff7a88":"#b27bff";cone(cx,0,W*(.05+.05*Math.min(1,T)),col,.22+.05*Math.sin(T*20));const st=[.35,1.1,1.85,2.6],k=st.filter(x=>T>=x).length;if(k>w.n){w.n=k;S.shake=k===4?1:.4;if(k<4)ccSfx("drum");spark(cx,cy,still?4:k===4?80:16,[col,"#fff"],k===4?140:70);if(k===4){S.flash=still?0:1;conf(still?20:w.r==="e"?70:150)}}
+  const pop=a=>{const u=Math.min(1,(T-a)/.16);return 1+(1-u)*1.6};
+  if(k===1){const z=pop(st[0]);g.drawImage(w.fl,Math.round(cx-36*z),Math.round(cy-24*z),Math.round(72*z),Math.round(48*z));txt(ccNat(w.c.nat),cx,cy+40,20,"#fff")}
+  else if(k===2){const n={C:"Center",LW:"Left wing",RW:"Right wing",D:"Defense",G:"Goalie"}[w.c.pos];txt(n,cx,cy-6,Math.round(44*pop(st[1])),"#fff");txt(w.c.type,cx,cy+28,20,col)}
+  else if(k===3){const z=pop(st[2]);if(w.lg&&w.lg.complete&&w.lg.naturalWidth)g.drawImage(w.lg,Math.round(cx-36*z),Math.round(cy-40*z),Math.round(72*z),Math.round(72*z));else txt("★",cx,cy-6,Math.round(60*z),"#ffcf3a");txt(w.c.tid>=0?ID.T[w.c.tid].n:CC_R[w.r].n,cx,cy+46,22,"#fff")}
+  if(k>=4){S.ph="cards";S.wk=null;const big=el("div","cs-big",ccCard(w.c.id,{sz:"lg",lv:0,n:false}),el("p","",ccLore(w.c)),el("small","","Tap to carry on"));ccSfx("big");box.append(big);S.ph="walk";const go=()=>{if(!big.isConnected)return;big.remove();ui.classList.remove("off");S.ph="cards";w.then()};big.onclick=go;box._go=go;S.auto=setTimeout(go,ra?2600:6000)}};
+ const key=e=>{if(!box.isConnected)return;if(e.key==="Escape"){e.preventDefault();return S.ph==="idle"?tear():skip()}if(e.key===" "||e.key==="Enter"){if(S.ph==="idle"){e.preventDefault();tear()}else if(S.ph==="walk"){e.preventDefault();if(box._go){const f=box._go;box._go=null;clearTimeout(S.auto);f()}else if(S.wk)S.wk.t=2.6}}};
+ const skip=()=>{if(S.ph==="tear")return deal();if(S.wk){S.wk.t=2.6;return}if(box._go){const f=box._go;box._go=null;clearTimeout(S.auto);return f()}if(left)revealAll()};
+ box.addEventListener("click",e=>{if(S.ph==="idle")tear();else if(S.ph==="tear")deal();else if(S.ph==="walk"&&S.wk&&S.wk.t>.2)S.wk.t=Math.max(S.wk.t,2.6);else if(S.ph==="walk"&&box._go)box._go=null});
+ const end=quiet=>{if(dead)return;dead=true;cancelAnimationFrame(raf);clearTimeout(S.auto);removeEventListener("resize",size);document.removeEventListener("keydown",key,true);box.remove();CCS.on=null};document.addEventListener("keydown",key,true);CCS.on={end,S,tear,deal,all:revealAll,cells};raf=requestAnimationFrame(draw);try{document.fonts.load('22px "Jersey 10"')}catch(e){}return CCS.on}
+
+// ================= v96: the ladder, challenges, sets, training and trading up =================
+const CC_LD=[["Backyard","❄️",66,[["Pond Regulars",null,20],["Paper Route Kids",c=>c.age<=21,9],["The Night Shift",c=>c.age>=32,33],["The Speed Trap",c=>c.type==="Speedster"||c.type==="Puck mover",27],["Big Sky Bruisers",c=>c.wt>=212,4]],"rook"],
+ ["Junior","🎒",70,[["Prairie Storm",c=>c.nat==="CAN",31],["Stars and Stripes",c=>c.nat==="USA",12],["Little Giants",c=>c.ht<=70,19],["Quick Hands",c=>c.type==="Playmaker"||c.type==="Puck mover",41],["Tall Timber",c=>c.ht>=75,8]],"pro"],
+ ["Farm","🚌",74,[["Northern Lights",c=>/SWE|FIN|NOR|DEN/.test(c.nat),0],["The Alpine Club",c=>/SUI|AUT|GER|FRA|SLO/.test(c.nat),46],["Lefty Lane",c=>c.hand==="L",24],["Baltic Steel",c=>/RUS|BLR|KAZ|LAT/.test(c.nat),36],["Heart of Europe",c=>/CZE|SVK/.test(c.nat),15]],"pro"],
+ ["Major","🏟️",78,[["Shoot First",c=>c.type==="Sniper"||c.type==="Offensive defenseman",28],["Stay at Home",c=>c.type==="Two-way forward"||c.type==="Shutdown defenseman",44],["The Old Guard",c=>c.age>=31,2],["Heavy Weather",c=>/Enforcer|Bruiser|Power forward/.test(c.type),22],["The Commuters",c=>c.r==="g",38]],"star"],
+ ["All-Star","⭐",82,[["Golden Boys",c=>c.r==="g",10],["Young Guns",c=>c.age<=25&&/[ge]/.test(c.r),17],["Four-Alarm Fire",c=>/Sniper|Speedster|Offensive defenseman/.test(c.type)&&/[ge]/.test(c.r),5],["The Wall",c=>/Shutdown defenseman|Two-way forward|goalie/.test(c.type)&&/[ge]/.test(c.r),40],["The Purple Line",c=>c.r==="e",47]],"star"],
+ ["Legends","👑",86,[["Yesterday's Heroes",c=>/[el]/.test(c.r)&&c.age>=27,14],["The Untouchables",c=>c.r==="e",25],["The Frozen Crown",c=>/[el]/.test(c.r),29],["Hall of Fame Night",c=>/[el]/.test(c.r)&&c.age>=28,35],["The Frostvale Nineteen",c=>/[el]/.test(c.r),9]],"leg"]];
+const ccLadO=(a,b)=>{const A=CC_LD[a],t=A[3][b];return{key:"lad"+a+"."+b,name:t[0],f:t[1],tid:t[2],ovr:A[2]+[0,1,1,2,4][b],lad:[a,b],keep:1}};
+const ccLad=()=>CC.d.lad||(CC.d.lad={}),ccStars=k=>{const v=ccLad()[k]||0;return(v&1)+(v>>1&1)+(v>>2&1)},ccOpenAt=(a,b)=>{const p=b?[a,b-1]:a?[a-1,4]:null;return!p||(ccLad()[p.join(".")]||0)>0},ccLadTot=()=>Object.keys(ccLad()).reduce((s,k)=>s+ccStars(k),0);
+const ccLadNext=()=>{for(let a=0;a<6;a++)for(let b=0;b<5;b++)if(!(ccLad()[a+"."+b]>0))return[a,b];return null};
+function ccLadder(){const out=[],nx=ccLadNext(),D=CC.d;CC.la=CC.la!=null?CC.la:nx?nx[0]:5;const A=CC_LD[CC.la],my=ccTeam().ovr;
+ out.push(el("section","cc-prog ld-tabs",...CC_LD.map((q,a)=>{const s=[0,1,2,3,4].reduce((x,b)=>x+ccStars(a+"."+b),0),x=ccB("",a===CC.la?"on":"",()=>{CC.la=a;ccShow()}),b=el("i","cc-bar",el("u",""));b.firstChild.style.width=s/15*100+"%";x.append(el("b","",q[0]),el("span","",ccOpenAt(a,0)?`${s}/15 ★`:"Locked"),b);return x})));
+ out.push(ccSec(`${A[0]} rung`,el("p","aw-line",`Beat all five to move up. A star for winning, one for winning by two or more, and one for winning on Pro or higher. Your lineup's strength is ${my}.`),el("div","ld-list",...A[3].map((t,b)=>{const f=ccLadO(CC.la,b),k=CC.la+"."+b,v=ccLad()[k]||0,open=ccOpenAt(CC.la,b),boss=b===4,F=ccFoe(f),top=F.p.slice().sort((x,y)=>y.ovr-x.ovr).slice(0,3);return el("div","ld-r"+(open?"":" lock")+(boss?" boss":"")+(nx&&nx[0]===CC.la&&nx[1]===b?" next":""),ccClub(f.tid),el("div","ld-n",el("b","",t[0],boss?el("em","","Boss"):""),el("small","",open?`Strength ${f.ovr} · led by ${top[0].name}`:"Beat the one before to unlock")),el("div","ld-f",...top.map(p=>faceTag(p,null,48,{kit:{p:ID.T[f.tid].p,s:ID.T[f.tid].s}}))),el("div","ld-s",...[["Win",1],["Win by two",2],["Pro or higher",4]].map(([n,m])=>{const s=el("i",v&m?"on":"","★");s.title=n;return s})),ccB(v?"Play again":"Play",open&&!v?"primary":"",()=>{if(ccReady())ccPlay(f,{kind:"ladder",label:`${A[0]} rung`})},!open))})),ccOptRow()));
+ const R=ccLadPay(CC.la,4,true);out.push(el("p","cc-tip",(ccLad()[CC.la+".4"]?"Rung cleared. ":`Beat the boss for ${R.c.toLocaleString("en-US")} coins and ${/^[AE]/.test(CC_PK[A[4]].n)?"an":"a"} ${CC_PK[A[4]].n}. `)+"Each star you earn for the first time also pays."));return out}
+const ccLadPay=(a,b,first)=>({c:first?(b===4?600:250)+a*(b===4?200:80):0,s:60+a*20});
+CC_HOOK.push((t,R)=>{if(t!=="game"||R.run.o.kind!=="ladder")return;const T=R.T,[a,b]=R.run.foe.lad||[],k=a+"."+b,L=ccLad(),was=L[k]||0;if(a==null||!T.win||R.run.skip)return;const now=was|1|(T.x-T.y>=2?2:0)|(NG_L.indexOf(R.run.o.diff)>=2?4:0),n=[1,2,4].filter(m=>now&m&&!(was&m)).length;if(!n)return;L[k]=now;const P=ccLadPay(a,b,!was),c=P.c+n*P.s;CC.d.coins+=c;R.x=(R.x||[]);R.x.push(["★".repeat(n),`${n} new star${n===1?"":"s"} on the ladder: ${c.toLocaleString("en-US")} coins.`]);if(!was&&b===4){const p=CC_LD[a][4];ccPack(p,`${CC_LD[a][0]} rung`);CC.la=Math.min(5,a+1);R.x.push(["👑",`${CC_LD[a][0]} rung cleared! You get ${/^[AE]/.test(CC_PK[p].n)?"an":"a"} ${CC_PK[p].n}.`])}});
+CC_RES.push(R=>R.run.o.kind==="ladder"&&R.run.skip&&R.T.win?[el("p","aw-line","Skipping ahead doesn't earn ladder stars.")]:[]);
+CC_RES.push(R=>(R.x||[]).map(([i,t])=>el("div","cc-up",el("b","",i),el("span","",t))));
+// ---------- daily and weekly challenges ----------
+const CC_CH={win:["Win {n} game{s}",{d:[1,2],w:[6,8]}],goal:["Score {n} goals",{d:[4,6,8],w:[25,35]}],save:["Make {n} saves",{d:[12,18],w:[70,100]}],hit:["Land {n} hits",{d:[6,10],w:[40,60]}],shot:["Take {n} shots",{d:[25,35],w:[150,200]}],dgoal:["Score {n} goal{s} with defensemen",{d:[1],w:[5]}],so:["Post {n} shutout{s}",{d:[1],w:[2]}],by2:["Win {n} game{s} by two or more",{d:[1],w:[4]}],pro:["Win {n} game{s} on Pro or higher",{d:[1],w:[4]}],pp:["Score {n} power-play goal{s}",{d:[1],w:[4]}],lad:["Win {n} ladder game{s}",{d:[1],w:[4]}],nat:["Win {n} game{s} with six or more from one country",{d:[1],w:[3]}],chem:["Win {n} game{s} with 50% chemistry or better",{d:[1],w:[4]}],cheap:["Win {n} game{s} with 20 or more cap left over",{d:[1],w:[3]}],pack:["Open {n} pack{s}",{d:[1,2],w:[6]}],train:["Train a card {n} time{s}",{d:[1],w:[4]}],hat:["Get a hat trick",{d:[1],w:[1]}]};
+const ccWeek=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return"w"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+function ccChs(){const D=CC.d,C=D.ch||(D.ch={}),mk=(key,w)=>{const R=ccRng(ccHash(key)),ks=Object.keys(CC_CH).filter(k=>w?k!=="hat":true),out=[];if(!w)out.push("win");while(out.length<3){const k=ks[Math.floor(R()*ks.length)];if(!out.includes(k))out.push(k)}return out.map(k=>{const o=CC_CH[k][1][w?"w":"d"];return{k,n:o[Math.floor(R()*o.length)],h:0}})};if(C.dk!==ccToday()){C.dk=ccToday();C.d=mk(C.dk,0);C.db=0}if(C.wk!==ccWeek()){C.wk=ccWeek();C.w=mk(C.wk,1);C.wb=0}return C}
+const ccChT=c=>c.k==="train"&&c.n===1?"Train a card":CC_CH[c.k][0].replace("{n}",c.n===1?"a":c.n).replace("{s}",c.n===1?"":"s");
+function ccBump(m,R){const C=ccChs(),D=CC.d,msg=[];for(const[L,w]of[[C.d,0],[C.w,1]])for(const c of L){const v=m[c.k];if(!v||c.h>=c.n)continue;c.h=Math.min(c.n,c.h+v);if(c.h>=c.n){const pay=w?600:180;D.coins+=pay;msg.push(["✔",`${w?"Weekly":"Daily"} challenge done: ${ccChT(c)}. ${pay} coins.`])}}
+ if(!C.db&&C.d.every(c=>c.h>=c.n)){C.db=1;ccPack("rook","Daily challenges");msg.push(["🎁","All three daily challenges done: a Rookie pack."])}if(!C.wb&&C.w.every(c=>c.h>=c.n)){C.wb=1;ccPack("star","Weekly challenges");msg.push(["🎁","All three weekly challenges done: an All-Star pack!"])}
+ if(R)R.x=[...(R.x||[]),...msg];else if(msg.length)CC.say=(CC.say||[]).concat(msg.map(x=>x[1]));return msg}
+CC_HOOK.push((t,R)=>{if(t==="game"){if(R.run.skip||R.run.o.two==="vs")return;const T=R.T,o=R.run.o,P=R.run.foe,mine=!o.mine,D=CC.d,m={goal:T.gf,save:T.sv,hit:T.hits,shot:T.shots[0],dgoal:T.dg,pp:T.pp,hat:T.hat?1:0};if(T.win){m.win=1;if(!T.ga)m.so=1;if(T.x-T.y>=2)m.by2=1;if(NG_L.indexOf(o.diff)>=2)m.pro=1;if(o.kind==="ladder")m.lad=1;if(mine){const tm=ccTeam(),n={};D.line.forEach(id=>{const c=ccC(id);if(c)n[c.nat]=(n[c.nat]||0)+1});if(Math.max(...Object.values(n))>=6)m.nat=1;if(tm.ch.pct>=50)m.chem=1;if(ccCap()-tm.cost>=20)m.cheap=1}}ccBump(m,R)}else if(t==="pack"&&CC.d.line)ccBump({pack:1});else if(t==="train")ccBump({train:1})});
+{const S0=ccShow;ccShow=function(){const r=S0.apply(this,arguments);if(CC.say&&CC.say.length){const s=CC.say;CC.say=null;ccToast(s[s.length-1])}return r}}
+const ccChRow=(c,w)=>{const b=el("i","cc-bar big",el("u",""));b.firstChild.style.width=c.h/c.n*100+"%";return el("div","ch-r"+(c.h>=c.n?" done":""),el("b","",ccChT(c)),el("span","",c.h>=c.n?"Done":`${c.h} of ${c.n}`),b,ccMon(w?600:180))};
+function ccGoals(){const C=ccChs(),w=new Date();const day=()=>{const m=(24-w.getHours());return m<=1?"under an hour":`about ${m} hours`},dl=7-(w.getDay()+6)%7;return[ccSec("Today",el("div","ch-l",...C.d.map(c=>ccChRow(c,0))),el("p",C.db?"cc-tip":"aw-line",C.db?"All three done. Nice.":`Finish all three for a Rookie pack. New ones in ${day()}.`)),ccSec("This week",el("div","ch-l",...C.w.map(c=>ccChRow(c,1))),el("p",C.wb?"cc-tip":"aw-line",C.wb?"All three done. See you Monday.":`Finish all three for an All-Star pack. ${dl===1?"Last day":dl+" days left"}.`)),ccSec("Your club so far",el("div","cc-nums",...[["Games",CC.d.st.gp],["Wins",CC.d.st.w],["Best run",CC.d.st.best],["Shutouts",CC.d.st.so],["Goals",CC.d.st.gf],["Packs opened",CC.d.opened],["Ladder stars",`${ccLadTot()}/90`]].map(([a,b])=>el("span","",el("small","",a),el("b","",String(b)))))),el("p","aw-line","Games you skip ahead in don't count toward challenges.")]}
+CC_HOME.push(()=>{const C=ccChs(),nx=ccLadNext(),a=ccSec("Today's challenges",el("div","ch-l",...C.d.map(c=>ccChRow(c,0))),el("p","cc-foot",ccB("See the weekly ones","",()=>ccShow("goals"))));if(!nx)return a;const f=ccLadO(...nx),b=ccSec("Next on the ladder",el("div","cc-lnx",ccClub(f.tid),el("div","",el("b","",f.name),el("small","",`${CC_LD[nx[0]][0]} rung · strength ${f.ovr}`)),ccB("Play","primary",()=>{if(ccReady())ccPlay(f,{kind:"ladder",label:`${CC_LD[nx[0]][0]} rung`})}),ccB("The ladder","",()=>{CC.la=nx[0];ccShow("ladder")})));return el("div","cc-two",b,a)});
+// ---------- sets ----------
+const CC_SETS=[];ID.T.forEach((t,i)=>CC_SETS.push({k:"t"+i,g:"Clubs",n:`${t.c} ${t.n}`,tid:i,c:CC.S.filter(c=>c.tid===i).map(c=>c.id),r:[[5,150,""],[10,800,""]]}));
+Object.entries(CC.S.reduce((o,c)=>(o[c.nat]=(o[c.nat]||0)+1,o),{})).filter(x=>x[1]>=8).sort((a,b)=>b[1]-a[1]).forEach(([n,k])=>CC_SETS.push({k:"n"+n,g:"Countries",n:ccNat(n),nat:n,c:CC.S.filter(c=>c.nat===n).map(c=>c.id),r:k>=30?[[10,150,""],[30,500,"rook"]]:[[Math.ceil(k/2),150,""],[k,500,"rook"]]}));
+CC_TY.forEach((y,i)=>{const c=CC.S.filter(c=>c.type===y).map(c=>c.id);CC_SETS.push({k:"y"+i,g:"Styles",n:y+"s",c,r:[[8,150,""],[c.length,1500,"pro"]]})});
+[["b","All the bronze","elite"],["s","All the silver","elite"],["g","All the gold","leg"],["e","All the elites","leg"],["l","Every legend","leg"]].forEach(([r,n,p])=>{const c=CC_BYR[r].map(c=>c.id),h=Math.floor(c.length/2);CC_SETS.push({k:"r"+r,g:"Rarities",n,rr:r,c,r:[[h,r==="l"?5000:800,r==="l"?"elite":"pro"],[c.length,r==="l"?20000:5000,p]]})});
+const ccSetHas=s=>s.c.reduce((a,id)=>a+(CC.d.own[id]?1:0),0),ccSetAt=s=>(CC.d.sets||{})[s.k]||0,ccSetDue=s=>{const a=ccSetAt(s);return a<s.r.length&&ccSetHas(s)>=s.r[a][0]};
+const ccPay=(c,p)=>`${c.toLocaleString("en-US")} coins`+(p?` and ${/^[AE]/.test(CC_PK[p].n)?"an":"a"} ${CC_PK[p].n}`:"");
+function ccSets(){const D=CC.d,g=CC.sg||(CC.sg="Clubs"),out=[],due=CC_SETS.filter(ccSetDue);
+ const claim=s=>{const a=ccSetAt(s),[,c,p]=s.r[a];(D.sets=D.sets||{})[s.k]=a+1;D.coins+=c;if(p)ccPack(p,s.n);ccSave(true);ccSfx("gold");ccShow();ccToast(`${s.n}: ${ccPay(c,p)}.`)};
+ const row=s=>{const h=ccSetHas(s),a=ccSetAt(s),nx=s.r[Math.min(a,s.r.length-1)],full=a>=s.r.length,b=el("i","cc-bar big",el("u",""));b.firstChild.style.width=Math.min(100,h/nx[0]*100)+"%";const ic=s.tid!=null?ccClub(s.tid):s.nat?ccFlag(s.nat):s.rr?el("i","se-r rr-"+s.rr):faceTag(ccP(s.c[0]),null,48,{kit:ccKit(ccC(s.c[0]))});const x=el("div","se-r0"+(ccSetDue(s)?" due":full?" full":""),el("span","se-i",ic),el("div","se-n",el("b","",s.n),el("small","",full?`Complete · ${h} of ${s.c.length} cards`:`${Math.min(h,nx[0])} of ${nx[0]} · ${ccPay(nx[1],nx[2])}`),b),ccSetDue(s)?ccB("Collect","primary",()=>claim(s)):ccB("See cards","",()=>ccSetView(s)));return x};
+ if(due.length)out.push(ccSec("Ready to collect",el("div","se-l",...due.map(row))));
+ out.push(ccSec("Sets",el("div","bv-seg se-t",...["Clubs","Countries","Styles","Rarities"].map(x=>ccB(x,x===g?"on":"",()=>{CC.sg=x;ccShow()}))),el("div","se-l",...CC_SETS.filter(s=>s.g===g).sort((a,b)=>ccSetHas(b)/b.r[Math.min(ccSetAt(b),b.r.length-1)][0]*(ccSetAt(b)>=b.r.length?-1:1)-ccSetHas(a)/a.r[Math.min(ccSetAt(a),a.r.length-1)][0]*(ccSetAt(a)>=a.r.length?-1:1)).map(row))));return out}
+function ccSetView(s){const L=s.c.slice().sort((a,b)=>ccOvr(ccC(b))-ccOvr(ccC(a))),dl=ccDlg(s.n,el("p","aw-line",`You have ${ccSetHas(s)} of ${s.c.length}.`),el("div","cc-grid",...L.slice(0,200).map(id=>ccCard(id,{no:!CC.d.own[id],on:()=>{dl.close();ccView(id)}}))),el("div","p2-btns",ccB("Close","",()=>dl.close())));dl.classList.add("wide")}
+// ---------- training: spare cards (or coins) make a favorite better ----------
+const CC_TP={b:1,s:3,g:8,e:25,l:80},CC_TN={b:2,s:4,g:9,e:22,l:60,m:22,x:22},ccTrNeed=id=>{const c=ccC(id);return Math.round((CC_TN[c.r]||9)*(1+ccLv(id)*.5))};
+function ccTrPlan(id){const need=ccTrNeed(id),L=[];Object.keys(CC.d.own).forEach(x=>{const c=ccC(x);if(CC_R[c.r].sell&&CC_TP[c.r]<=Math.max(3,need))for(let i=0;i<ccSpare(x);i++)L.push(x)});L.sort((a,b)=>CC_TP[ccC(a).r]-CC_TP[ccC(b).r]);const use=[];let p=0;for(const x of L){if(p>=need)break;use.push(x);p+=CC_TP[ccC(x).r]}for(let i=0;i<use.length;){const v=CC_TP[ccC(use[i]).r];if(p-v>=need){p-=v;use.splice(i,1)}else i++}return{need,use,p,coins:Math.max(0,need-p)*40}}
+function ccTrain(id,again){const c=ccC(id),lv=ccLv(id),P=ccTrPlan(id),cnt={};P.use.forEach(x=>cnt[ccC(x).r]=(cnt[ccC(x).r]||0)+1);const all=P.need*40,D=CC.d,go=(use,coins)=>{if(D.coins<coins)return ccSfx("no");use.forEach(x=>D.own[x].n--);D.coins-=coins;D.own[id].lv=lv+1;ccOvrs.clear();ccEv("train",{});ccSave(true);ccSfx("lvl");dl.close();again()},was=ccO(id,lv),now=ccO(id,lv+1),words=CC_O.filter(r=>cnt[r]).map(r=>`${cnt[r]} ${CC_R[r].n.toLowerCase()}`).join(", ");
+ const dl=ccDlg(`Train ${c.name}`,el("div","tr-v",ccCard(id,{n:false}),el("b","","›"),ccCard(id,{n:false,lv:lv+1})),el("p","",`Every rating goes up by one, for good: ${was} to ${now} overall. His cap cost goes from ${ccCost(was)} to ${ccCost(now)}.`),el("p","aw-line",`This card can go up ${ccMaxUp(c)} times (${lv} so far). It takes ${P.need} training point${P.need===1?"":"s"}: a spare bronze is worth 1, silver 3, gold 8, elite 25, legend 80. Or 40 coins a point.`),el("div","p2-btns",ccB("Not now","",()=>dl.close()),ccB("","",()=>go([],all),D.coins<all),P.use.length?ccB(P.coins?`Use ${words} and ${P.coins} coins`:`Use ${words}`,"primary",()=>go(P.use,P.coins),D.coins<P.coins):""));dl.querySelectorAll(".p2-btns button")[1].append(ccMon(all))}
+CC_ACT.push((id,again,close)=>{const o=ccOwn(id),c=ccC(id);if(!o)return null;return ccLv(id)<ccMaxUp(c)?ccB(`Train (+${ccLv(id)+1})`,"",()=>{close();ccTrain(id,again)}):ccB("Fully trained","",()=>{},true)});
+CC_ACT.push((id,again)=>{const c=ccC(id),v=CC_R[c.r].make;if(ccOwn(id)||!v)return null;const b=ccB("Buy this card ",CC.d.coins>=v?"primary":"",()=>{if(CC.d.coins<v)return ccSfx("no");if(!confirm(`Spend ${v.toLocaleString("en-US")} coins on ${c.name}?`))return;CC.d.coins-=v;ccGain(id);ccSave(true);ccSfx("gold");again()},CC.d.coins<v);b.append(ccMon(v));return b});
+// ---------- trading up: five spare bronze or silver, or ten gold or elite, become one of the next kind ----------
+const CC_UPN={b:5,s:5,g:10,e:10};
+Object.assign(CC_PK,{up:{n:"Trade-up",c:0,col:["#1f8a9e","#ffe27a","#0c3f4a"],d:""}});
+const ccSpares=r=>Object.keys(CC.d.own).filter(id=>ccC(id).r===r).reduce((a,id)=>a+ccSpare(id),0);
+function ccTradeUp(r){const D=CC.d,i=CC_O.indexOf(r);if(i>3||ccSpares(r)<CC_UPN[r])return;const L=Object.keys(D.own).filter(id=>ccC(id).r===r&&ccSpare(id)).sort((a,b)=>ccSpare(b)-ccSpare(a)||ccOvr(ccC(a))-ccOvr(ccC(b)));let n=CC_UPN[r];while(n)for(const id of L){if(!n)break;if(ccSpare(id)){D.own[id].n--;n--}}const c=ccDraw(CC_O[i+1],null,null),nu=ccGain(c.id);ccSave(true);ccScene({k:"up",cards:[{id:c.id,nu}]},()=>ccShow())}
+{const P0=ccPacks;ccPacks=function(){const out=P0();out.push(ccSec("Trade up",el("p","aw-line","Spare cards of one kind become one card of the next. You always keep one of each."),el("div","tu-l",...CC_O.slice(0,4).map((r,i)=>{const n=ccSpares(r),b=ccB("Trade up",n>=CC_UPN[r]?"primary":"",()=>ccTradeUp(r),n<CC_UPN[r]);return el("div","tu-r",el("i","tu-c rr-"+r,String(CC_UPN[r])),el("b","","›"),el("i","tu-c rr-"+CC_O[i+1],"1"),el("div","",el("b","",`${CC_R[r].n} to ${CC_R[CC_O[i+1]].n.toLowerCase()}`),el("small","",`${n} spare${n===1?"":"s"}`)),b)}))));return out}}
+CC_TABS[1][2]=()=>ccPacks();
+CC_TABS.splice(1,0,["ladder","Ladder",()=>ccLadder()]);CC_TABS.push(["goals","Challenges",()=>ccGoals()],["sets","Sets",()=>ccSets()]);
+{const D0=ccDots;ccDots=()=>{const o=D0();o.sets=CC_SETS.filter(ccSetDue).length;return o}}
+CC_HOWX.push(["Climb","The ladder has 30 clubs on six rungs. Bosses hand out packs, and the last one hands out a legend."],["Finish sets","Collect a club, a country or a style for coins and packs. Collect it on the Sets page."],["Use your spares","Sell them, trade them up for something better, or train a favorite. A bronze card can go up 12 points, so your first line can stay together."]);
+
+// ================= v97: draft mode, cards from your own leagues, trading and playing with friends =================
+// ---------- draft mode: a team from scratch, four games, one loss and it's over ----------
+const DR_FEE=800,DR_ST=[["First line, left wing",[0]],["First line, center",[1]],["First line, right wing",[2]],["Goalie",[18]],["First pair",[12]],["First pair",[13]],["Second line, left wing",[3]],["Second line, center",[4]],["Second line, right wing",[5]],["Second pair",[14]],["Second pair",[15]],["A whole third line",[6,7,8]],["A whole third pair",[16,17]],["A whole fourth line",[9,10,11]]],DR_F=[-3,0,3,6],DR_PAY=[[["rook"],200],[["rook","rook"],300],[["pro"],500],[["pro","pro"],800],[["star","pro"],1500]];
+const drOdd=[[.05,.38,.4,.14,.03],[.12,.48,.32,.07,.01],[.4,.48,.12,0,0]];
+function drRoll(){const D=CC.d.dr,[,sl]=DR_ST[D.step],T=drOdd[sl.length>1?2:D.step<6?0:1],used=new Set(D.line.filter(Boolean).map(id=>ccC(id).name)),out=[],seen=new Set();for(let n=0;n<3;n++){const pk=sl.map(i=>{let x=Math.random(),r=0;for(;r<4;r++){x-=T[r];if(x<0)break}while(r>0&&!T[r])r--;const pos=i<12?CC_SLOT[i]:i<18?"D":"G";for(let q=0;q<60;q++){const L=CC_BYR[CC_O[Math.max(0,r-(q>30?1:0))]].filter(c=>c.pos===pos&&!used.has(c.name)&&!seen.has(c.name));if(L.length){const c=L[Math.floor(Math.random()*L.length)];seen.add(c.name);return c.id}r=(r+4)%5}return null});out.push(pk)}D.opts=out}
+const drFree=()=>CC.d.drDay!==ccToday();
+function drStart(){const D=CC.d,free=drFree();if(!free&&D.coins<DR_FEE)return ccToast(`A draft costs ${DR_FEE} coins. Your next free one is tomorrow.`);if(free)D.drDay=ccToday();else D.coins-=DR_FEE;D.dr={st:"pick",step:0,line:Array(19).fill(null),opts:null,w:0,id:Date.now()};drRoll();ccSave(true);ccSfx("good");ccShow("draft")}
+const drT=line=>ccTeam(line,()=>0),drOvr=()=>drT(CC.d.dr.line).ovr;
+const drFoe=()=>{const D=CC.d.dr,R=ccRng(ccHash("dr"+D.id+"."+D.w)),t=Math.floor(R()*ID.T.length),n=[["The Warm-Up","Dressing Room B","The Draft Board"],["The Second Round","Late Bloomers","The Sleepers"],["The Lottery Winners","Top Shelf","First Overall"],["The Dynasty","The Unbeaten","The Final Pick"]][D.w];return{key:"dr"+D.id+"."+D.w,name:n[Math.floor(R()*3)],tid:t===CC.d.tid?(t+5)%48:t,ovr:Math.min(95,Math.max(70,drOvr()+DR_F[D.w]))}};
+const drMine=()=>{const D=CC.d,l=D.dr.line,ch=ccChem(l);return{name:D.name,tid:D.tid,idv:D.idv,p:l.map((id,i)=>ccP(id,ch.b[i]))}};
+function drPlay(){if(LV&&$("live").open)return;const D=CC.d;ccPlay(drFoe(),{kind:"draft",label:`Draft game ${D.dr.w+1}`,mine:drMine(),my:drOvr()})}
+function drEnd(R){const D=CC.d,d=D.dr,w=d.w,[p,c]=DR_PAY[w],hard=NG_L.indexOf(D.opt.diff)>=2;p.forEach(k=>ccPack(k,"Draft"));if(w===4&&hard)ccPack("elite","Draft champion");D.coins+=c;D.drB=Math.max(D.drB||0,w);D.drN=(D.drN||0)+1;if(w===4)D.drW=(D.drW||0)+1;const names=[...p,...(w===4&&hard?["elite"]:[])].map(k=>CC_PK[k].n).join(", ");const t=`${w===4?"You swept the draft!":`Your draft run ends with ${w} win${w===1?"":"s"}.`} ${names} and ${c.toLocaleString("en-US")} coins.`;D.dr=null;if(R)R.x=[...(R.x||[]),[w===4?"🏆":"🎁",t]];else ccToast(t)}
+CC_HOOK.push((t,R)=>{if(t!=="game"||R.run.o.kind!=="draft"||!CC.d.dr)return;const d=CC.d.dr;if(R.T.win){d.w++;if(d.w>=4)drEnd(R);else R.x=[...(R.x||[]),["▲",`${d.w} of 4. The next one is tougher.`]]}else drEnd(R)});
+function ccDraft(){const D=CC.d,d=D.dr,out=[];
+ if(!d){const rw=DR_PAY.map(([p,c],i)=>el("div","dr-p"+(i===4?" top":""),el("b","",i===4?"4 wins":`${i} win${i===1?"":"s"}`),el("span","",...p.map(k=>ccPackEl(k)),i===4?ccPackEl("elite"):""),ccMon(c)));return[ccSec("Draft mode",el("p","","Forget your collection for an hour. Pick a team from random cards, one spot at a time, then try to win four in a row. One loss and the run is over."),el("div","dr-ps",...rw),el("p","aw-line","The Elite pack for four wins needs Pro difficulty or higher. There's no cap here, and chemistry counts. You don't keep the drafted cards, only the prizes. You also get coins for every game."),el("div","p2-btns",drFree()?ccB("Start today's free draft","primary",drStart):(()=>{const b=ccB("Start a draft ",D.coins>=DR_FEE?"primary":"",drStart,D.coins<DR_FEE);b.append(ccMon(DR_FEE));return b})()),D.drN?el("div","cc-nums",...[["Runs",D.drN],["Best",(D.drB||0)+" wins"],["Sweeps",D.drW||0]].map(([a,b])=>el("span","",el("small","",a),el("b","",String(b))))):"",!drFree()?el("p","aw-line","Your next free draft is tomorrow."):"")]}
+ const t=drT(d.line),nums=el("div","cc-nums",el("span","",el("small","","Strength"),el("b","",String(t.ovr||"–"))),el("span","",el("small","","Chemistry"),el("b","",t.ch.pct+"%")));
+ if(d.st==="pick"){const[nm,sl]=DR_ST[d.step];if(!d.opts)drRoll();const base=t.ch.b.reduce((a,b)=>a+b,0);
+  out.push(ccSec(`Pick ${d.step+1} of ${DR_ST.length}: ${nm.toLowerCase()}`,nums,el("div","dr-o n"+sl.length,...d.opts.map(o=>{const l=d.line.slice();sl.forEach((i,k)=>l[i]=o[k]);const ch=drT(l).ch.b.reduce((a,b)=>a+b,0)-base,x=ccB("","dr-c",()=>{sl.forEach((i,k)=>d.line[i]=o[k]);d.step++;d.opts=null;if(d.step>=DR_ST.length)d.st="play";else drRoll();ccSave(true);ccSfx(o.some(id=>CC_R[ccC(id).r].i>=2)?"gold":"flip");ccShow()});x.append(el("span","dr-k",...o.map(id=>ccCard(id,{lv:0,n:false}))),el("em",ch>0?"up":"",ch>0?"Chemistry "+"▲".repeat(Math.min(6,ch)):"No links yet"));x.setAttribute("aria-label","Pick "+o.map(id=>ccC(id).name).join(", "));return x}))))}
+ else{const f=drFoe(),b=ccB("Play","primary",drPlay);out.push(ccSec(`Game ${d.w+1} of 4`,el("div","dr-w",...[0,1,2,3].map(i=>el("i",i<d.w?"on":i===d.w?"now":"",i<d.w?"✔":String(i+1)))),el("div","cc-lnx dr-n",ccClub(f.tid),el("div","",el("b","",f.name),el("small","",`Strength ${f.ovr} against your ${t.ovr}`)),b),ccOptRow()))}
+ const slot=i=>d.line[i]?ccCard(d.line[i],{lv:0,n:false,chem:t.ch.b[i],on:()=>ccView(d.line[i])}):el("div","cd cd-e0",el("small","",CC_SLOT[i])),u=(n,s)=>el("div","dr-u",el("small","",n),el("div","",...s.map(slot)));
+ out.push(ccSec("Your draft team",...(d.st==="play"?[nums]:[]),el("div","dr-t",u("First line",[0,1,2]),u("Second line",[3,4,5]),u("Third line",[6,7,8]),u("Fourth line",[9,10,11]),u("Defense",[12,13,14,15,16,17]),u("Goalie",[18]))),el("p","cc-foot",ccB("Give up this run","",()=>{if(confirm(d.st==="pick"?"Throw this draft away? You won't get the entry back.":`End the run now with ${d.w} win${d.w===1?"":"s"}?`)){if(d.st==="pick")D.dr=null;else drEnd();ccSave(true);ccShow()}})));return out}
+CC_TABS.splice(2,0,["draft","Draft",()=>ccDraft()]);
+CC_HOME.push(()=>{const d=CC.d.dr;if(!d&&!drFree())return null;return el("section","cc-s dr-h",el("div","",el("h3","",d?"Your draft is waiting":"Today's draft is free"),el("p","aw-line",d?(d.st==="pick"?`Pick ${d.step+1} of ${DR_ST.length}.`:`${d.w} win${d.w===1?"":"s"} so far, ${4-d.w} to go.`):"Pick a team from random cards and try to win four in a row.")),ccB(d?"Carry on":"To the draft","primary",()=>ccShow("draft")))});
+// ---------- cards from your own leagues: stars, legends and moments ----------
+const spV=p=>p.pos==="G"?p.attrs.slice(0,5).map(v=>Math.round(v)):CC_KEYS.map(k=>Math.round(p.r[k]??65));
+function spMake(p,o){let q=JSON.parse(JSON.stringify(p));q.tendN=q.tendN||{};const up=Math.min(o.up||0,Math.max(0,94-q.ovr));if(up)adjust(q,up);for(let k=0;k<12&&q.ovr>94;k++)adjust(q,94-q.ovr);const t=o.team||{};return{id:o.id,name:q.name,pos:q.pos,age:q.age||27,nat:NAT[q.nat]?q.nat:"CAN",type:CC_TY.includes(q.type)?q.type:q.pos==="G"?"Hybrid goalie":q.pos==="D"?"Puck mover":"Two-way forward",hand:q.hand||"L",ht:q.ht||73,wt:q.wt||195,tid:t.tid!=null&&ID.T[t.tid]?t.tid:-1,r:o.r,num:q.num||p.num||0,v:spV(q),lore:o.lore,from:o.from,...(p.face!=null?{face:p.face}:{})}}
+// a Hall of Famer's old ratings aren't kept, so his card is shaped from his position, style and honors
+function spHof(h){const type=CC_TY.includes(h.type)?h.type:null,L=CC.S.filter(c=>c.pos===h.pos&&(!type||c.type===type)&&/[gel]/.test(c.r)),M=L.length?L:CC.S.filter(c=>c.pos===h.pos&&c.r==="g"),c=M[ccHash(h.name)%M.length],want=Math.min(94,88+Math.min(6,(h.aw||[]).length)),p=ccP(c.id,want-ccOvr(c));return Object.assign(p,{name:h.name,age:Math.min(34,h.age||33),type:type||p.type,num:0})}
+const spKey=(slot,k)=>"x"+ccHash(slot+"|"+k).toString(36),spMint=slot=>{const D=CC.d;D.mint=D.mint||{};return D.mint[slot]=D.mint[slot]||{n:0}};
+const spSeasons=d=>new Set((d.hist||[]).map(h=>h.yr)).size,SP_MAX=10;
+async function spScan(slot){const js=await idbGet(slot);if(!js)return null;const d=JSON.parse(js),T=d.teams.filter(t=>!t.allstar),all=[],seen=new Set(),add=(p,team,why,k,r,up)=>{if(!p||!p.pos||seen.has(p.name)||(p.pos!=="G"&&!p.r)||(p.pos==="G"&&!p.attrs))return;seen.add(p.name);all.push({p,team,why,k,r,up})};
+ if(d.mode==="olympic")return{d,all:[],you:null,left:0};let you=null;const find=id=>{for(const t of T)for(const p of[...t.players,...(t.minors||[])])if(p.id===id)return[p,t];return[(d.fa||[]).find(p=>p.id===id),null]};
+ if(d.pcar&&!d.pcar.ret){const[p,t]=find(d.pcar.pid);if(p){you={p,team:t,why:"Your career player",k:"you"+p.id,r:"x",up:2,you:1};seen.add(p.name)}}
+ (d.legends||[]).forEach(g=>add(g.p,T[g.ti]||null,`Your retired player${g.hof?", Hall of Famer":""}`,"leg"+g.p.id,"x",Math.max(0,90-(g.p.ovr||80))));
+ (d.hof||[]).slice(-40).forEach(h=>{try{const p=spHof(h);add(p,T.find(t=>t.name===h.team)||null,`Hall of Fame, ${h.yr}`,"hof"+h.id,"x",0)}catch(e){}});
+ const L=T.flatMap(t=>[...t.players,...(t.minors||[])].map(p=>({p,t,a:(p.aw||[]).filter(a=>a.lg!=="minor")}))).filter(x=>x.a.length).sort((a,b)=>b.a.length-a.a.length||b.p.ovr-a.p.ovr);L.slice(0,30).forEach(x=>{const w=[...new Set(x.a.map(a=>([...AW,POAW,...ASAW].find(q=>q.k===a.k)||{}).title).filter(Boolean))];add(x.p,x.t,w.length?w.slice(0,2).join(", ")+(x.a.length>1?` (${x.a.length} honors)`:""):`${x.a.length} honor${x.a.length===1?"":"s"}`,"aw"+x.p.id+"."+x.a.length,"x",0)});
+ const me=T[d.me];if(me)[...(d.flipped?me.minors||[]:me.players)].sort((a,b)=>b.ovr-a.ovr).slice(0,3).forEach(p=>add(p,me,"Your club's best","top"+p.id,"x",1));
+ return{d,all,you,left:Math.max(0,Math.min(SP_MAX,spSeasons(d))-spMint(slot).n)}}
+function spGive(c,then){CC.d.sp[c.id]=c;const nu=ccGain(c.id);ccSave(true);CC_PK.sp.n=c.r==="m"?"Moment card":"League star";ccScene({k:"sp",cards:[{id:c.id,nu}]},then||(()=>ccShow()))}
+Object.assign(CC_PK,{sp:{n:"Special card",c:0,col:["#0b6a86","#d4fbff","#04283a"],d:""}});
+function ccSpec(){const D=CC.d,box=el("div","sp-b",el("p","aw-line","Looking through your saves…")),mine=Object.values(D.sp).filter(c=>D.own[c.id]).sort((a,b)=>ccOvr(b)-ccOvr(a)),out=[ccSec("Cards from your own leagues",el("p","","Turn your own history into cards. Every season you finish in a league gives that league one star card. Your career player has his own card, which you can refresh as he improves, and any saved highlight can become a Moment card."),box)];
+ if(mine.length)out.push(ccSec("Your specials",el("div","cc-grid",...mine.map(c=>ccCard(c.id,{on:()=>ccView(c.id)})))));
+ const S=slotList().filter(m=>m.mode!=="olympic"&&m.mode!=="tourney").sort((a,b)=>b.updated-a.updated);if(!S.length||!DB.ok){box.replaceChildren(el("div","em94",el("b","","No leagues saved yet"),el("p","","Start an owner game or a career from the main menu. Finish a season there and come back for your first star card.")));return out}
+ const sel=el("select");S.forEach(m=>sel.append(new Option(`${m.name||m.team} · ${m.season||MODES[m.mode]}`,m.id)));sel.value=S.some(m=>m.id===CC.sl)?CC.sl:S[0].id;sel.setAttribute("aria-label","League");
+ const load=async()=>{const slot=CC.sl=sel.value,lab=S.find(m=>m.id===slot),L=el("div","sp-l",el("p","aw-line","One moment…"));box.replaceChildren(sel,L);let r=null,clips=[];try{r=await spScan(slot);const j=await idbGet("hl:"+slot);clips=j?JSON.parse(j):[]}catch(e){console.warn("specials",e)}if(!L.isConnected)return;if(!r)return L.replaceChildren(el("p","aw-line","That league couldn't be read."));const B=spMint(slot),nm=lab.name||lab.team;
+  const row=(x,c,btn,dis,f)=>{const has=CC.d.sp[c.id]&&CC.d.own[c.id];return el("div","sp-r",faceTag(x.p,x.team||null,48),el("b","ov",String(ccP(c).ovr)),el("div","",el("b","",x.p.name),el("small","",`${x.p.pos} · ${x.why}`)),ccB(has&&!x.you?"You have him":btn,dis||has&&!x.you?"":"primary",f,dis||has&&!x.you))},kids=[];
+  if(r.you){const x=r.you,c=spMake(x.p,{id:spKey(slot,x.k),r:"x",up:x.up,team:x.team,lore:"You know exactly who this is.",from:nm}),old=CC.d.sp[c.id],better=!old||ccP(c).ovr!==ccP(old).ovr;kids.push(el("h4","","Your career player"),row(x,c,old?(better?"Refresh his card":"Up to date"):"Make his card",!!old&&!better,()=>{if(old&&CC.d.own[c.id]){CC.d.sp[c.id]=c;ccOvrs.clear();ccSave(true);ccSfx("good");ccToast(`${c.name} is now ${ccP(c).ovr}.`);return ccShow()}spGive(c)}))}
+  kids.push(el("h4","",`Star cards: ${r.left} to pick`),r.all.length?"":el("p","aw-line","Nobody has earned a card here yet."));if(!r.left)kids.push(el("p","aw-line",B.n>=SP_MAX?"This league has given all ten of its cards.":`Finish ${B.n?"another":"a"} season in this league for the next one.`));
+  r.all.slice(0,24).forEach(x=>{const c=spMake(x.p,{id:spKey(slot,x.k.split(".")[0]),r:"x",up:x.up,team:x.team,lore:`${x.why}.`,from:nm});kids.push(row(x,c,"Make his card",!r.left,()=>{if(!confirm(`Use one of your ${r.left} star card${r.left===1?"":"s"} from this league on ${c.name}?`))return;spMint(slot).n++;spGive(c)}))});
+  const ps=new Map();r.d.teams.forEach(t=>[...t.players,...(t.minors||[])].forEach(p=>ps.set(p.id,[p,t])));const M=clips.filter(c=>c&&c.who!=null&&ps.has(c.who)).sort((a,b)=>(b.sv||0)-(a.sv||0)||(b.me||0)-(a.me||0)||(b.own||0)-(a.own||0)).slice(0,12);
+  kids.push(el("h4","","Moment cards: 500 coins each"));if(!M.length)kids.push(el("p","aw-line","Save a highlight from one of your games and it shows up here."));M.forEach(q=>{const[p,t]=ps.get(q.who),id=spKey(slot,"m"+q.yr+"."+q.day+"."+Math.round(q.t)+"."+q.who),what=q.kind==="goal"?(q.per>=3?"the overtime goal":"the goal"):"the save",c=spMake(p,{id,r:"m",up:4,team:t,lore:`For ${what} everybody still talks about.`,from:q.label||nm});kids.push(row({p,team:t,why:`${q.kind==="goal"?"Goal":"Save"} · ${q.label||"a big night"}`},c,"500 coins",CC.d.coins<500,()=>{if(CC.d.coins<500)return;CC.d.coins-=500;spGive(c)}))});L.replaceChildren(...kids.filter(Boolean))};sel.onchange=load;load();return out}
+// ---------- friends: team codes and trades ----------
+const frPack=async o=>{const j=new TextEncoder().encode(JSON.stringify(o));return typeof CompressionStream==="function"?"C1"+netB64(await netPipe(j,new CompressionStream("deflate-raw"))):"C0"+netB64(j)};
+async function frOpen(s){const m=/C[01][A-Za-z0-9_-]{16,}/.exec(String(s).replace(/\s+/g,""));if(!m||m[0].length>30000)throw Error("That doesn't look like a Card Club code.");try{let u=netUn(m[0].slice(2));if(m[0][1]==="1")u=await netPipe(u,new DecompressionStream("deflate-raw"));if(u.length>200000)throw 0;const o=JSON.parse(new TextDecoder().decode(u));if(!o||typeof o!=="object")throw 0;return o}catch(e){throw Error("The code is damaged. Copy all of it and try again.")}}
+const frN=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
+// a card that came from outside is rebuilt field by field, so a made-up code can't break anything
+function frCard(x){if(typeof x==="number")return CC.S[x]?CC.S[x].id:null;if(!x||typeof x!=="object")return null;const pos=["C","LW","RW","D","G"].includes(x.pos)?x.pos:null;if(!pos||!Array.isArray(x.v))return null;const n=pos==="G"?5:26,v=Array.from({length:n},(_,i)=>frN(x.v[i],30,99,65)),ty=pos==="G"?/goalie/:pos==="D"?/defenseman|Puck mover|Bruiser/:/Sniper|Playmaker|forward|Enforcer|Speedster/,c={id:"y"+ccHash(JSON.stringify([x.name,pos,v])).toString(36),name:String(x.name||"Mystery Man").replace(/[<>]/g,"").slice(0,26),pos,age:frN(x.age,16,50,27),nat:NAT[x.nat]?x.nat:"CAN",type:CC_TY.includes(x.type)&&ty.test(x.type)?x.type:CC_TY.find(t=>ty.test(t)),hand:x.hand==="R"?"R":"L",ht:frN(x.ht,64,84,73),wt:frN(x.wt,140,280,195),tid:frN(x.tid,-1,ID.T.length-1,-1),r:x.r==="m"?"m":"x",num:frN(x.num,0,99,0),v,lore:String(x.lore||"").slice(0,140),from:String(x.from||"a friend").slice(0,60)};if(x.face!=null)c.face=frN(x.face,0,4294967295,1);if(ccP(c).ovr>95)return null;return c}
+const frOut=id=>{const c=ccC(id),i=CC.S.indexOf(c);if(i>=0)return i;const{ovr,id:_,...x}=c;return x};
+const frMine=()=>({k:"team",n:CC.d.name,t:CC.d.tid,l:CC.d.line.map(id=>[frOut(id),ccLv(id)])});
+function frTeam(o){if(o.k!=="team"||!Array.isArray(o.l)||o.l.length!==19)throw Error("That code isn't a team.");const l=o.l.map((x,i)=>{const c=frCard(x&&x[0]),q=typeof c==="string"?ccC(c):c;if(!q||ccGrp(q)!==ccSlotG(i))throw Error("That team code has a hole in it.");return[typeof c==="string"?CC.S.indexOf(q):c,Math.max(0,Math.min(ccMaxUp(q),frN(x[1],0,12,0)))]});return{n:String(o.n||"A friend's club").replace(/[<>]/g,"").slice(0,24),t:frN(o.t,0,ID.T.length-1,0),l}}
+function frBuild(f){const C=f.l.map(x=>typeof x[0]==="number"?CC.S[x[0]]:x[0]);const b=[];for(let i=0;i<19;i++){const pts=ccMates(i).reduce((s,k)=>s+ccLink(C[i],C[k]).n,0),two=i<12||i===18;let v=two?(pts>=5?3:pts>=3?2:pts>=1?1:0):(pts>=4?3:pts>=2?2:pts>=1?1:0);if(i<12&&C[i].pos!==CC_SLOT[i])v=Math.max(0,v-1);b.push(v)}const p=C.map((c,i)=>ccP(c,f.l[i][1]+b[i]));return{name:f.n,tid:f.t,keep:1,p,ovr:Math.round(p.reduce((a,x,i)=>a+x.ovr*(i===18?3:1),0)/21)}}
+function frCopy(title,intro,code){const t=el("textarea","fr-t");t.readOnly=true;t.value=code;t.setAttribute("aria-label",title);t.onclick=()=>t.select();const b=ccB("Copy it","primary",async()=>{try{await navigator.clipboard.writeText(code)}catch(e){t.select();try{document.execCommand("copy")}catch(_){}}b.textContent="Copied"}),dl=ccDlg(title,el("p","",intro),t,el("div","p2-btns",ccB("Close","",()=>dl.close()),b));dl.addEventListener("close",()=>ccShow());return dl}
+function frPaste(){const t=el("textarea","fr-t"),er=el("p","p2-err"),go=async()=>{er.textContent="";try{const o=await frOpen(t.value);dl.close();await frTake(o)}catch(e){er.textContent=e.message;if(!dl.open)ccToast(e.message)}},dl=ccDlg("Paste a code",el("p","","A team, a gift, a trade offer or a reply: any code from a friend goes here."),t,er,el("div","p2-btns",ccB("Close","",()=>dl.close()),ccB("Open it","primary",go)));t.setAttribute("aria-label","Code");t.focus()}
+async function frTake(o){const D=CC.d;D.tr=D.tr||{};D.td=D.td||{};
+ if(o.k==="team"){const f=frTeam(o);D.fr=(D.fr||[]).filter(x=>x.n!==f.n);D.fr.unshift({...f,fw:0,fl:0});D.fr.length=Math.min(D.fr.length,12);ccSave(true);ccShow("friends");return ccToast(`${f.n} is on your list.`)}
+ const oid=String(o.o||"").slice(0,40);if(!oid)throw Error("That code isn't something Card Club knows.");
+ if(o.k==="offer"){if(D.tr[oid])throw Error("That's your own offer. Send it to a friend.");if(D.td[oid])throw Error("You already used that code.");const g=frCard(o.g),gc=typeof g==="string"?ccC(g):g,w=o.w==null?null:CC.S[o.w]?CC.S[o.w].id:null;if(!gc)throw Error("That offer is damaged.");if(o.w!=null&&!w)throw Error("That offer is damaged.");const own=w&&ccOwn(w),only=w&&own&&own.n===1&&D.line.includes(w);
+  const tmp=typeof g!=="string"&&!D.sp[gc.id];if(tmp)D.sp[gc.id]=gc;const dl=ccDlg(w?"A trade offer":"A gift for you!",el("div","fr-x",el("div","",el("small","","You get"),ccCard(gc.id,{lv:0,n:false})),w?el("b","","⇄"):"",w?el("div","",el("small","","You give"),ccCard(w,{n:false,no:!own})):""),w&&!own?el("p","cc-warn","You don't have that card, so you can't make this trade."):only?el("p","cc-warn","He's in your lineup, and he's the only one you have. Trading him leaves that spot open."):w&&own.lv&&own.n===1?el("p","cc-warn",`You trained him ${own.lv} time${own.lv===1?"":"s"}. That training goes with him.`):"",el("div","p2-btns",ccB("No thanks","",()=>dl.close()),ccB(w?"Make the trade":"Keep it","primary",async()=>{ok=true;D.td[oid]=1;if(w){own.n--;if(own.n<1){delete D.own[w];D.line=D.line.map(x=>x===w?null:x)}}if(typeof g!=="string")D.sp[gc.id]=gc;const nu=ccGain(gc.id);ccSave(true);dl.close();const rep=w?await frPack({k:"reply",o:oid,g:o.w}):null;ccScene({k:"up",cards:[{id:gc.id,nu}]},()=>{ccShow();if(rep)frCopy("Send this back","The trade is done on your side. Send this reply so your friend gets his card too.",rep)})},!!(w&&!own))));let ok=false;dl.addEventListener("close",()=>{if(!ok&&tmp&&!D.own[gc.id])delete D.sp[gc.id]});return}
+ if(o.k==="reply"){const t=D.tr[oid];if(!t)throw Error(D.td[oid]?"That trade is already finished.":"That reply belongs to somebody else's offer.");const id=CC.S[t.w].id;if(+o.g!==t.w)throw Error("That reply doesn't match your offer.");delete D.tr[oid];D.td[oid]=1;const nu=ccGain(id);ccSave(true);return ccScene({k:"up",cards:[{id,nu}]},()=>ccShow())}
+ throw Error("That code isn't something Card Club knows.")}
+function frOffer(gift){const D=CC.d,G=Object.keys(D.own).filter(id=>ccSpare(id)||!D.line.includes(id)).sort((a,b)=>(ccSpare(b)>0)-(ccSpare(a)>0)||ccNow(b)-ccNow(a)),st={g:null,w:null},pickL=(L,k,ph)=>{const q=el("input",""),b=el("div","fr-l"),dr=()=>{const s=q.value.trim().toLowerCase();b.replaceChildren(...L.filter(id=>!s||(ccC(id).name+" "+ccC(id).type+" "+(ccC(id).tid>=0?ID.T[ccC(id).tid].n:"")).toLowerCase().includes(s)).slice(0,40).map(id=>{const c=ccC(id),x=ccB("",st[k]===id?"on":"",()=>{st[k]=id;dr();up()});x.append(el("i","rr rr-"+c.r),el("b","",String(ccOvr(c))),el("span","",c.name),el("small","",`${c.pos}${k==="g"&&ccSpare(id)?` · ${ccSpare(id)} spare`:""}`));return x}))};q.placeholder=ph;q.setAttribute("aria-label",ph);q.oninput=dr;dr();return el("div","",q,b)},go=ccB(gift?"Make the gift":"Make the offer","primary",async()=>{const id=st.g,o=ccOwn(id),t="t"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),g=frOut(id),w=gift?null:CC.S.indexOf(ccC(st.w));if(!o)return;if(o.n===1&&o.lv&&!confirm(`${ccC(id).name} loses his training (+${o.lv}) when he changes hands. Go ahead?`))return;o.n--;if(o.n<1){delete D.own[id];D.line=D.line.map(x=>x===id?null:x)}D.tr=D.tr||{};if(gift)(D.td=D.td||{})[t]=1;else D.tr[t]={g:typeof g==="number"?g:ccC(id),w,t:Date.now()};ccSave(true);dl.close();const code=await frPack({k:"offer",o:t,g,w});if(!gift)D.tr[t].c=code;ccSave(true);frCopy(gift?"Your gift code":"Your trade code",gift?"Send this to one friend. Whoever opens it gets the card, and it's gone from your collection.":"Send this to your friend. When he accepts, he gets a reply code for you: paste it here and his card is yours. Your card waits on the Friends page until then.",code)}),up=()=>go.disabled=!st.g||!gift&&!st.w,dl=ccDlg(gift?"Give a card away":"Offer a trade",el("div",gift?"":"fr-2",el("div","",el("h4","","You give"),pickL(G,"g","Find one of your cards")),gift?"":el("div","",el("h4","","You want"),pickL(CC.S.slice().sort((a,b)=>ccOvr(b)-ccOvr(a)).map(c=>c.id),"w","Find any card"))),el("div","p2-btns",ccB("Close","",()=>dl.close()),go));up();dl.classList.add("wide")}
+function frLive(f,co){p2Setup(co?"Play together":`You against ${f.n}`,st=>{if(!st)return;if(!ccReady())return;const F=co?ccFoes()[1]:frBuild(f);ccPlay(F,{kind:co?"co-op":"friend",label:co?"Card Club":"Friends' game",dev:st.dev.slice(),two:co?"co":"vs"})},{mode:co?"co":"vs",info:co?"Both of you on your card team, against the computer.":`Player 1 plays with ${CC.d.name}, player 2 with ${f.n}.`})}
+function ccFriends(){const D=CC.d,out=[],full=ccTeam().full;D.tr=D.tr||{};
+ out.push(ccSec("Trade codes with a friend",el("p","","Send your team, a trade offer or a gift as a code by text message. Paste whatever they send you."),el("div","p2-btns fr-b",ccB("Paste a code","primary",frPaste),ccB("Send my team","",async()=>frCopy("Your team code","Your friend pastes this into Card Club and can play against your lineup.",await frPack(frMine())),!full),ccB("Offer a trade","",()=>frOffer(false)),ccB("Give a card away","",()=>frOffer(true)))));
+ const T=Object.entries(D.tr);if(T.length)out.push(ccSec("Waiting for a reply",el("div","se-l",...T.map(([k,t])=>{const g=typeof t.g==="number"?CC.S[t.g]:t.g,w=CC.S[t.w];return el("div","fr-w",el("div","",el("b","",`${g.name} for ${w.name}`),el("small","",`Sent ${new Date(t.t).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`)),t.c?ccB("Show the code","",()=>frCopy("Your trade code","Send this to your friend, then paste the reply here.",t.c)):"",ccB("Take it back","",()=>{if(!confirm(`Take ${g.name} back? Only do this if your friend hasn't accepted.`))return;if(typeof t.g!=="number")D.sp[g.id]=g;ccGain(g.id);delete D.tr[k];(D.td=D.td||{})[k]=1;ccSave(true);ccShow()}))}))));
+ const F=D.fr||[];out.push(ccSec("Friends' teams",F.length?el("div","se-l",...F.map((f,i)=>{const b=frBuild(f);return el("div","fr-w",ccClub(f.t),el("div","",el("b","",f.n),el("small","",`Strength ${b.ovr} · you're ${f.fw||0}-${f.fl||0} against them`)),ccB("Play their team","primary",()=>{if(ccReady())ccPlay(frBuild(f),{kind:"friend",label:"Friends' game",fr:f.n})}),ccB("Play them live","",()=>frLive(f)),ccB("✕","fr-del",()=>{if(confirm(`Take ${f.n} off your list?`)){F.splice(i,1);ccSave(true);ccShow()}}))})):el("p","aw-line","Paste a friend's team code and their lineup shows up here. The computer can run it, or your friend can."),el("p","cc-foot",ccB("Play together on my team","",()=>frLive(null,true),!full),netOK()?ccB(ONL.on?"Your friend is connected":"Invite a friend online","",()=>netMenu(),ONL.on):""),el("p","aw-line","Playing live works with two gamepads, one keyboard, or online. Invite your friend first, then press Play them live and pick “Your friend, online” for player 2.")));
+ out.push(ccSec("Good to know",el("p","aw-line","There's no server, so codes run on trust: a trade only finishes on your side when the reply comes back. Your collection is stored in this browser. Save a backup now and then."),el("p","cc-foot",ccB("Back up your cards","",()=>ccBackup()))));return out}
+CC_HOOK.push((t,R)=>{if(t==="game"&&R.run.o.fr){const f=(CC.d.fr||[]).find(x=>x.n===R.run.o.fr);if(f)R.T.win?f.fw=(f.fw||0)+1:f.fl=(f.fl||0)+1}});
+{const N0=netHosted;netHosted=function(){const r=N0.apply(this,arguments);try{if(CC.on){const d=$("pcvDlg");if(d)d.close();ccShow("friends");ccToast("Your friend is here. Press Play them live.")}}catch(e){}return r}}
+CC_TABS.push(["specials","Your leagues",()=>ccSpec()],["friends","Friends",()=>ccFriends()]);
+CC_HOWX.push(["Draft","One free draft a day. Pick a team from random cards and try to win four in a row for a pile of packs."],["Your own history","Award winners, retired legends, your career player and your saved highlights can all become cards."],["Friends","Swap cards, send gifts, and play each other's teams with codes. No accounts needed."]);
+// tonight's talk before a card game: your cards, not the throwaway league's table
+{const B0=bcStories;bcStories=function(L){if(!L||!L.cc||!CC.run)return B0.apply(this,arguments);const o=[],r=CC.run,D=CC.d,my=r.my,f=r.foe.ovr,S=D.st;if(r.o.kind==="draft"&&D.dr)o.push({ic:"🃏",t:`Draft run: game ${D.dr.w+1} of 4. Lose and it's over`});if(r.foe.lad)o.push({ic:"👑",t:`${CC_LD[r.foe.lad[0]][0]} rung${r.foe.lad[1]===4?", the boss":`, club ${r.foe.lad[1]+1} of 5`}`});if(f&&my)o.push({ic:"📊",t:f-my>=3?`They're the stronger side on paper: ${f} to ${my}`:my-f>=3?`You're the favorite: ${my} to ${f}`:`Even on paper: ${my} against ${f}`});const b=L.sides[1].sk.slice().sort((a,c)=>c.ovr-a.ovr)[0];if(b)o.push({ic:"👀",t:`Keep an eye on ${b.name}, ${b.pos}, ${b.ovr}`});if(S.run>=2)o.push({ic:"🔥",t:`You've won ${S.run} in a row`});return o};
+const T0=tvRec;tvRec=function(si){const L=LV&&LV.L;if(!L||!L.cc||!CC.run)return T0.apply(this,arguments);const S=CC.d.st;return si===0?`${S.w}-${S.l}-${S.ot}`:CC.run.foe.ovr?`Strength ${CC.run.foe.ovr}`:""}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v94 (91ef2e59e6)";
+window.GAME_BUILD="v97 (69c36d1cb5)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
