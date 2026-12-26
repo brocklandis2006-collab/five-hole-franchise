@@ -1862,6 +1862,8 @@ dialog.ed-dlg{width:min(560px,calc(100vw - 20px));box-sizing:border-box;backgrou
 @media (max-width:560px){.cup-card{left:12px;right:12px}.cup-dl{flex-direction:column;text-align:center}}
 #live.cup-on #lvAsk{visibility:hidden}
 
+
+.pcv{max-width:none}.pcv-ab.on:disabled{opacity:1;cursor:default}.pcv-ab.on:disabled *{color:inherit;opacity:1}.pcv-ab.on:disabled em{color:#7fe0a5}
 </style>
 </head>
 <body>
@@ -8309,7 +8311,7 @@ function soHud(){const S=SO.st,h=$("soHud");if(!h)return;const dots=side=>{const
  h.replaceChildren(...[0,1].map(s=>(x=>(x.style.setProperty("--tc",SO.teams[s].col||"#888"),x))(el("div","so-side"+(S.cur&&S.cur.side===s&&SO.phase!=="end"?" up":""),soTag(SO.teams[s]),el("b","",SO.teams[s].short||SO.teams[s].name),dots(s),el("span","so-sc",String(S.sc[s]))))));
  const A=SO.A,you=A&&SO.phase==="run"&&A.you;$("soA").textContent=you==="goalie"?"BUTTERFLY":"SHOOT";$("soB").textContent=you==="goalie"?"POKE":"DEKE";
  document.body.classList.toggle("so-ctl",!!you);
- $("soTip").textContent=!you?"":P2.on&&SO.live?p2Tip(you):matchMedia("(pointer:coarse)").matches?"":you==="shooter"?"Arrows skate · hold Space, point at the spot (↑ high, ↓ low, ←→ sides), release · K deke (+←→ cut, +↓ toe drag, +↑ fake, K K spin)":"Arrows move · hold Space: butterfly · K: poke check"}
+ $("soTip").textContent=!you?"":P2.on&&SO.live?p2Tip(you):matchMedia("(pointer:coarse)").matches?"":you==="shooter"?"Arrows skate · hold Space, point at the spot (↑ high, ↓ low, ←→ sides), release · K deke (+←→ cut, +↓ toe drag, +↑ fake, K K spin)":"Arrows move · hold L or Space: butterfly · K: poke check"}
 
 // ---------- input ----------
 function soKeys(e,down){if(!SO.on)return;const k=e.key.toLowerCase();const map={arrowleft:"l",a:"l",arrowright:"r",d:"r",arrowup:"u",w:"u",arrowdown:"dn",s:"dn"," ":"A",j:"A",k:"B",shift:"B",enter:"go"};
@@ -11264,7 +11266,7 @@ function iceTip(){try{if(localStorage.getItem("fh_ice82")||!pcLive()||bvMode()==
 
 // ---------- shootouts and penalty shots with the same camera ----------
 if(SO.cfg.cam==null)try{SO.cfg.cam=localStorage.getItem("fh_socam")||"top"}catch(e){SO.cfg.cam="top"}
-const soIce=()=>SO.on&&!ICE.bad&&(SO.live?String(cfg().bvView)==="ice":SO.cfg.cam==="ice");
+const soIce=()=>SO.on&&!ICE.bad&&(SO.live?String(cfg().bvView)==="ice"||gkOn()&&gkView()==="net"&&String(cfg().bvView)!=="classic":SO.cfg.cam==="ice");
 function soCam(v){if(SO.live){league.set.bvView=v==="ice"?"ice":"side"}else{SO.cfg.cam=v;try{localStorage.setItem("fh_socam",v)}catch(e){}}if(SO.on&&$("soCv"))soResize()}
 {const B0=soBuildPlay;soBuildPlay=function(){const r=B0.apply(this,arguments),box=$("soMode"),b=el("button","so-x so-cam","🎥");b.type="button";b.title="Change the camera";b.setAttribute("aria-label","Change the camera");b.onclick=()=>{soCam(soIce()?"top":"ice");b.blur()};if(box)box.append(b);return r}}
 {const R0=soResize;soResize=function(){const cv=$("soCv");R0();if(!cv)return;const c=ICE.cv;if(!soIce()||!iceInit()){if(c&&c.parentElement===cv.parentElement)c.remove();return}const D=devicePixelRatio||1,w=innerWidth,h=innerHeight,n=Math.max(1,Math.round(Math.min(h*D/250,w*D/330))),ps=n/D,W=Math.ceil(w/ps),H=Math.ceil(h/ps),q=ICE.cv;PX.n=n;PX.ps=ps;PX.R=PX.od*ps;if(q.width!==W||q.height!==H){q.width=W;q.height=H}Object.assign(q.style,{inset:"auto",left:"0px",top:"0px",width:W*ps+"px",height:H*ps+"px"});if(q.parentElement!==cv.parentElement)cv.after(q);ICE.c=null}}
@@ -12192,7 +12194,7 @@ function pcExtend(){const C=pcFix(),W=pcarWhere(),p=W.p,t=W.t,y=Math.max(1,Math.
 function pcvLife(C,W,p){const yr=seasonYear(),G=pcG(p),out=[pcEvCard(C),el("div","pcv-cash",el("b","",money(C.cash)),el("span","","in the bank"),el("small","",`${money(C.earn)} earned so far`))];
  if(C.offer)out.push(el("div","pcv-ev",el("b","",`${C.offer.n} wants you in their ads`),el("p","",`${money(C.offer.pay)} a season for ${C.offer.yrs} season${C.offer.yrs===1?"":"s"}.`),el("div","co-btns",pcB("Sign the deal","primary",()=>{C.endo.push({n:C.offer.n,pay:C.offer.pay,yr:yr+C.offer.yrs-1});pcarLog(`signed an ad deal with ${C.offer.n}`);pcFame(3);C.offer=null;save();pcarView()}),pcB("Pass","",()=>{C.offer=null;save();pcarView()}))));
  const act=C.endo.filter(e=>e.yr>=yr);out.push(pcSec("People who work for you",el("p","aw-line","Hired for one season at a time."),el("div","pcv-abs",...PC_CREW.map(([k,n,c,d])=>{const on=C.crew[k]===yr,b=pcB("","pcv-ab"+(on?" on":""),()=>{if(C.cash<c)return;C.cash-=c;C.crew[k]=yr;pcarLog(`hired a ${n.toLowerCase()}`);save();pcarView()},on||C.cash<c);b.append(el("b","",n),el("small","",d),el("em","",on?"With you this season":`${money(c)} a season`));return b}))));
- if(league.off&&C.campOpen){const L=G?PC_CAMPG:PC_CAMP,cost=Math.min(.6,.1+.02*seasonYear()),free=C.cash<cost;out.push(pcSec("Summer camp",el("p","aw-line",C.camp?`You spent the summer at ${C.camp.toLowerCase()}.`:`Pick one. ${free?"Your club covers a short one this year: +1.":`A full camp costs ${money(cost)}: +3 to each.`}`),C.camp?"":el("div","pcv-abs",...L.map(([g,n,ks])=>{const b=pcB("","pcv-ab",()=>{const v=free?1:3;if(!free)C.cash-=cost;if(G)p.attrs[ks]=Math.min(99,p.attrs[ks]+v);else ks.forEach(k=>p.r[k]=Math.min(99,p.r[k]+v));recalc(p);if(p.ovr>p.pot)p.pot=p.ovr;C.camp=n;C.campOpen=0;pcarLog(`summer at ${n.toLowerCase()}`);save();pcarView()});b.append(el("b","",n),el("small","",G?g:ks.map(k=>(SUBS[g].find(x=>x[0]===k)||SUBS.Defense.concat(...Object.values(SUBS)).find(x=>x[0]===k)||[k,k])[1]).join(", ")));return b}))))}
+ if(league.off&&C.campOpen){const L=G?PC_CAMPG:PC_CAMP,cost=Math.min(.6,.1+.02*seasonYear()),free=C.cash<cost;out.push(pcSec("Summer camp",el("p","aw-line",C.camp?`You spent the summer at ${C.camp.toLowerCase()}.`:`Pick one. ${free?"Your club covers a short one this year: +1.":`A full camp costs ${money(cost)}: +3 to each.`}`),C.camp?"":el("div","pcv-abs",...L.map(([g,n,ks])=>{const b=pcB("","pcv-ab",()=>{const v=(free?1:3)+(pcOwns("rink")?1:0);if(!free)C.cash-=cost;if(G)p.attrs[ks]=Math.min(99,p.attrs[ks]+v);else ks.forEach(k=>p.r[k]=Math.min(99,p.r[k]+v));recalc(p);if(p.ovr>p.pot)p.pot=p.ovr;C.camp=n;C.campOpen=0;pcarLog(`summer at ${n.toLowerCase()}`);save();pcarView()});b.append(el("b","",n),el("small","",G?g:ks.map(k=>(SUBS[g].find(x=>x[0]===k)||SUBS.Defense.concat(...Object.values(SUBS)).find(x=>x[0]===k)||[k,k])[1]).join(", ")));return b}))))}
  out.push(pcSec("Sponsors",act.length?el("ul","pcv-ul",...act.map(e=>el("li","",`${e.n}: ${money(e.pay)} a season${e.yr===yr?", last season":""}`))):el("p","aw-line",C.fame<20?"Nobody yet. Win some fans first.":"Nothing right now. Offers come each season.")));return out}
 // ---------- trophies ----------
 function pcvShelf(C,W,p){const aw={};(p.aw||[]).forEach(a=>{const d=[...AW,POAW,...ASAW].find(x=>x.k===a.k);if(d){const n=(a.lg==="minor"?"Farm league: ":"")+d.title;(aw[n]=aw[n]||[]).push(a.y)}});const cup=[...(p.rings?[["🏆",`${p.rings} championship${p.rings===1?"":"s"}`,""]]:[]),...(p.mtitles?[["🥈",`${p.mtitles} farm-league title${p.mtitles===1?"":"s"}`,""]]:[]),...Object.entries(aw).map(([n,y])=>["🏅",n,y.map(x=>yrLabel(x)).join(", ")])];
@@ -12344,10 +12346,38 @@ function boTick(){if(!boOn()||!LV.run&&!LV.goal)return;const L=LV.L,pk=LV.pk,B=B
 {const F0=finish;finish=function(){const was=LV&&LV.final,r=F0.apply(this,arguments);try{if(!was&&LV&&LV.final&&boOn()&&LV.L.ev.length){const L=LV.L,w=L.x>L.y?0:1,x={...boCtx(w),s2:`${Math.max(L.x,L.y)}-${Math.min(L.x,L.y)}`,ser:L.po&&typeof pnSeries==="function"?pnSeries(true):""};BO.until=0;const cup=typeof CUP!=="undefined"&&CUP.on;boSay(cup?"cup":L.po&&x.ser?"finpo":"fin",x,4);boColor(cup?"ccup":"finc",x,4200)}}catch(e){}return r}}
 try{OLY_CFG["Live games"].push("booth","boothV");OLY_KEYS.push("booth","boothV")}catch(e){}
 
+// ================= v89: penalty shots and shootouts from your own net, and a career worth spending on =================
+// You're the goalie: the camera stands behind your net and looks out, the same as in a full game, and the stick turns with it.
+const soBack=()=>{const A=SO.rpA||SO.A;return!!(soIce()&&A&&A.you==="goalie"&&SO.cfg.gback!==0)};
+{const W0=soToWorld;soToWorld=function(x,y){return soBack()&&!SO.rpA?{x:-y,y:x}:W0(x,y)}}
+{const C0=soIceCam;soIceCam=function(real,A,W,H){if(!A||A.you!=="goalie"||SO.cfg.gback===0)return C0(real,A,W,H);
+ const as=W/H,wd=as<1?1.3:as<1.4?1.1:1,gl=A.gl||{x:86,y:0},pk=A.puck,r=Math.hypot(SO_GL-pk.x,pk.y),c=bvCl((34-r)/26,0,1),x=SO_GL+(13.5+2*c)*wd,y=gl.y*.6+bvCl(pk.y*.1,-3,3),yw=Math.atan2(pk.y-y,-Math.max(14,x-pk.x)),off=bvCl(Math.atan2(Math.sin(yw-Math.PI),Math.cos(yw-Math.PI))*.42,-.36,.36),T={x,y,z:(13.6+4*c)*wd,p:.4+.13*c,a:Math.PI+off};
+ let N=ICE.c;if(!N||!N.so||N.bk!==1||N.A!==A&&A.sk.x<20)N=ICE.c={so:1,bk:1,s:1,x:T.x,y:T.y,z:T.z,p:T.p,a:T.a};N.A=A;N.s=1;let left=real;while(left>1e-5){const h=Math.min(1/120,left);left-=h;for(const k of["x","y","z","p","a"])iceSpr(N,k,T[k],4.6,h)}N.W=W;N.H=H;N.L=H*(as<1?.8:1.05);iceSet(N);return N}}
+// coming back from there, the shooter's camera starts fresh instead of swinging around the rink
+{const C0=soIceCam;soIceCam=function(real,A,W,H){if(ICE.c&&ICE.c.bk&&(!A||A.you!=="goalie"))ICE.c=null;return C0(real,A,W,H)}}
+// ---------- the big things money can buy: bought once, yours for good ----------
+const PC_OWN=[["gym","Home gym",2.5,"10% more experience from every game, for good."],["sleep","Recovery suite",4,"You start every game you play with full energy, and hold it longer."],["school","Hockey school in your name",6,"Two training points every new season, and more fans."],["rink","Private rink",9,"Summer camps give +1 more to every rating they train."],["found","Your foundation",12,"Your fans stay with you, and the coach thinks more of you."],["lab","Performance lab",18,"Your ratings slip half as fast as you get older."],["stake","A piece of the farm club",30,"A seat at the table. It helps when you hang them up."]];
+const pcOwns=k=>!!(league&&league.pcar&&league.pcar.own&&league.pcar.own[k]);
+{const F0=pcFix;pcFix=function(){const C=F0();if(C&&!C.own)C.own={};return C}}
+{const A0=pcAfter;pcAfter=function(p,W,a,b,dg,xp,live){if(pcOwns("gym")){const C=pcFix();C.xp+=xp*.1;while(C.xp>=60){C.xp-=60;C.pts++}}return A0(p,W,a,b,dg,xp,live)}}
+{const B0=pcBegin;pcBegin=function(L,p){B0(L,p);if(pcOwns("sleep"))LV.en.set(p,100)}}
+{const E0=energy;energy=function(dt,st){const p=PC.me&&PC.me.p,on=pcMine(p)&&pcOwns("sleep"),a=on?LV.en.get(p):null;E0(dt,st);if(on&&a!=null){const b=LV.en.get(p);if(b<a)LV.en.set(p,Math.min(100,b+(a-b)*.12))}}}
+{const D0=develop;develop=function(p,lead,cm){const me=typeof league==="object"&&league&&league.mode==="player"&&league.pcar&&league.pcar.pid===p.id&&pcOwns("lab"),r=me&&p.r?{...p.r}:null,at=me&&p.attrs?[...p.attrs]:null,o=D0.apply(this,arguments);if(me){let ch=0;const half=d=>Math.floor(d/2+Math.random()*.999);if(p.pos!=="G"&&r)for(const k in r)if(typeof r[k]==="number"&&p.r[k]<r[k]){p.r[k]=r[k]-half(r[k]-p.r[k]);ch=1}if(p.pos==="G"&&at)at.forEach((v,i)=>{if(p.attrs[i]<v){p.attrs[i]=v-half(v-p.attrs[i]);ch=1}});if(ch)recalc(p)}return o}}
+{const N0=newSeason;newSeason=function(){const f=isPC()&&!league.flipped,fame=f&&PCAR().fame,r=N0.apply(this,arguments);try{if(f&&isPC()){const C=pcFix();if(pcOwns("school")){C.pts+=2;pcFame(3)}if(pcOwns("found")){C.fame=Math.max(C.fame,fame||0);C.trust=Math.max(C.trust,55)}}}catch(e){console.warn("career",e)}return r}}
+{const L0=pcvLife;pcvLife=function(C,W,p){const o=L0(C,W,p),n=PC_OWN.filter(x=>C.own[x[0]]).length;o.push(pcSec(`Big purchases (${n} of ${PC_OWN.length})`,el("p","aw-line","Buy them once and keep them for your whole career."),el("div","pcv-abs",...PC_OWN.map(([k,nm,c,d])=>{const on=C.own[k],b=pcB("","pcv-ab"+(on?" on":""),()=>{if(C.own[k]||C.cash<c||!confirm(`Buy ${nm.toLowerCase()} for ${money(c)}?`))return;C.cash-=c;C.own[k]=seasonYear();if(k==="school"||k==="found")pcFame(5);pcarLog(`bought ${nm.toLowerCase()}`);try{play("good")}catch(e){}save();pcarView()},!!on||C.cash<c);b.append(el("b","",nm),el("small","",d),el("em","",on?"Yours":C.cash<c?`${money(c)}, ${money(c-C.cash)} to go`:money(c)));return b}))));return o}}
+// the same buttons as in a full game: L (or RT) is the butterfly here too
+const GKL={on:false};addEventListener("keydown",e=>{if(e.code==="KeyL")GKL.on=true});addEventListener("keyup",e=>{if(e.code==="KeyL")GKL.on=false});addEventListener("blur",()=>GKL.on=false);
+{const I0=soInput;soInput=function(){const I=I0(),A=SO.A;if(!I||P2.on||!A||A.you!=="goalie")return I;if(GKL.on)I.a=true;try{for(const g of navigator.getGamepads?navigator.getGamepads():[])if(g&&g.buttons&&(g.buttons[7]&&g.buttons[7].pressed||g.buttons[1]&&g.buttons[1].pressed))I.a=true}catch(e){}return I}}
+// ---------- skipping ahead: the computer really plays your man, instead of leaving him standing there ----------
+{const R0=runUntil;runUntil=function(stop){const mine=PC.on&&!PC.bot&&!PC.auto;if(!mine)return R0(stop);PC.auto=true;PC.shoot=PC.pass=PC.hitT=null;PC.block=false;PC.I={x:0,y:0,a:false,b:false,c:false,d:false};const B=P2.on&&P2.bag&&P2.bag.PC;if(B){B.shoot=B.pass=B.hitT=null;B.block=false}try{return R0(stop)}finally{PC.auto=false;PC.shoot=PC.pass=null}}}
+{const S0=pcStep;pcStep=function(dt){if(PC.auto&&!PC.bot)return;return S0(dt)}}
+// and both clubs are at their real level while the computer plays it out: difficulty is for the part you play
+{const S0=aiSk;aiSk=function(si){return PC.auto&&!PC.bot?AI_S.pro:S0(si)};const G0=aiGl;aiGl=function(si){return PC.auto&&!PC.bot?AI_G.pro:G0(si)}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v88 (cc6fc9ac61)";
+window.GAME_BUILD="v89 (c70419b151)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
