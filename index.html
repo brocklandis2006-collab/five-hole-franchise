@@ -2079,6 +2079,10 @@ header #rec{display:flex;align-items:center;gap:10px}.hd-t{display:grid;gap:1px;
 .ng-m{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px!important;width:100%}.ng-m .ng-t{flex-direction:column;text-align:center;gap:6px!important}.ng-m .ng-t b{font-size:20px!important}.ng-m .tlogo{margin:0}
 .ng-b{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.ng-b button{padding-left:6px!important;padding-right:6px!important;min-width:0}.ng-b .ng-play{grid-column:1/-1}}
 .co-sum .co-fx *{white-space:nowrap}.cx-perks{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}@media(max-width:700px){.co-sum .co-fx *{letter-spacing:0;font-size:min(11px,1em)}.co-sum .co-fx b{font-size:15px}.cx-perks{grid-template-columns:1fr}}
+
+/* v102: the play-by-play line shows the whole sentence */
+#live.bv:not(.bv-panel) #lvFeed{max-height:70px;max-width:400px}#live.bv:not(.bv-panel) #lvFeed div{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.05;text-wrap:balance}
+@media(max-height:500px){#live.bv:not(.bv-panel) #lvFeed div{font-size:16px;padding:4px 7px 3px}}
 </style>
 </head>
 <body>
@@ -2722,11 +2726,11 @@ function makeGame(playoff){const st=league.teams.map(strength);
   // Home ice: the home side gets the last change (better matchups) and a crowd, the visitors get a little less (scaled by the setting).
   const H=cfg().home,exp=(x,y,g,bonus)=>len*lf*Math.max(.7,Math.min(10,(3+bonus)*swing(x)*Math.exp((st[x].off-ao)/30-(st[y].def-ad)/30-(gEff(g)+(st[y].fx?st[y].fx.g:0)-ag)/60)));
   // Penalties: undisciplined teams take more, and so do teams full of hotheads. Each one is a power play for the other side.
-  const pens=(t,hm)=>goals(3.1*len*Math.pow(Math.max(10,100-st[t].dis)/30,1.3)*(.7+.6*st[t].temper)*(1-.04*st[t].lead)*(1+(hm?-.05:.05)*H)*(1+.3*rv*(t===h?PH:PA).emo)*(st[t].fx?st[t].fx.pen:1)*(t===h?PH:PA).pen*(SYT?SYT[t].pen:1)); // leadership keeps a team disciplined; officials lean a touch toward the home side
+  const pens=(t,hm)=>goals(3.95*len*Math.pow(Math.max(10,100-st[t].dis)/30,1.3)*(.7+.6*st[t].temper)*(1-.04*st[t].lead)*(1+(hm?-.05:.05)*H)*(1+.3*rv*(t===h?PH:PA).emo)*(st[t].fx?st[t].fx.pen:1)*(t===h?PH:PA).pen*(SYT?SYT[t].pen:1)); // leadership keeps a team disciplined; officials lean a touch toward the home side
   const ph=pens(h,true),pa=pens(a,false),conv=(x,y)=>Math.max(.05,Math.min(.5,.21*Math.sqrt(lf)*Math.exp((st[x].pp-st[y].pk)/25)));
   const ppx=Array.from({length:pa},()=>Math.random()<conv(h,a)).filter(Boolean).length,ppy=Array.from({length:ph},()=>Math.random()<conv(a,h)).filter(Boolean).length;
-  const shx=Array.from({length:ph},()=>Math.random()<.02).filter(Boolean).length,shy=Array.from({length:pa},()=>Math.random()<.02).filter(Boolean).length; // shorthanded goals
-  let ex=.84*exp(h,a,ga,.16*H*(1+.4*rv)),ey=.84*exp(a,h,gh,-.1*H);
+  const shx=Array.from({length:ph},()=>Math.random()<.03).filter(Boolean).length,shy=Array.from({length:pa},()=>Math.random()<.03).filter(Boolean).length; // shorthanded goals
+  let ex=.67*exp(h,a,ga,.16*H*(1+.4*rv)),ey=.67*exp(a,h,gh,-.1*H);
   // Fights: the winner's bench gets a lift.
   ex*=(SH?SH.gf*SA.ga:1)*PH.gf*PA.ga*bump(h);ey*=(SA?SA.gf*SH.ga:1)*PA.gf*PH.ga*bump(a); // systems, game plans, a new coach's bump
   const fts=simFights(h,a,rv*(PH.emo+PA.emo)/2,len,3*cfg().plen*60);fts.forEach(f=>{if(f.res===0){ex*=1.04;ey*=.98}else if(f.res===1){ey*=1.04;ex*=.98}});
@@ -2758,7 +2762,7 @@ const elapsed=(t,P)=>{const k=Math.floor(t/P);return`${perLab(k)} ${mmss(t-k*P)}
 const at=(plan,t)=>plan.find(x=>t>=x[0]&&t<x[1])||plan[plan.length-1];
 // Players skate to the bench to change, and the bench is far away in the 2nd period (the long change), so shifts run longer then.
 function shiftPlan(end,P){P=P||cfg().plen*60;const plan=(n,w,len)=>{const out=[];let t=0,last=-1;while(t<end){const ids=[...Array(n).keys()].filter(i=>i!==last),u=weighted(ids,ids.map(i=>w[i])),lng=t>=P&&t<2*P?1.15:1,d=Math.round((len[0]+rnd(len[1]))*lng);out.push([t,Math.min(end,t+d),u]);t+=d;last=u}return out};
- return{f:plan(4,[.35,.28,.22,.15],[35,20]),d:plan(3,[.42,.36,.22],[45,25])}}
+ return{f:plan(4,[.41,.29,.2,.1],[35,20]),d:plan(3,[.42,.36,.22],[45,25])}}
 // Goals in the fast sim lean a little toward the 2nd period, when tired players are caught on the long change.
 function goalTime(reg){const P=reg/3,k=weighted([0,1,2],[1,1.15,1]);return Math.max(1,Math.min(reg-2,Math.round(k*P+1+Math.random()*(P-2))))}
 // Where the puck beat the goalie, from the shooter's view. u: -1 left post to 1 right post, v: 0 ice to 1 crossbar.
@@ -2837,7 +2841,7 @@ function record(h,a,res,count,label,keep){const[x,y,ot,gh,ga]=res,info=Object.as
   own.slice(0,shg).forEach(q=>ev.push({t:q.t+3+rnd(q.end-q.t-8),side:si,type:"goal",sh:true}));n-=shg;
   for(let k=0;k<n;k++){let t=goalTime(reg);for(let i=0;i<20&&inPen(t);i++)t=goalTime(reg);if(pull&&t>=pull.t)t=Math.max(1,pull.t-1-rnd(240));ev.push({t,side:si,type:"goal"})}
   if(otWin===si)ev.push({t:end,side:si,type:"goal"})});
- sides.forEach((sd,si)=>{const n=Math.round((21+rnd(16))*scale*(end/reg)*Math.sqrt(info.lf||1)*(info.shotK||1));for(let k=0;k<n;k++)ev.push({t:1+rnd(Math.max(2,end-2)),side:si,type:"shot"})});
+ sides.forEach((sd,si)=>{const n=Math.round((18+rnd(16))*scale*(end/reg)*Math.sqrt(info.lf||1)*(info.shotK||1));for(let k=0;k<n;k++)ev.push({t:1+rnd(Math.max(2,end-2)),side:si,type:"shot"})});
  if(pull)for(let i=ev.length-1;i>=0;i--){const e=ev[i];if(e.type==="shot"&&e.side!==pull.side&&e.t>=pull.t&&e.t<reg)ev.splice(i,1)}
  if(pull&&pull.t<reg){const n=poisson((reg-pull.t)/EA_FAST);for(let k=0;k<n;k++)ev.push({t:Math.min(reg-1,pull.t+1+rnd(Math.max(1,reg-pull.t-1))),side:pull.side,type:"shot"})}
  ev.sort((p,q)=>p.t-q.t||(p.type==="goal")-(q.type==="goal"));
@@ -2848,16 +2852,16 @@ function record(h,a,res,count,label,keep){const[x,y,ot,gh,ga]=res,info=Object.as
   const kr=Math.random(),tipP=(goal?.12:.05)*(e.pp?1.3:1),otP=(goal?.2:.13)*(e.pp?1.5:1);let from=null,type;
   if(kr<tipP&&us.length>2){e.shooter=weighted(us,us.map(p=>(p.pos==="D"?.15:1)*(tipScore(p)/70)**4*(.6+.8*tn(p,"drive"))));
    const pt=us.filter(p=>p!==e.shooter);from=weighted(pt,pt.map(p=>(p.pos==="D"?1.4:.6)*(slapScore(p)/70)**2));type="Tip-in"}
-  else if(kr<tipP+otP){e.shooter=weighted(us,us.map(p=>(p.pos==="D"?.7:1)*(slapScore(p)/70)**(goal?4:2)*(.6+.8*tn(p,"shoot"))));type="One-timer"}
+  else if(kr<tipP+otP){e.shooter=weighted(us,us.map(p=>(p.pos==="D"?(goal?.42:.7):1)*(slapScore(p)/70)**(goal?5.6:2)*(.6+.8*tn(p,"shoot"))));type="One-timer"}
   // Shoot-first players take more of the shots; a D who joins the rush shoots more than one who stays home.
-  else{const oti=sides[1-e.side].ti;e.shooter=weighted(us,us.map(p=>(1+1.5*revK(p,oti))*(p.pos==="D"?.4*(.6+.8*tn(p,"rush")):1)*(shotScore(p)/70)**(goal?4:2)*(goal?.65+.7*tn(p,"shoot"):.5+tn(p,"shoot"))*(goal?.8+.4*tn(p,"drive"):1)));
+  else{const oti=sides[1-e.side].ti;e.shooter=weighted(us,us.map(p=>(1+1.5*revK(p,oti))*(p.pos==="D"?(goal?.24:.42)*(.6+.8*tn(p,"rush")):1)*(shotScore(p)/70)**(goal?5.6:2)*(goal?.65+.7*tn(p,"shoot"):.5+tn(p,"shoot"))*(goal?.8+.4*tn(p,"drive"):1)));
    type=pickShot(e.shooter,e.shooter.pos==="D"?45+rnd(20):10+rnd(40))}
   e.shot={type,mph:type==="Tip-in"?Math.round(shotMph(from,"Slapshot")*.8):shotMph(e.shooter,type)};
   // Fast forwards occasionally get loose for a breakaway (more often if they like to carry it and cheat up ice).
   if(!from&&type!=="One-timer"&&e.shooter.pos!=="D"&&!e.pp&&!e.ot&&Math.random()<(goal?.05:.012)*Math.max(.3,(e.shooter.r.spd-55)/25)*(.6+.5*tn(e.shooter,"carry")+.4*(1-tn(e.shooter,"bc")))){e.kind="breakaway";e.shot={type:"Wrist shot",mph:shotMph(e.shooter,"Wrist shot")}}
-  if(goal){let pool=us.filter(p=>p!==e.shooter&&p!==from);const num=from?(Math.random()<.45?0:1):Math.random()<.08?0:Math.random()<.3?1:2;e.helpers=from?[from]:[];
+  if(goal){let pool=us.filter(p=>p!==e.shooter&&p!==from);const num=from?(Math.random()<.28?0:1):Math.random()<.05?0:Math.random()<.24?1:2;e.helpers=from?[from]:[];
    // Pass-first players pick up more of the assists.
-   for(let j=0;j<num;j++){const q2=weighted(pool,pool.map(p=>(p.pos==="D"?.7:1)*(playScore(p)/70)**4*(1.35-.7*tn(p,"shoot"))));e.helpers.push(q2);pool=pool.filter(p=>p!==q2)}
+   for(let j=0;j<num;j++){const q2=weighted(pool,pool.map(p=>(p.pos==="D"?.7:1)*(playScore(p)/70)**6.2*(1.35-.7*tn(p,"shoot"))));e.helpers.push(q2);pool=pool.filter(p=>p!==q2)}
    e.spot=netSpot(e.shooter,e.goalie);tally.set(e.shooter,(tally.get(e.shooter)||0)+1);e.n=tally.get(e.shooter)}});
  if(count)rollInjuries(sides);
  return tallyGame({sides,ev,pens,so,x,y,ot,P,reg,po:info.po,G,fights:info.fights||[]},count,label)}
@@ -5595,7 +5599,7 @@ function tipIn(d,o,si,q,mph){const L=LV.L,pk=LV.pk,s=sgn(si,LV.per),g=L.sides[1-
  if(Math.random()<Math.max(.2,.45-(ts-70)/160)){LV.stat.misses++;LV.fly={kind:"miss",side:si,shooter:o.p,fx:pk.x,fy:pk.y,via,tx:s*93,ty:(Math.random()<.5?-1:1)*(3+Math.random()*7),left:.4,dur:.4};
   feed(`${elapsed(LV.t,L.P)} · ${o.p.name} tips ${d.p.name}'s shot wide`);return}
  const[fx,fy]=Fr(si,o.x,o.y),r=Math.hypot(89-fx,fy),xg=(.5*Math.exp(-r/12)+.018);
- const pg=Math.max(.01,Math.min(.6,1.3*xg*GOALK*(ts/75)**2*(78/(g.ovr*(.86+.14*Math.min(1,enOf(g)/60))))**2.5*L.lf*(q.pp?1.6:1)*(1.15-.3*tn(g,"screen")))),goal=Math.random()<pg;
+ const pg=Math.max(.01,Math.min(.6,1.3*T102.tip*xg*GOALK*(ts/75)**2*(78/(g.ovr*(.86+.14*Math.min(1,enOf(g)/60))))**2.5*L.lf*(q.pp?1.6:1)*(1.15-.3*tn(g,"screen")))),goal=Math.random()<pg;
  const act=L.pens.filter(p=>LV.t>=p.t&&LV.t<p.end),pp=act.some(p=>p.side!==si)&&!act.some(p=>p.side===si),sh=act.some(p=>p.side===si)&&!act.some(p=>p.side!==si);
  gTire(g,1.8);touch(d);touch(o); // the point man gets the first assist
  const e={t:LV.t,side:si,type:goal?"goal":"shot",shooter:o.p,goalie:g,on:[skOn(0).map(x=>x.p),skOn(1).map(x=>x.p)],pp,sh,ot:L.ot,shot:{type:"Tip-in",mph:tmph},tipFrom:d.p,ea:LV.pulled[si]};
@@ -10147,7 +10151,7 @@ function pxRink(C,S){const vert=C.m==="vert",s=C.s,k=C.k,K0=S.kit[0],K1=S.kit[1]
 function pxArena(g,C,W,H){PX.u=1;const S=pxSrc(),R=pxRink(C,S),F=pxFans([S.kit[0].col,BVW(S.kit[0].ring)?"#e8edf4":S.kit[0].ring],[S.kit[1].col]),up=S.up?1:0,now=performance.now(),fr=up?(now/190|0)%2:(now/900|0)%2;const im=S.logo&&S.logo.complete?1:0,sig=[PX.e,PX.f,W,H,up,fr,R.width,PX.rk2,im].join();if(g._sig===sig&&g._r===R)return;g._sig=sig;g._r=R;g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
  const t=PXT,ox=((PX.e%t.w)+t.w)%t.w-t.w,oy=((PX.f%t.h)+t.h)%t.h-t.h;for(let y=oy;y<H;y+=t.h)for(let x=ox;x<W;x+=t.w){if(x+t.w<=0||y+t.h<=0)continue;const cy=y+t.h/2;g.drawImage(F.t[cy>PX.f?1:0][up][fr],x,y)}
  g.drawImage(R,PX.e-R.width/2,PX.f-R.height/2);bvLogo(g)}
-bvLogo=function(g){const im=pxSrc().logo;if(!(im&&im.complete&&im.naturalWidth))return;const k=PX.k,w=Math.round(17*k),key=w;if(PX.lgOf!==im||PX.lgK!==key){try{const q=im.naturalHeight/im.naturalWidth||1,h=Math.round(w*q),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});if(im._px)x.drawImage(im._px(w),0,0);else{x.imageSmoothingEnabled=false;x.drawImage(im,0,0,w,h)}const D=x.getImageData(0,0,w,h),a=D.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>120?255:0;for(let j=0;j<3;j++){const v=a[i+j]*.55+[238,246,252][j]*.45;a[i+j]=Math.round(v/20)*20}}x.putImageData(D,0,0);PX.lg=c;PX.lgOf=im;PX.lgK=key}catch(e){return}}
+bvLogo=function(g){const im=pxSrc().logo;if(!(im&&im.complete&&im.naturalWidth))return;const k=PX.k,w=Math.round(17*k),key=w;if(PX.lgOf!==im||PX.lgK!==key){try{const q=im.naturalHeight/im.naturalWidth||1,h=Math.round(w*q),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});if(im._px)x.drawImage(im._px(w),0,0);else{x.imageSmoothingEnabled=false;x.drawImage(im,0,0,w,h)}const D=x.getImageData(0,0,w,h),a=D.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>120?255:0;for(let j=0;j<3;j++){const v=a[i+j]*.76+[238,246,252][j]*.24;a[i+j]=Math.round(v/20)*20}}x.putImageData(D,0,0);PX.lg=c;PX.lgOf=im;PX.lgK=key}catch(e){return}}
  const c=PX.lg;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(c,PX.e-(c.width>>1),PX.f-(c.height>>1));g.restore()};
 // The bench: everyone waiting, shoulder to shoulder; whoever is about to hop on stands taller with a marker over him.
 bvBench=function(g){const g3=g3Init()&&!G3.lost;if(!g3)return;const L=LV.L,s=BV.cam.s,vert=BV.cam.m==="vert",k=BV.cam.k,h=-Math.PI/2,W=BV.W,H=BV.H,M=g.getTransform();
@@ -14424,15 +14428,31 @@ ccScene=function(o,done){if(CCS.on)CCS.on.end(true);const box=el("div","");box.i
 // ================= v101: little pictures in the text become 16-bit too =================
 // every emoji on the pages is redrawn small and scaled up; the character stays underneath, so labels and screen readers don't change
 {const RX=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:[\u{1F3FB}-\u{1F3FF}]|\u200D(?:\p{Extended_Pictographic})\uFE0F?)*|\p{Regional_Indicator}{2}/gu,HAS=/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u,M=new Map(),SK="SCRIPT,STYLE,OPTION,SELECT,TEXTAREA,INPUT,CANVAS,TITLE,.pxe,svg";
- const art=e=>{if(M.has(e))return M.get(e);let u="";try{const Z=16,c=document.createElement("canvas");c.width=c.height=Z;const g=c.getContext("2d",{willReadFrequently:true});g.font='13px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign="center";g.textBaseline="middle";g.fillStyle="#e8f0ff";g.fillText(e,Z/2,Z/2+1);const d=g.getImageData(0,0,Z,Z),a=d.data;let n=0;for(let i=0;i<a.length;i+=4){if(a[i+3]>105){a[i+3]=255;n++;for(let k=0;k<3;k++)a[i+k]=Math.min(255,Math.round(a[i+k]/28)*28)}else a[i+3]=0}if(n>12){g.putImageData(d,0,0);u=c.toDataURL()}}catch(x){}M.set(e,u);return u};
+ const art=e=>{if(M.has(e))return M.get(e);let u="";try{const Z=16,c=document.createElement("canvas");c.width=c.height=Z;const g=c.getContext("2d",{willReadFrequently:true});g.font='13px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign="center";g.textBaseline="middle";g.fillStyle="#e8f0ff";g.fillText(e,Z/2,Z/2+1);const d=g.getImageData(0,0,Z,Z),a=d.data;let n=0;for(let i=0;i<a.length;i+=4){if(a[i+3]>105){a[i+3]=255;n++;for(let k=0;k<3;k++)a[i+k]=Math.min(255,Math.round(a[i+k]/28)*28)}else a[i+3]=0}if(n>12){let lu=0;for(let i=0;i<a.length;i+=4)if(a[i+3])lu+=a[i]*.3+a[i+1]*.59+a[i+2]*.11;if(lu/n<88){const q=(x,y)=>x>=0&&y>=0&&x<Z&&y<Z&&a[(y*Z+x)*4+3]===255&&!E.has(y*Z+x),E=new Set();for(let y=0;y<Z;y++)for(let x=0;x<Z;x++)if(!a[(y*Z+x)*4+3]&&(q(x-1,y)||q(x+1,y)||q(x,y-1)||q(x,y+1))){E.add(y*Z+x);const i=(y*Z+x)*4;a[i]=195;a[i+1]=208;a[i+2]=238;a[i+3]=255}}g.putImageData(d,0,0);u=c.toDataURL()}}catch(x){}M.set(e,u);return u};
  const text=t=>{const s=t.nodeValue;if(!s||!HAS.test(s))return;const p=t.parentElement;if(!p||p.closest(SK))return;const f=document.createDocumentFragment();let k=0,n=0;for(const m of s.matchAll(RX)){const u=art(m[0]);if(!u)continue;if(m.index>k)f.append(s.slice(k,m.index));const i=document.createElement("i");i.className="pxe";i.style.backgroundImage=`url(${u})`;i.textContent=m[0];f.append(i);k=m.index+m[0].length;n++}if(!n)return;if(k<s.length)f.append(s.slice(k));t.replaceWith(f)};
  const walk=e=>{if(e.nodeType===3)return text(e);if(e.nodeType!==1||!HAS.test(e.textContent)||e.closest(SK))return;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),L=[];let t;while(t=w.nextNode())L.push(t);L.forEach(text)};
  const go=()=>{try{walk(document.body);new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.isConnected&&!(n.nodeType===1&&n.className==="pxe"))walk(n)}).observe(document.body,{childList:true,subtree:true})}catch(e){console.warn(e)}};if(document.body)go();else addEventListener("DOMContentLoaded",go)}
 
+// ================= v102: goals come from where they do in the NHL =================
+// measured against real team averages: power plays about one in five, one goal in seven from a defenseman, tips about one in seven, slapshots that beat goalies through traffic
+const T102={tip:.56,ev:1.16,opp:.88,pp:1.5,ppr:1.55,far:[.74,.76,.72,.64],bh:.16,all:.95};
+{SH94.e=[1.12,1.10,1.0,.84,.78,.74,T102.far[0],T102.far[2],T102.far[3]];SH94.all=1.06*T102.all}
+// a man up: the goalie moves more and sees less, so clean looks are worth more; and shots from the point find screens
+{const E0=sxEdge;sxEdge=function(d,si,g){let e=E0(d,si,g);try{const L=LV.L,a=L.pens.filter(p=>LV.t>=p.t&&LV.t<p.end),us=a.filter(p=>p.side===si).length,th=a.filter(p=>p.side!==si).length;e*=T102.ev;if(L.pc&&!P2.on&&pcLive()&&si!==PC.si)e*=T102.opp;if(th>us)e*=T102.pp}catch(x){}return e}}
+// in tight and moving across, the backhand comes out
+{const W0=sxWind;sxWind=function(d,si,q){const fresh=!d.wu,r=W0(d,si,q),w=d.wu;if(fresh&&w&&!w.oneT&&q.r<22&&(w.type==="Wrist shot"||w.type==="Snapshot")){const s=sgn(si,LV.per),R=d.p&&d.p.hand!=="L",off=(d.y*s>0)===R;if(Math.random()<T102.bh*(off?1.7:.6))w.type="Backhand"}return r}}
+// and it shoots more: a power play in the NHL gets about 50 shots per 60 minutes, against about 30 at even strength
+{const Q0=shotLook;shotLook=function(d,si){const q=Q0(d,si);if(q&&!q.en&&q.pp&&aiOn())q.rate*=T102.ppr*(q.r<34&&q.open?1.25:1);return q}}
+// after a whistle the camera starts its pan gently instead of whipping to the dot
+{const B0=bvCamera;let L=null,x=0,y=0,v=0;bvCamera=function(real,spd,W,H,snap){const r=B0.apply(this,arguments),C=BV.cam;try{if(!C||C.m==="ice"||real<=0)return r;const same=L===C&&!snap,dx=C.vx-x,dy=C.vy-y,d=Math.hypot(dx,dy);if(same&&LV.face&&!LV.goal&&!LV.replay&&feetOK102()){const m=v+real*real*150;if(d>m&&d>1e-6){const q=m/d,ex=dx*(1-q),ey=dy*(1-q);C.vx-=ex;C.vy-=ey;C.x-=ex;C.y-=ey;v=m}else v=d}else v=same?d:0;L=C;x=C.vx;y=C.vy}catch(e){}return r}}
+function feetOK102(){return bvFeet()<200}
+// long line-ups after a whistle hurry along
+{const B0=bcSpeed;bcSpeed=function(){const v=B0();return LV&&LV.face&&!LV.face.m&&LV.face.w>3&&v>1&&v<4&&!LV.replay&&!LV.headless&&pcLive()&&!P2.on?Math.max(v,Math.min(3.6,v+(LV.face.w-3)*.35)):v}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v101 (951fcdffa9)";
+window.GAME_BUILD="v102 (823e2520ca)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
