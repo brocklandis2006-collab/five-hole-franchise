@@ -2129,6 +2129,10 @@ header #rec{display:flex;align-items:center;gap:10px}.hd-t{display:grid;gap:1px;
 .cd-lv:has(~.cd-nu){top:calc(20px*var(--u))}#ccs.v101 .cs-c:not(.up) .pf-bk.pf-o{box-shadow:0 0 0 4px #fff,0 0 0 8px #e05ad8,0 0 0 12px #47b0ff!important}#ccs.v101 .cs-c:not(.up) .pf-bk.pf-x{box-shadow:0 0 0 4px #e88af0,0 0 0 8px #5a2cc8!important}
 /* ================= v107: Card Club settings ================= */
 .cc-d .cx-r{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.cx-r button,.cx-c button{margin:0}.cx-c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.cx-c label{display:grid;gap:6px}.cx-c small{color:#b3c2de}.cc-d .cx-c input{font:400 26px/1 var(--px)!important;min-height:48px;background:#0b1020;border:2px solid #3a4a78;border-radius:0;color:#fff;padding:6px 12px;margin:0;width:100%;box-sizing:border-box}.cx-c>button{min-height:48px}.cx-q{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.cc-d .cx-say{min-height:1.4em;margin:10px 0 0;text-align:left}
+
+/* ================= v109: trade-up picker ================= */
+.tx-g{grid-template-columns:repeat(auto-fill,96px)!important;gap:12px!important;max-height:52vh;overflow:auto;padding:8px 4px}.tx-g .cd{--u:.8}.tx-g .cd.tx-on{outline:4px solid var(--gold);outline-offset:1px}.tx-g .cd.tx-on::after{content:"✓";position:absolute;right:-5px;bottom:-5px;z-index:4;font:400 20px/1 var(--px);background:var(--gold);color:#141c33;padding:2px 6px 1px;box-shadow:0 0 0 2px #0b1020}.cc-d .tx-s{min-height:1.4em;margin:10px 0 0}
+@media(max-height:500px){.tx-g{max-height:44vh}}
 </style>
 </head>
 <body>
@@ -13930,11 +13934,11 @@ const CC_UPN={b:5,s:5,g:10,e:10};
 Object.assign(CC_PK,{up:{n:"Trade-up",c:0,col:["#1f8a9e","#ffe27a","#0c3f4a"],d:""}});
 const ccSpares=r=>Object.keys(CC.d.own).filter(id=>ccC(id).r===r).reduce((a,id)=>a+ccSpare(id),0);
 function ccTradeUp(r){const D=CC.d,i=CC_O.indexOf(r);if(i>3||ccSpares(r)<CC_UPN[r])return;const L=Object.keys(D.own).filter(id=>ccC(id).r===r&&ccSpare(id)).sort((a,b)=>ccSpare(b)-ccSpare(a)||ccOvr(ccC(a))-ccOvr(ccC(b)));let n=CC_UPN[r];while(n)for(const id of L){if(!n)break;if(ccSpare(id)){D.own[id].n--;n--}}const c=ccDraw(CC_O[i+1],null,null),nu=ccGain(c.id);ccSave(true);ccScene({k:"up",cards:[{id:c.id,nu}]},()=>ccShow())}
-{const P0=ccPacks;ccPacks=function(){const out=P0();out.push(ccSec("Trade up",el("p","aw-line","Spare cards of one kind become one card of the next. You always keep one of each."),el("div","tu-l",...CC_O.slice(0,4).map((r,i)=>{const n=ccSpares(r),b=ccB("Trade up",n>=CC_UPN[r]?"primary":"",()=>ccTradeUp(r),n<CC_UPN[r]);return el("div","tu-r",el("i","tu-c rr-"+r,String(CC_UPN[r])),el("b","","›"),el("i","tu-c rr-"+CC_O[i+1],"1"),el("div","",el("b","",`${CC_R[r].n} to ${CC_R[CC_O[i+1]].n.toLowerCase()}`),el("small","",`${n} spare${n===1?"":"s"}`)),b)}))));return out}}
+{const P0=ccPacks;ccPacks=function(){const out=P0();out.push(ccSec("Trade up",el("p","aw-line","Turn cards that aren't in your lineup into one card of the next kind. You pick which ones go. Use a foil and you're sure to get a foil at least as rare."),el("div","tu-l",...CC_O.slice(0,4).map((r,i)=>{const n=tuUnits(r).length,b=ccB("Trade up",n>=CC_UPN[r]?"primary":"",()=>ccTradeUp(r),n<CC_UPN[r]);return el("div","tu-r",el("i","tu-c rr-"+r,String(CC_UPN[r])),el("b","","›"),el("i","tu-c rr-"+CC_O[i+1],"1"),el("div","",el("b","",`${CC_R[r].n} to ${CC_R[CC_O[i+1]].n.toLowerCase()}`),el("small","",`${n} card${n===1?"":"s"} outside your lineup`)),b)}))));return out}}
 CC_TABS[1][2]=()=>ccPacks();
 CC_TABS.splice(1,0,["ladder","Ladder",()=>ccLadder()]);CC_TABS.push(["goals","Challenges",()=>ccGoals()],["sets","Binder",()=>ccSets()]);
 {const D0=ccDots;ccDots=()=>{const o=D0();o.sets=CC_SETS.filter(ccSetDue).length+bkDue().length;return o}}
-CC_HOWX.push(["Climb","The ladder has six rungs of clubs, each one stronger than the last. Bosses hand out packs, and the last one hands out the rarest card there is."],["Finish sets","Collect a club, a country or a style for coins and packs. Collect it in the Binder."],["Use your spares","Sell them, trade them up for something better, or train a favorite. A bronze card can go up 12 points, so your first line can stay together."]);
+CC_HOWX.push(["Climb","The ladder has six rungs of clubs, each one stronger than the last. Bosses hand out packs, and the last one hands out the rarest card there is."],["Finish sets","Collect a club, a country or a style for coins and packs. Collect it in the Binder."],["Use your spares","Sell them or train a favorite. Any card outside your lineup can be traded up, and a foil always brings back a foil. A bronze card can go up 12 points, so your first line can stay together."]);
 
 // ================= v97: draft mode, cards from your own leagues, trading and playing with friends =================
 // ---------- draft mode: a team from scratch, four games, one loss and it's over ----------
@@ -14712,10 +14716,28 @@ function ccSetts(){const D=CC.d;if(!D)return;const box=el("div","cx-c"),say=el("
  CC.key?edit():lock();
  const dl=ccDlg("Card Club settings",el("h4","","Your club"),el("div","cx-r",ccB("Name and crest","",()=>{dl.close();ccIdent()}),ccB("Back up or restore","",()=>{dl.close();ccBackup()})),el("h4","","Codes"),box,say,el("div","p2-btns",ccB("Close","",()=>dl.close())))}
 
+// ================= v109: trade up any card that isn't in the lineup; a foil in means a foil out =================
+// every copy you could give up: all of them, except the one a player in your lineup is wearing
+function tuUnits(r){const D=CC.d,out=[];for(const id in D.own){const c=ccC(id);if(!c||c.r!==r)continue;const o=D.own[id],w=pfOn(id),fx=o.fx||{};let base=pfBase(id),keep=null;if(D.line&&D.line.includes(id)){if(w)keep=w;else if(base)base--;else{const f=[...PF].reverse().find(f=>(fx[f.k]||[]).length);if(f)keep={k:f.k,s:fx[f.k][0]}}}
+  const dup=o.n>1||keep;for(let i=0;i<base;i++)out.push({id,k:null,dup:i>0||dup,o:ccO(id,ccTr(id))});PF.forEach(f=>{let kept=false;(fx[f.k]||[]).forEach(s=>{if(keep&&!kept&&keep.k===f.k&&keep.s===s){kept=true;return}out.push({id,k:f.k,s,dup,o:ccO(id,ccTr(id))})})})}
+ return out.sort((a,b)=>(a.k?1+pfX(a.k):0)-(b.k?1+pfX(b.k):0)||(b.dup?1:0)-(a.dup?1:0)||a.o-b.o||(a.id<b.id?-1:1))}
+function tuTake(u){const D=CC.d,o=D.own[u.id];if(!o)return;if(u.k){const L=(o.fx||{})[u.k]||[],i=L.indexOf(u.s);if(i<0)return;L.splice(i,1);if(!L.length)delete o.fx[u.k];if(!pfN(o)){delete o.fx;delete o.fw}else if(o.fw&&!o.fx[o.fw])o.fw=[...PF].reverse().find(f=>o.fx[f.k]).k}o.n--;if(o.n<1)delete D.own[u.id]}
+// at least as rare as the best foil that went in, sometimes a step better
+function tuFoil(best){let i=pfX(best);while(i<4&&Math.random()<(i===3?.03:.12))i++;return PF[i].k}
+function tuGo(r,sel){const i=CC_O.indexOf(r),nx=CC_O[i+1],b=sel.filter(u=>u.k).sort((x,y)=>pfX(y.k)-pfX(x.k))[0];sel.forEach(tuTake);let c=ccDraw(nx,null,null),fx=null;if(b){const k=tuFoil(b.k),ok=x=>pfSer(x.id,k)>=0;for(let g=0;g<40&&!ok(c);g++)c=ccDraw(nx,null,null);if(!ok(c))c=CC_BYR[nx].find(ok)||c;const nu=ccGain(c.id);fx=pfGive(c.id,k);ccSave(true);return ccScene({k:"up",cards:[{id:c.id,nu,fx}]},()=>ccShow())}
+ const nu=ccGain(c.id);ccSave(true);ccScene({k:"up",cards:[{id:c.id,nu,fx}]},()=>ccShow())}
+ccTradeUp=function(r){const i=CC_O.indexOf(r),N=CC_UPN[r];if(i<0||i>3)return;const U=tuUnits(r);if(U.length<N)return ccSfx("no");const sel=new Set(),st={f:"all",n:60},nx=CC_R[CC_O[i+1]].n.toLowerCase(),grid=el("div","cc-grid tx-g"),more=el("p","cc-more"),say=el("p","aw-line tx-s"),bar=el("div","p2-btns tx-b"),seg=el("div","bv-seg se-t");say.setAttribute("role","status");
+ const info=()=>{const S=[...sel],b=S.filter(u=>u.k).sort((x,y)=>pfX(y.k)-pfX(x.k))[0],gone=new Set(),cnt={};S.forEach(u=>cnt[u.id]=(cnt[u.id]||0)+1);for(const id in cnt)if(CC.d.own[id]&&cnt[id]>=CC.d.own[id].n)gone.add(id);const tr=[...gone].filter(id=>ccTr(id)>0).length;
+  say.textContent=`${S.length} of ${N} picked.`+(b?` You'll get a ${nx} foil, ${b.k==="o"?"Black Ice":pfI[b.k].n+" or better"}.`:"")+(gone.size?` ${gone.size} ${gone.size===1?"is your last copy":"are your last copies"}${tr?`, ${tr} of them trained`:""}.`:"");go.disabled=S.length!==N;go.classList.toggle("primary",S.length===N)};
+ const draw=()=>{const L=U.filter(u=>st.f==="all"||(st.f==="dup"?u.dup&&!u.k:u.k));seg.replaceChildren(...[["all","All"],["dup","Doubles"],["foil","Foils"]].map(([k,n])=>ccB(n,st.f===k?"on":"",()=>{st.f=k;st.n=60;draw()})));grid.replaceChildren(...L.slice(0,st.n).map(u=>{const fx=u.k?{k:u.k,s:u.s}:null,x=ccCard(u.id,{n:false,lv:ccTr(u.id)+pfPt(fx),fx,on:()=>{if(sel.has(u))sel.delete(u);else{if(sel.size>=N)return ccSfx("no");sel.add(u)}ccSfx("click");x.classList.toggle("tx-on",sel.has(u));x.setAttribute("aria-pressed",String(sel.has(u)));info()}});x.classList.toggle("tx-on",sel.has(u));x.setAttribute("aria-pressed",String(sel.has(u)));return x}));if(!L.length)grid.append(el("p","aw-line","None of these outside your lineup."));more.replaceChildren(L.length>st.n?ccB(`Show ${Math.min(60,L.length-st.n)} more`,"",()=>{st.n+=60;draw()}):"")};
+ const go=ccB("Trade up","",()=>{if(sel.size!==N)return;const S=[...sel];sel.clear();dl.close();tuGo(r,S)},true);
+ bar.append(ccB("Close","",()=>dl.close()),ccB("Pick for me","",()=>{sel.clear();U.filter(u=>!u.k).concat(U.filter(u=>u.k)).slice(0,N).forEach(u=>sel.add(u));draw();info()}),go);
+ const dl=ccDlg(`Trade ${N} ${CC_R[r].n.toLowerCase()} for 1 ${nx}`,el("p","aw-line","Pick any cards that aren't in your lineup. Put in a foil and a foil comes out, at least as rare as your best one."),seg,grid,more,say,bar);dl.classList.add("wide");draw();info()};
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v108 (a5dd2c990e)";
+window.GAME_BUILD="v109 (bca34762f7)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
