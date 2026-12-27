@@ -9796,7 +9796,7 @@ function g3Skater(v,p,K,o){const Q=g3Kit(K),P=[],fh=p.hand==="R"?-1:1,sp=v.sp||0
  const q=1.28/1.16;let bx=(v.bl+.12)*q+G3.bk,by=v.bs*1.6*q,bz=.1;if(w>0){bx-=4.7*w;by+=fh*1.7*w;bz+=5.4*w*w}if(v.sw>0){const f=v.sw/.28;bx+=.9*Math.sin(f*3.14);by-=fh*1.7*(1-f);bz+=1.7*Math.sin((1-f)*2.6)}bx+=1.9*rc;const top=[ch[0]+.72-.35*w,ch[1]-fh*(.42-.7*w),ch[2]-.72+.75*w];let bl=[bx,by,bz],low=null;
  if(cel&&ct){const n=performance.now()/1000,pu=.5+.5*Math.sin(n*11);if(ct===4){const T2=[ch[0]+1.05,ch[1]-fh*.85,ch[2]+.15];for(let i=0;i<3;i++)top[i]+=(T2[i]-top[i])*cel;bl=g3V.mix(bl,[T2[0]+.3,T2[1]-fh*.9,.3],cel)}else{const T2=[ch[0]+.1,ch[1]-fh*1.55,ch[2]-.35+(ct===3?1.7:0)];for(let i=0;i<3;i++)top[i]+=(T2[i]-top[i])*cel;bl=g3V.mix(bl,[T2[0]-.6,T2[1]-fh*2.7,T2[2]+(ct===3?2.2:-1.2)],cel)}o._lw=ct===4?[ch[0]+1.05,ch[1]+fh*.85,ch[2]+.15]:[ch[0]+.75-.25*pu,ch[1]+fh*.75,ch[2]+(ct===3?1.75:.15)+1.15*pu]}
  if(cel&&!ct){const a=Math.sin(performance.now()/110+v.x)*.18,T2=[ch[0]+.25,ch[1]-fh*.75,ch[2]+1.55+a];for(let i=0;i<3;i++)top[i]+=(T2[i]-top[i])*cel;bl=g3V.mix(bl,[T2[0]+.6,T2[1]-fh*1.5,T2[2]+3.2],cel)}
- {const d=g3V.sub(bl,top),l=g3V.len(d)||1,m=4.4;if(l>5.2&&cel<.5){const k=1-m/l;top[0]+=d[0]*k*.8;top[1]+=d[1]*k*.8;top[2]+=d[2]*k*.35}}low=g3V.mix(g3V.mix(top,bl,.34),ct?o._lw:[ch[0]+.3,ch[1]+fh*.9,ch[2]+1.6],cel);
+ {const d=g3V.sub(bl,top),l=g3V.len(d)||1,m=4.4;if(l>5.2&&cel<.5){const k=1-m/l;top[0]+=d[0]*k*.8;top[1]+=d[1]*k*.8;top[2]+=d[2]*k*.35}}low=g3V.mix(g3V.mix(top,bl,.34),cel&&ct&&o._lw?o._lw:[ch[0]+.3,ch[1]+fh*.9,ch[2]+1.6],cel);
  const butt=g3V.add(top,g3V.sub(top,bl),.09);add(butt,bl,.075,.07,G3C.stick,{c1:G3C.stickD,s:[-.2,.12,.3,.62],c2:G3C.stickD,no:0});{const a=Math.atan2(bl[1]-top[1],bl[0]-top[0])+fh*.25;add(bl,[bl[0]+.72*Math.cos(a),bl[1]+.72*Math.sin(a),bl[2]+(w>.5?.2:.02)],.12,.1,G3C.tape,{e:[.5,1.25]})}
  for(const[e,h]of[[-fh,top],[fh,low]]){const s=S(e),el=g3Ik(s,h,1.12,1.08,[-.35,e*.9,-.55]);add(s,el,.38,.3,Q.jer,{c1:Q.tr,s:[.62,.86,9,9]});add(el,h,.3,.22,Q.jer,{c1:Q.tr,s:[.28,.42,.46,.54],c2:Q.tr2});add(g3V.mix(el,h,.8),g3V.add(h,g3V.sub(h,el),.1),.27,.25,Q.glove,{m:1})}
  // head: face, then helmet with its visor
@@ -9918,7 +9918,7 @@ function bvVis(d,k,si,real,spd,pk,car){const p=d.p,X=d.x,Y=-d.y;let v=BV.vis.get
  const e=Math.min(1,real*(car?30:12)*m);v.bl=bvLerp(v.bl,l,e);v.bs=bvLerp(v.bs,ls,e);
  if(v.own&&!car&&(LV.fly||pk.pass))v.sw=.28;v.own=car;if(v.sw>0)v.sw-=real*m;return v}
 // Pose changes ease in and out: wind-ups, blocks, backing up, falls, celebrations.
-function bvEase(v,real,q){const E=v.E||(v.E={w:0,block:0,back:0,fall:0,cel:0,lift:0,poke:0,fo:0,sad:0}),k=(n,to,up,dn)=>{const x=+to||0,e=E[n],a=1-Math.exp(-real*(x>e?up:dn));E[n]=Math.abs(x-e)<.004?x:e+(x-e)*a;return E[n]};return{w:k("w",q.w,26,30),block:k("block",q.block?1:0,16,9),back:k("back",q.back?1:0,8,8),fall:k("fall",q.down?1:0,11,4.6),cel:k("cel",q.cel,7,7),fo:k("fo",q.fo?1:0,6,14),sad:k("sad",q.sad?1:0,3,6),ct:q.cel?(E.ct=q.ct||0):E.ct||0,hop:q.hop||0,spin:q.spin||0}}
+function bvEase(v,real,q){const E=v.E||(v.E={w:0,block:0,back:0,fall:0,cel:0,lift:0,poke:0,fo:0,sad:0}),k=(n,to,up,dn)=>{const x=+to||0,e=E[n],a=1-Math.exp(-real*(x>e?up:dn));E[n]=Math.abs(x-e)<.004?x:e+(x-e)*a;return E[n]};return{w:k("w",q.w,26,30),block:k("block",q.block?1:0,16,9),back:k("back",q.back?1:0,8,8),fall:k("fall",q.down?1:0,11,4.6),cel:k("cel",q.cel,7,7),fo:k("fo",q.fo?1:0,6,14),sad:k("sad",q.sad?1:0,3,6),ct:q.cel?(E.ct=q.ct||0):E.cel>0?E.ct||0:(E.ct=0),hop:q.hop||0,spin:q.spin||0}}
 function teamOf2(d){return LV.dots[0].includes(d)?0:1}
 
 // A skater from above: legs and skates, stick, sleeves and gloves, sweater with its stripes, shoulder pads, helmet and visor.
@@ -10980,7 +10980,7 @@ function uiTheme(m){m=m||"dark";for(const sh of document.styleSheets){let R;try{
 {const H=document.querySelector("header"),M=document.querySelector("main"),T=M&&M.querySelector(".toolbar"),b=el("button","ui-th","◐");b.type="button";b.id="themeB";b.title="Switch between dark and light menus";b.setAttribute("aria-label",b.title);b.onclick=()=>{const m=document.documentElement.classList.contains("lt")?"dark":"light";uiTheme(m);try{localStorage.setItem("hockey.theme",m)}catch(e){}};if(T)T.append(b);
  const mq=matchMedia("(min-width:1001px)"),put=()=>{if(!T)return;if(mq.matches){if(T.parentElement!==H)H.append(T)}else if(T.parentElement===H)M.prepend(T)};put();mq.addEventListener("change",put)}
 // One bad frame never stops a game: it's logged and the next frame carries on.
-{const L0=liveLoop;liveLoop=function(now,me){try{return L0(now,me)}catch(e){console.error("live",e);if(LV&&LV===me&&(LV.errs=(LV.errs||0)+1)<60)requestAnimationFrame(n=>liveLoop(n,me))}}}
+{const L0=liveLoop;liveLoop=function(now,me){try{return L0(now,me)}catch(e){if(LV&&LV===me){LV.errs=(LV.errs||0)+1;if(LV.errs<6)console.error("live",e);requestAnimationFrame(n=>liveLoop(n,me))}else console.error("live",e)}}}
 // "Sim playoff round" only shows once there are playoffs to sim.
 {const S=showCal;showCal=function(){const r=S.apply(this,arguments);try{const b=$("round"),s=league&&league.season;if(b&&s)b.classList.toggle("idle",!(s.po&&s.po.champ==null)&&!!(s.day<totalDays()))}catch(e){}return r}}
 {const L0=bvLayout;bvLayout=function(){const r=L0.apply(this,arguments);try{$("live").classList.toggle("bv-vert",/^(vert|ice)$/.test(bvMode()))}catch(e){}return r}}
@@ -14698,10 +14698,13 @@ function lean105(d,si,own){const R=LV.rd5&&LV.rd5[1-si];if(!T105.read||!R||R.n<5
 // the sharper reads count for both clubs; how much the other side cashes in still follows the difficulty you picked
 {const M={rookie:.68,semi:.78,pro:.96,allstar:.72,super:.55},E0=sxEdge;sxEdge=function(d,si,g){const e=E0(d,si,g);return LV.L.pc&&!P2.on&&pcLive()&&si!==PC.si?e*(M[aiKey("pcDiffSk")]||1):e}}
 
+// ================= v106: one bad pose never spoils the picture: that player is drawn standing instead =================
+{const S0=g3Skater;let n=0;g3Skater=function(v,p,K,o){try{return S0.apply(this,arguments)}catch(e){if(n++<3)console.error("skater pose",e);if(v)v.E=null;return S0(v,p,K,{})}}}
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v105 (f4688afebb)";
+window.GAME_BUILD="v106 (b5d0d2070c)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
