@@ -2133,6 +2133,10 @@ header #rec{display:flex;align-items:center;gap:10px}.hd-t{display:grid;gap:1px;
 /* ================= v109: trade-up picker ================= */
 .tx-g{grid-template-columns:repeat(auto-fill,96px)!important;gap:12px!important;max-height:52vh;overflow:auto;padding:8px 4px}.tx-g .cd{--u:.8}.tx-g .cd.tx-on{outline:4px solid var(--gold);outline-offset:1px}.tx-g .cd.tx-on::after{content:"✓";position:absolute;right:-5px;bottom:-5px;z-index:4;font:400 20px/1 var(--px);background:var(--gold);color:#141c33;padding:2px 6px 1px;box-shadow:0 0 0 2px #0b1020}.cc-d .tx-s{min-height:1.4em;margin:10px 0 0}
 @media(max-height:500px){.tx-g{max-height:44vh}}
+
+/* ================= v110: packs set aside, and opening them all ================= */
+#cc .oa-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#cc .oa-r button{padding:7px 6px;font-size:17px!important;min-height:38px}#cc .oa-a{margin:0 0 12px}
+.oa-g{max-height:56vh;overflow:auto;grid-template-columns:repeat(auto-fill,96px)!important;gap:12px!important;padding:10px 6px}.oa-g .cd{--u:.8}@media(max-height:500px){.oa-g{max-height:46vh}}
 </style>
 </head>
 <body>
@@ -13784,11 +13788,11 @@ function ccHome(){const D=CC.d,t=ccTeam(),S=D.st,cap=ccCap(),F=ccFoes(),out=[];
  if(D.rec.length)out.push(ccSec("Last games",el("div","cc-rec",...D.rec.slice(0,6).map(r=>el("div",r.w?"w":r.ot?"o":"l",el("b","",r.w?"W":r.ot?"OTL":"L"),ccClub(r.tid),el("span","",r.n),el("strong","",`${r.x}-${r.y}`))))));
  out.push(el("p","cc-foot",ccB("Settings","",()=>ccSetts()),ccB("How it works","",()=>ccHow())));return out}
 const CC_HOME=[];
-const ccShelf=()=>{const D=CC.d,G=new Map();D.packs.forEach((p,i)=>{const g=G.get(p.k)||{n:0,i,p};g.n++;G.set(p.k,g)});return el("div","cc-shelf",...[...G].map(([k,g])=>{const x=ccB("","cc-pb",()=>ccGo(g.i));x.append(ccPackEl(k),el("b","",CC_PK[k].n),g.n>1?el("em","","×"+g.n):"",el("small","",g.p.from||""));x.setAttribute("aria-label",`Open ${CC_PK[k].n}`);return x}))};
+const ccShelf=()=>{const D=CC.d,G=new Map();D.packs.forEach((p,i)=>{const g=G.get(p.k)||{n:0,i,p};g.n++;G.set(p.k,g)});return el("div","",ccAllBtn(),el("div","cc-shelf",...[...G].map(([k,g])=>{const x=ccB("","cc-pb",()=>ccGo(g.i));x.append(ccPackEl(k),el("b","",CC_PK[k].n),g.n>1?el("em","","×"+g.n):"",el("small","",g.p.from||""));x.setAttribute("aria-label",`Open ${CC_PK[k].n}`);return x})))};
 function ccGo(i){const o=ccOpenPack(i);if(o)ccScene(o,()=>ccShow())}
 function ccPacks(){const D=CC.d,out=[];if(D.packs.length)out.push(ccSec("Yours to open",ccShelf()));
  const pc=v=>v>=.995?"always":v>=.1?Math.round(v*100)+"%":(v*100).toFixed(v>=.01?1:2)+"%";
- out.push(ccSec("Pack store",el("div","cc-store",...Object.keys(CC_PK).filter(k=>CC_PK[k].c).map(k=>{const P=CC_PK[k],o=ccOdds(k),can=D.coins>=P.c,buy=ccB("",can?"primary":"",()=>{if(!ccBuy(k)){ccSfx("no");return ccToast(`You need ${(P.c-D.coins).toLocaleString("en-US")} more coins.`)}ccSfx("coin");ccGo(D.packs.length-1)});buy.append(ccMon(P.c));if(!can)buy.classList.add("off");return el("div","cc-pr",ccPackEl(k),el("div","",el("b","",P.n),el("p","",P.d),el("div","cc-odds",...CC_O.map((r,i)=>o[i]>0?el("span","od-"+r,el("i","",CC_R[r].n),el("b","",pc(o[i]))):"").filter(Boolean)),pfOddRow(k,pc),buy))})),
+ out.push(ccSec("Pack store",el("div","cc-store",...Object.keys(CC_PK).filter(k=>CC_PK[k].c).map(k=>{const P=CC_PK[k],o=ccOdds(k),can=D.coins>=P.c,buy=ccB("",can?"primary":"",()=>{if(!ccBuy(k)){ccSfx("no");return ccToast(`You need ${(P.c-D.coins).toLocaleString("en-US")} more coins.`)}ccSfx("coin");ccGo(D.packs.length-1)});buy.append(ccMon(P.c));if(!can)buy.classList.add("off");return el("div","cc-pr",ccPackEl(k),el("div","",el("b","",P.n),el("p","",P.d),el("div","cc-odds",...CC_O.map((r,i)=>o[i]>0?el("span","od-"+r,el("i","",CC_R[r].n),el("b","",pc(o[i]))):"").filter(Boolean)),pfOddRow(k,pc),buy,ccAsideRow(k)))})),
   el("p","aw-line",`The percentages are the chance of at least one card of that kind in a pack. The second row is the same for foils: rarer versions of a card with a few extra points. Packs lean toward cards you don't have yet. Every tenth Pro, All-Star or position pack in a row without an elite card gets one anyway (${10-D.pity} to go).`)));return out}
 // ---------- collection ----------
 const CC_F={q:"",r:"",pos:"",nat:"",tid:"",own:"own",so:"ovr",n:60};
@@ -14734,10 +14738,25 @@ ccTradeUp=function(r){const i=CC_O.indexOf(r),N=CC_UPN[r];if(i<0||i>3)return;con
  bar.append(ccB("Close","",()=>dl.close()),ccB("Pick for me","",()=>{sel.clear();U.filter(u=>!u.k).concat(U.filter(u=>u.k)).slice(0,N).forEach(u=>sel.add(u));draw();info()}),go);
  const dl=ccDlg(`Trade ${N} ${CC_R[r].n.toLowerCase()} for 1 ${nx}`,el("p","aw-line","Pick any cards that aren't in your lineup. Put in a foil and a foil comes out, at least as rare as your best one."),seg,grid,more,say,bar);dl.classList.add("wide");draw();info()};
 
+// ================= v110: buy packs for later, and open everything at once =================
+function ccAside(k,n){const D=CC.d,P=CC_PK[k];let c=0;while(c<n&&P.c&&D.coins>=P.c){D.coins-=P.c;ccPack(k,"Set aside");c++}if(!c){ccSfx("no");return ccToast(`You need ${(P.c-D.coins).toLocaleString("en-US")} more coins.`)}ccSave(true);ccSfx("coin");ccShow();ccToast(`${c===1?P.n:c+" "+P.n+"s"} set aside. ${D.packs.length} waiting to be opened.`)}
+const ccAsideRow=k=>{const c=CC_PK[k].c,m=CC.d.coins;return el("div","oa-r",ccB("Set aside","",()=>ccAside(k,1),m<c),ccB("Set aside 5","",()=>ccAside(k,5),m<c*5))};
+const ccAllBtn=()=>{const n=CC.d.packs.length;return n>1?el("p","oa-a",ccB(`Open all ${n} packs`,"primary",()=>ccOpenAll())):""};
+// every card is yours before the show starts; the eight best get the show, then you see the lot
+function ccOpenAll(){const D=CC.d,N=D.packs.length;if(!N||!D.line)return;const Q=[];let top="rook",S=ccSave;ccSave=()=>{};try{let g=0;while(D.packs.length&&g++<2000){const o=ccOpenPack(0);if(!o)break;o.cards.forEach(c=>Q.push({...c,pk:o.k}))}}finally{ccSave=S;ccSave(true)}if(!Q.length)return ccShow();
+ const R=Q.map((c,i)=>[c,i]).sort((a,b)=>pfRank(b[0])-pfRank(a[0])||(b[0].nu?1:0)-(a[0].nu?1:0)||ccOvr(ccC(b[0].id))-ccOvr(ccC(a[0].id))||a[1]-b[1]).map(x=>x[0]),seen=new Set(),best=[];for(const c of R){if(best.length>=8)break;if(seen.has(c.id))continue;seen.add(c.id);best.push(c)}top=best[0].pk;const key="all"+N+top;CC_PK[key]={...CC_PK[top],n:`${N} pack${N===1?"":"s"}`,c:0,s:null};PK_IC[key]=PK_IC[top];
+ ccScene({k:key,cards:best.slice().reverse()},()=>{ccShow();if(Q.length>best.length)ccHaul(R,N)})}
+function ccHaul(R,N){const D=CC.d,nw=R.filter(c=>c.nu).length,fo=R.filter(c=>c.fx).length,box=el("div","cc-grid oa-g"),more=el("p","cc-more"),say=el("p","aw-line"),btn=el("div","p2-btns");let n=60;const draw=()=>{box.replaceChildren(...R.slice(0,n).map(c=>ccCard(c.id,{lv:pfPt(c.fx),fx:c.fx||null,n:false,nu:c.nu,on:()=>ccView(c.id)})));more.replaceChildren(R.length>n?ccB(`Show ${Math.min(60,R.length-n)} more`,"",()=>{n+=60;draw()}):"")};
+ const cnt={};R.forEach(c=>{if(!c.nu&&!c.fx&&CC_R[ccC(c.id).r].sell)cnt[c.id]=(cnt[c.id]||0)+1});const left=()=>Object.keys(cnt).map(id=>[id,Math.min(cnt[id],ccSpare(id))]).filter(x=>x[1]>0),val=L=>L.reduce((a,[id,k])=>a+k*CC_R[ccC(id).r].sell,0);
+ const bar=()=>{const L=left(),k=L.reduce((a,x)=>a+x[1],0),out=[];if(k){const b=ccB(`Sell ${k} spare${k===1?"":"s"} `,"",()=>{let v=0;left().forEach(([id,q])=>v+=ccSell(id,q));for(const id in cnt)delete cnt[id];ccSave(true);ccSfx("coin");ccShow();say.textContent=`Sold for ${v.toLocaleString("en-US")} coins.`;bar()});b.append(ccMon(val(L)));out.push(b)}
+  const now=ccTeam(),nl=ccAuto(),d=ccTeam(nl).ovr-now.ovr;if(d>0)out.push(ccB(`Update my lineup (+${d})`,"",()=>{D.line=nl;ccSave(true);ccSfx("good");ccShow();say.textContent=`Your lineup is now strength ${ccTeam().ovr}.`;bar()}));btn.replaceChildren(...out,ccB("Done","primary",()=>dl.close()))};
+ say.textContent=`${R.length} cards: ${nw} new, ${fo} foil${fo===1?"":"s"}. Best first.`;const dl=ccDlg(`Everything from ${N} packs`,say,box,more,btn);dl.classList.add("wide");draw();bar()}
+CC_HOWX.push(["Save up packs","Set packs aside in the store, then open them all at once from Home or Packs."]);
+
 </script>
 <script>
 // Offline play: a service worker keeps a copy of the game. Online, you always get the newest version.
-window.GAME_BUILD="v109 (bca34762f7)";
+window.GAME_BUILD="v110 (5a1728ffa0)";
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("sw",e)))}
 </script>
 </body>
